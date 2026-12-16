@@ -974,3 +974,4 @@ main h2::before {
     .gl-japan .glossary::before { content: "The Japanese material"; color: var(--sap); }
     .gl-machine .glossary::before { content: "The computational operation"; color: var(--ai); }
 }
+td .asked { display: block; margin-top: 0.5rem; font-size: var(--s--1); line-height: 1.55; color: var(--sumi-soft); }

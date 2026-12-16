@@ -46,6 +46,7 @@
 <div class="box">
 <span class="box-label">How to use this codebook</span>
 <p>Each prompt is coded by the phase of the work it belongs to. Read the codes first: they show the order in which a project like this moves, and which phases come back. Then read the prompts of one code together, for example all Base map prompts, to see how one problem was solved over several turns.</p>
+<p>Many prompts are answers. Where a prompt answers a question that Claude had asked, the question is given in grey below the prompt, taken from the original conversation.</p>
 <p>For your own project, write your first prompt by the model of prompt 1. State the task, the sources, and the rule for evidence: "Don't invent anything, ask me for clarification if you have uncertainties."</p>
 <p>This workflow covers the first version of the map, built in October 2026. The later steps, in which the places were checked against the 1880s surveys and the bird's-eye views were laid over the terrain, are not yet documented here.</p>
 </div>
@@ -71,13 +72,13 @@
 <thead><tr><th>#</th><th>Code</th><th>My prompt</th><th>What happened</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>Brief</td><td>"I'd like to map all locations of <em>Ehon Sumidagawa ryōgan ichiran</em> (as named on the openings) on an Edo-period map from the time (1800–1810). Help me: find the map and use it as base layer; find the volumes and import the images (start with vol. 1); in each image, OCR the place name (if you have, look up the historical geocoordinates on Wikidata). Don't invent anything, ask me for clarification if you have uncertainties."</td><td>Claude found digitised copies (Met, Harvard, Penn, MFA, Edo-Tokyo Museum) and candidate maps, then asked four questions.</td></tr>
-<tr><td>2</td><td>Brief</td><td>"Earliest version, most complete" (other questions left open)</td><td>The MFA records showed an 1800 colophon on later printings; dating proved unresolved.</td></tr>
-<tr><td>3</td><td>Brief</td><td>"I don't know. Yes."</td><td>Go-ahead to use the Met set and download via browser.</td></tr>
+<tr><td>2</td><td>Brief</td><td>"Earliest version, most complete" (other questions left open)<span class="asked">Claude had asked four questions: which copy to use (the Met, Harvard, Penn or the Edo-Tokyo Museum); how to proceed with the base map, since the 1805 <em>Bunken Edo ōezu</em> had no image online that it could confirm; how the images should reach its workspace; and what to do where Wikidata gives only a modern coordinate, or none.</span></td><td>The MFA records showed an 1800 colophon on later printings; dating proved unresolved.</td></tr>
+<tr><td>3</td><td>Brief</td><td>"I don't know. Yes."<span class="asked">Claude had asked: "Do you already know which impression is earliest?" and "May I go ahead with the browser downloads of Met vol. 1 on that basis?"</span></td><td>Go-ahead to use the Met set and download via browser.</td></tr>
 <tr><td>4</td><td>Images</td><td>"Continue without a browser"</td><td>Claude pulled opening titles from Park Mi-hee's 2016 study as a provisional list.</td></tr>
-<tr><td>5</td><td>Images</td><td>"…this is the Met data. Can you download from their GitHub account?"</td><td>The Met's GitHub holds metadata only, no images.</td></tr>
+<tr><td>5</td><td>Images</td><td>"…this is the Met data. Can you download from their GitHub account?"<span class="asked">Claude had asked for three things. First: download the vol. 1 images from the Met page and attach them.</span></td><td>The Met's GitHub holds metadata only, no images.</td></tr>
 <tr><td>6</td><td>Images</td><td>"Can you create a script I can run to download them?"</td><td>First download script (Met images plus a manifest).</td></tr>
-<tr><td>7</td><td>Coordinates</td><td>"And yes for SPARQL query"</td><td>Wikidata query added to the script.</td></tr>
-<tr><td>8</td><td>Base map</td><td>"1817 survey as base layer ok"</td><td>Inō survey chosen as first base map.</td></tr>
+<tr><td>7</td><td>Coordinates</td><td>"And yes for SPARQL query"<span class="asked">Second: paste the coordinates of the Wikidata items, or let Claude write a SPARQL query for you to run.</span></td><td>Wikidata query added to the script.</td></tr>
+<tr><td>8</td><td>Base map</td><td>"1817 survey as base layer ok"<span class="asked">Third: use Inō's 1817 survey as the base layer, given that the book's own date is unresolved, or keep looking within 1800–1810.</span></td><td>Inō survey chosen as first base map.</td></tr>
 <tr><td>9</td><td>Images</td><td>"You can run the query. Yes, check. Can you run the script here, or should I run it locally? (How?)"</td><td>Both blocked from Claude's side; instructions for running locally.</td></tr>
 <tr><td>10</td><td>Images</td><td>"Guide me through the Python script step by step"</td><td>Step-by-step Windows guide.</td></tr>
 <tr><td>11</td><td>Images</td><td>(screenshot of a terminal error)</td><td>Diagnosis: wrong folder, <code>ls</code> vs <code>dir</code>.</td></tr>
@@ -86,18 +87,18 @@
 <tr><td>14–15</td><td>Images</td><td>"That's all" … "No, more"</td><td>Claude continued with the Wikidata search.</td></tr>
 <tr><td>16</td><td>Images</td><td>(uploaded vol. 1 and vol. 2 images)</td><td>All 22 titled openings now in hand.</td></tr>
 <tr><td>17</td><td>Readings</td><td>"Keep the Met. Two-place titles: map both, but assign them to the same print. For uncertain ones, could you research to verify?"</td><td>Readings checked against Keio University's catalogue and enlarged cartouches; gazetteer of 37 places.</td></tr>
-<tr><td>18</td><td>Readings</td><td>"1. Shin-Ōhashi ok. 2. OK, leave doubtful and mark accordingly. 3. What does the image give away?"</td><td>Decisions recorded; image read for 隧田 (taken as the river, not a village).</td></tr>
-<tr><td>19</td><td>Display</td><td>"OK. Now, can you visualize?"</td><td>First published page: openings, places, status colours.</td></tr>
+<tr><td>18</td><td>Readings</td><td>"1. Shin-Ōhashi ok. 2. OK, leave doubtful and mark accordingly. 3. What does the image give away?"<span class="asked">Claude had listed three unresolved places and asked for a decision on each: 新寺 (no source says which temple; Park places the scene near Shin-Ōhashi); 椎木 (a kyōka of 1783 describes the 椎の木 mansion, but its site was not found); and 隅田 (the village or the river?).</span></td><td>Decisions recorded; image read for 隧田 (taken as the river, not a village).</td></tr>
+<tr><td>19</td><td>Display</td><td>"OK. Now, can you visualize?"<span class="asked">Claude had described the opening and asked whether to treat 隅田 as the river, with no separate point, or keep a doubtful point for the far bank.</span></td><td>First published page: openings, places, status colours.</td></tr>
 <tr><td>20</td><td>Coordinates</td><td>"Where is the Wikidata lookup script?"</td><td>Script re-sent.</td></tr>
 <tr><td>21</td><td>Coordinates</td><td>(uploaded results) "…it might need to be reconfigured for Edo-area place names only."</td><td>543 candidates filtered; script restricted to an Edo bounding box.</td></tr>
 <tr><td>22</td><td>Base map</td><td>"OK. What do I need to upload?"</td><td>NDL download script.</td></tr>
 <tr><td>23</td><td>Base map</td><td>(uploaded Inō sheet)</td><td>It covered only the north end of the route.</td></tr>
 <tr><td>24</td><td>Base map</td><td>"Switch to the different map"</td><td>Search for a complete Edo map.</td></tr>
 <tr><td>25</td><td>Coordinates</td><td>(uploaded Edo-only results)</td><td>Two more places matched.</td></tr>
-<tr><td>26</td><td>Base map</td><td>"OK 1833"</td><td>1833 <em>Bunken Edo ōezu</em> (NDL 2542727) chosen.</td></tr>
+<tr><td>26</td><td>Base map</td><td>"OK 1833"<span class="asked">Claude had asked you to check whether the 1803 copy of the map at the National Archives of Japan shows an image and offers a download. If not, it proposed the 1833 copy at the NDL (pid 2542727).</span></td><td>1833 <em>Bunken Edo ōezu</em> (NDL 2542727) chosen.</td></tr>
 <tr><td>27–28</td><td>Base map</td><td>"Give me the Python script" … "Can I manually download?"</td><td>Dedicated script; server errors; direct links for manual download.</td></tr>
 <tr><td>29</td><td>Base map</td><td>(uploaded the 1833 quarters) "If not, just use a present-day map"</td><td>Present-day ward boundaries added as base.</td></tr>
-<tr><td>30</td><td>Base map</td><td>"Yes, add it as overlay"</td><td>1833 quarter fitted to six landmarks; five places read off the old map.</td></tr>
+<tr><td>30</td><td>Base map</td><td>"Yes, add it as overlay"<span class="asked">Claude had left the fitting of the 1833 map for a later step, ready "for when you want to add it as an overlay".</span></td><td>1833 quarter fitted to six landmarks; five places read off the old map.</td></tr>
 <tr><td>31</td><td>Display</td><td>"Colour Ryōgoku red"</td><td>Ryōgoku point recoloured.</td></tr>
 <tr><td>32</td><td>Display</td><td>"Can you render the map more largely? Maybe with some details?"</td><td>Full-width map with zoom, pan and a detail panel.</td></tr>
 <tr><td>33</td><td>Display</td><td>"Can you also indicate the river in blue?" / "And maybe even visualize thumbnails of the mapped images?"</td><td>Present-day river and print thumbnails.</td></tr>
@@ -109,7 +110,7 @@
 <tr><td>39</td><td>Display</td><td>"Please also embed the city area in the larger map of Japan"</td><td>Locator inset: Japan, then Kantō, then the mapped area.</td></tr>
 <tr><td>40</td><td>Display</td><td>"Now I think we've lost the red dot" / "The map panel should fold upon clicking on it" / "And the image appear when clicking (these are steps we went through before)"</td><td>Taps now pick the nearest point; red ring on the selection; the locator folds.</td></tr>
 <tr><td>41</td><td>Critique</td><td>"And how would a web designer improve it?"</td><td>Six suggestions, most important first.</td></tr>
-<tr><td>42</td><td>Display</td><td>"3 and 4 and 5. Also, can you add red boxes around the areas in the print where the place names show up (in the popups)?"</td><td>Book-order tour, one marker colour per volume, list view and keyboard use; boxes located on all 22 cartouches.</td></tr>
+<tr><td>42</td><td>Display</td><td>"3 and 4 and 5. Also, can you add red boxes around the areas in the print where the place names show up (in the popups)?"<span class="asked">Claude had listed six ways a web designer would improve the map: design for the phone first; use a web-map library; add a mode that walks the river in book order; give the markers a clear visual hierarchy; make the page accessible; and load less at the start.</span></td><td>Book-order tour, one marker colour per volume, list view and keyboard use; boxes located on all 22 cartouches.</td></tr>
 <tr><td>43</td><td>Display</td><td>(phone screenshot) "It does not fully work for the full image yet"</td><td>The frame on the full print was offset; fixed.</td></tr>
 <tr><td>44</td><td>Display</td><td>"And it's not walk, but take a boat along the map"</td><td>Renamed to a boat trip; a boat sails the 1833 river between stops.</td></tr>
 <tr><td>45</td><td>Teaching</td><td>"Update the prompt workflow"</td><td>This update.</td></tr>
