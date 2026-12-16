@@ -974,3 +974,13 @@ main h2::before {
     .gl-japan .glossary::before { content: "The Japanese material"; color: var(--sap); }
     .gl-machine .glossary::before { content: "The computational operation"; color: var(--ai); }
 }
+
+/* Side panels sit in the right margin. Sized in rem so that the reading
+   column and the margin keep fitting when the reader enlarges the text,
+   and bordered blocks start a new formatting context so that their
+   borders and backgrounds end at the panel instead of running under it. */
+.container { width: min(94vw, 75rem); }
+main .box, main .choice, main .starting, main table, main .code, main .output,
+main .step-label, main h2, main h3, main figure, main .rows > li, main .numbered > li { display: flow-root; }
+main h2 { display: flex; }
+@supports (display: flow-root) { main h2 { overflow: hidden; } }
