@@ -52,14 +52,14 @@
     <p>I want to put a book online so people can read it. Which viewer do I use, and what will it do to the book?</p>
   </div>
 
-  <p>The second half of the question decides the first. Every display tool carries assumptions about what a book is, made by people who mostly had a different kind of book in mind. You inherit those assumptions when you choose the tool.</p>
+  <p>To answer the first half of the question, you need the second. Every display tool is built on assumptions about what a book is, made by people who usually had a different kind of book in mind. You inherit those assumptions when you choose the tool.</p>
 
-  <p>This module works in three moves: state what the object requires, test each tool against that list, then build something and record what the tool decided.</p>
+  <p>This module works in three moves: state what the object requires, test each tool against that list, then build something and record the choices the tool made by default.</p>
 
   <details class="side side-japan">
     <summary><span class="side-label">The Japanese material</span></summary>
     <p>Most viewers were designed for codices read left to right, in which the page is the unit and the image sits inside a text block.</p>
-    <p>An early modern Japanese illustrated book meets almost none of that. It reads right to left, its images routinely run across the gutter so that the opening is the composed surface, it comes in multi-volume sets that are one work, and its text and image share the same sheet.</p>
+    <p>An early modern Japanese illustrated book differs on each point. It reads right to left, its images routinely run across the gutter so that the opening is the composed surface, it comes in multi-volume sets that are one work, and its text and image share the same sheet.</p>
   </details>
 
 
@@ -85,7 +85,7 @@
   <p class="meta">This list was worked out in the October 2026 workshop (see <a href="#workshop">below</a>). It is still a draft to argue with: replacing it with your own, for your own material, is the first exercise of the module.</p>
 
 
-  <p class="step-label">Before you start — Find the book and its Manifest</p>
+  <p class="step-label">Before you start: Find the book and its Manifest</p>
 
   <p>Find your book in at least two repositories and record, for each, what it says: the title in the record and the title on the book, where the date comes from, which volumes are held, and the address of the IIIF Manifest. Then open the book in each repository's own viewer and note what it does well and where it goes wrong.</p>
 
@@ -105,7 +105,7 @@
       <tr><td><a href="https://pulverer.si.edu/">Pulverer Collection</a></td><td>No</td><td>The fullest English-language records for Japanese illustrated books, cover to cover, in a custom page-turner.</td></tr>
       <tr><td><a href="https://www.si.edu/collections">Smithsonian collections</a></td><td>Yes</td><td>Manifest on the object page. Rights vary by unit: Libraries material is often CC0, the Freer Pulverer books carry conditions. For a multi-volume book, the Manifest may describe one image or several pages.</td></tr>
       <tr><td><a href="https://www.britishmuseum.org/collection">British Museum</a></td><td>Some</td><td>Provenance detail. Image licensing is separate from the record. Few Manifests.</td></tr>
-      <tr><td><a href="https://www.metmuseum.org/art/collection">Metropolitan Museum</a></td><td>Yes</td><td>Open Access images, freely reusable, with Manifests.</td></tr>
+      <tr><td><a href="https://www.metmuseum.org/art/collection">Metropolitan Museum</a></td><td>Images only</td><td>Open Access images under CC0, free to reuse. The object page serves its images through a IIIF image address, but the Met publishes no Manifests (checked December 16, 2026). Japanese titles and inscriptions are missing from the API and the CSV; see <a href="../guides/working-with-museum-data.html">Working with museum data</a>.</td></tr>
       <tr><td><a href="https://collections.mfa.org/">MFA Boston</a></td><td>Some</td><td>Large Japanese holdings, often under copyright.</td></tr>
       <tr><td><a href="https://collections.vam.ac.uk/">Victoria and Albert Museum</a></td><td>Some</td><td>Object-level records. Manifests at <code>iiif.vam.ac.uk/collections/{accession}/manifest.json</code>.</td></tr>
       <tr><td><a href="https://jpsearch.go.jp/">Japan Search</a></td><td>n/a</td><td>Searches several institutions at once. It does not merge their records, so one book can appear twice. A good starting point.</td></tr>
@@ -153,9 +153,9 @@
     </ul>
   </details>
 
-  <p class="step-label">Step 1 — Ask what the manifest already asserts</p>
+  <p class="step-label">Step 1: Ask what the manifest already asserts</p>
 
-  <p>Two fields in a IIIF manifest carry most of what a viewer needs in order to get conditions 1 and 2 right: <code>viewingDirection</code> and <code>behavior</code> (<code>viewingHint</code> in version 2). Open the Manifest and look for them. They are frequently absent.</p>
+  <p>A viewer depends mainly on two fields in a IIIF manifest to get conditions 1 and 2 right: <code>viewingDirection</code> and <code>behavior</code> (<code>viewingHint</code> in version 2). Open the Manifest and look for them. They are frequently absent.</p>
 
 
   <details class="side side-machine">
@@ -171,10 +171,10 @@
     <p>A stated value has limits too. Declaring <code>paged</code> asks a viewer to pair leaves, but leaves the choice of pairs to the viewer. One extra image near the front, such as a cover or a title slip, shifts every opening after it. A single unmarked sheet is enough to break condition 2.</p>
   </div>
 
-  <p>Three more fields deserve the same scrutiny. <code>metadata</code> carries artist, date and format, which look settled once they travel with the image: check them against the book. <code>items</code> lists the pages, and a library holding volumes 2 and 5 of fifteen may list just those two, which a viewer then joins as if consecutive. <code>rights</code> says what may be reproduced. In version 2 Manifests, <code>items</code> is called <code>sequences</code> and <code>behavior</code> is <code>viewingHint</code>.</p>
+  <p>Three more fields deserve the same scrutiny. <code>metadata</code> contains artist, date and format, which look settled once they travel with the image: check them against the book. <code>items</code> lists the pages, and a library holding volumes 2 and 5 of fifteen may list just those two, which a viewer then joins as if consecutive. <code>rights</code> says what may be reproduced. In version 2 Manifests, <code>items</code> is called <code>sequences</code> and <code>behavior</code> is <code>viewingHint</code>.</p>
 
 
-  <p class="step-label">Step 2 — Place the tools on two axes</p>
+  <p class="step-label">Step 2: Place the tools on two axes</p>
 
   <p>Tools change every year. Two questions stay the same, and every display tool answers both.</p>
 
@@ -188,7 +188,7 @@
     <summary><span class="side-label">The computational operation</span></summary>
     <p>Reader agency is rarely a setting. It follows from the data model.</p>
     <p>A tool that stores a list of scenes in order can only be walked in order. A tool that stores items with properties can be sorted, filtered and entered anywhere, and cannot easily be made to insist on a sequence.</p>
-    <p>So the choice of tool has usually already decided this question by the time anyone asks it.</p>
+    <p>So the choice of tool usually settles this question before anyone asks it.</p>
   </details>
 
   <h3>How does the text meet the image?</h3>
@@ -210,16 +210,16 @@
   <table>
     <thead><tr><th>Tool</th><th>Order decided by</th><th>Text meets image</th></tr></thead>
     <tbody>
-      <tr><td>Theseus</td><td>Reader — paging through one object</td><td>Beside — a metadata panel</td></tr>
-      <tr><td>IIIF Curation Viewer (CODH)</td><td>Reader — built in Japan for Japanese material</td><td>Beside, with curation lists</td></tr>
-      <tr><td>Mirador</td><td>Reader — several windows, copies side by side</td><td>Attached — annotation on a region</td></tr>
-      <tr><td>Universal Viewer</td><td>Reader — paging through one object</td><td>Beside — a metadata panel</td></tr>
-      <tr><td><a href="https://storiiies.cogapp.com/view/768x5/Miniature-garden-page">Storiiies</a></td><td>Author — a guided sequence of regions</td><td>Over, and attached underneath</td></tr>
-      <tr><td>StoryMap JS</td><td>Author — a scripted walk, including through one large image</td><td>Over. It takes uploaded images, so the record stays behind</td></tr>
-      <tr><td>ArcGIS StoryMaps</td><td>Author — a scrolling narrative</td><td>Beside, occasionally over</td></tr>
-      <tr><td>Juncture</td><td>Author — an essay in plain text, with IIIF</td><td>Over, written in Markdown</td></tr>
-      <tr><td>Kunstmatrix, Artsteps</td><td>Reader spatially — you walk the room</td><td>Beside — a wall label</td></tr>
-      <tr><td>CollectionBuilder</td><td>Reader — browse, filter, search</td><td>Beside — a record</td></tr>
+      <tr><td>Theseus</td><td>Reader: paging through one object</td><td>Beside: a metadata panel</td></tr>
+      <tr><td>IIIF Curation Viewer (CODH)</td><td>Reader: built in Japan for Japanese material</td><td>Beside, with curation lists</td></tr>
+      <tr><td>Mirador</td><td>Reader: several windows, copies side by side</td><td>Attached: annotation on a region</td></tr>
+      <tr><td>Universal Viewer</td><td>Reader: paging through one object</td><td>Beside: a metadata panel</td></tr>
+      <tr><td><a href="https://storiiies.cogapp.com/view/768x5/Miniature-garden-page">Storiiies</a></td><td>Author: a guided sequence of regions</td><td>Over, and attached underneath</td></tr>
+      <tr><td>StoryMap JS</td><td>Author: a scripted walk, including through one large image</td><td>Over. It takes uploaded images, so the record stays behind</td></tr>
+      <tr><td>ArcGIS StoryMaps</td><td>Author: a scrolling narrative</td><td>Beside, occasionally over</td></tr>
+      <tr><td>Juncture</td><td>Author: an essay in plain text, with IIIF</td><td>Over, written in Markdown</td></tr>
+      <tr><td>Kunstmatrix, Artsteps</td><td>Reader spatially: you walk the room</td><td>Beside: a wall label</td></tr>
+      <tr><td>CollectionBuilder</td><td>Reader: browse, filter, search</td><td>Beside: a record</td></tr>
     </tbody>
   </table>
 
@@ -279,7 +279,7 @@
     <p class="meta">The third is what a good exhibition catalogue has always been: an essay, and a checklist, bound together and distinguishable.</p>
   </div>
 
-  <p class="step-label">Step 3 — Hold your candidates against the six conditions</p>
+  <p class="step-label">Step 3: Test your candidates against the six conditions</p>
 
   <p>Now take the two or three tools that survived step 2 and test them on the actual object. Twenty minutes, filled in by looking.</p>
 
@@ -287,7 +287,7 @@
     <thead><tr><th>Condition</th><th>What to check</th></tr></thead>
     <tbody>
       <tr><td>Direction</td><td>Does paging honour the manifest, or does the interface always run one way?</td></tr>
-      <tr><td>Opening</td><td>Does it pair leaves at all, does the pairing land correctly, and can the opening be shown as one surface without a seam?</td></tr>
+      <tr><td>Opening</td><td>Does it pair leaves at all, are the leaves paired correctly, and can the opening be shown as one surface without a seam?</td></tr>
       <tr><td>Surface</td><td>Can a transcription attach to a region, or only to the item?</td></tr>
       <tr><td>Dispersal</td><td>Can two copies from different holders be shown side by side?</td></tr>
       <tr><td>Sets</td><td>Can several volumes be presented as one thing, or only side by side?</td></tr>
@@ -299,7 +299,7 @@
 
   <p>Add four practical tests: can you zoom far enough to see block wear, does it show the date and the rights, does a shared link work for someone else, and which device and browser did you use? Then note what it got wrong.</p>
 
-  <p class="step-label">Step 4 — Build a small exhibition from a spreadsheet</p>
+  <p class="step-label">Step 4: Build a small exhibition from a spreadsheet</p>
 
   <p>The route that works on any machine with a browser, including a locked one, uses an open-source template that builds itself on GitHub.</p>
 
@@ -308,7 +308,7 @@
   <div class="box">
     <span class="box-label">How this maps onto the modules</span>
     <p>The spreadsheet the template asks for is the output of module 1. Its columns are decisions of the kind module 2 examined. If your material has coordinates, they come from module 4; if it has identifiers, from module 3.</p>
-    <p>That is why this module comes last. An exhibition publishes decisions made earlier. Build it after making them, so that the site asserts only what you chose.</p>
+    <p>An exhibition publishes decisions made earlier, so this module comes last. Build it after making them, so that the site asserts only what you chose.</p>
   </div>
 
   <ol class="numbered">
@@ -323,27 +323,27 @@
   </ol>
 
 
-  <p class="step-label">Step 5 — Write the captions</p>
+  <p class="step-label">Step 5: Write the captions</p>
 
-  <p>Write for a reader who is intelligent and new to your book, in about 150 words, the length of a museum label. Four rules carry most of the work:</p>
+  <p>Write for a reader who is intelligent and new to your book, in about 150 words, the length of a museum label. Four rules cover the common cases:</p>
 
   <ul>
     <li><strong>Put the object at the centre.</strong> Point at what is visible: the line, the wear, the design across the fold. A sentence that would still be true of another book belongs elsewhere.</li>
-    <li><strong>Name the one uncertainty that matters</strong>, and write the rest directly.</li>
+    <li><strong>Name the one uncertainty that matters</strong>, and state everything else without hedging.</li>
     <li><strong>Bring in the people</strong> who cut the blocks, bought, bound and retitled the book.</li>
     <li><strong>Write as you would speak</strong>, in the active voice. Read it aloud.</li>
   </ul>
 
   <p class="meta">Further reading: Lucy Trench, <a href="https://www.vam.ac.uk/blog/wp-content/uploads/VA_Gallery-Text-Writing-Guidelines_online_Web.pdf"><em>Gallery Text at the V&amp;A: A Ten Point Guide</em></a> (2018).</p>
 
-  <p class="step-label">Step 6 — Say what the display decided, and present it</p>
+  <p class="step-label">Step 6: Say what the display decided, and present it</p>
 
   <p>Publish, alongside the exhibition, a short note on what it does to the material. Three or four sentences, in the same place a reader can find them.</p>
 
   <div class="box">
     <span class="box-label">How to read this</span>
     <p>Everything on the finished site was chosen: the order of items, what counts as one item, which leaf appears as the thumbnail, what the title says, which fields are shown and which are held back, and whether a set of volumes appears as one thing or several.</p>
-    <p>A visitor sees a finished collection and none of these choices. The arrangement carries authority, as a catalogue record does in module 2.</p>
+    <p>A visitor sees the finished collection; the choices behind it are not shown. The arrangement therefore has authority, as a catalogue record does in module 2.</p>
     <p>The note fixes this, and it is quick to write. It also turns the exhibition into a scholarly object.</p>
   </div>
 
@@ -365,18 +365,18 @@
 
   <p>This module was first taught as the block seminar <em>Displaying the Illustrated Book: Digital Curation Module</em>, on 27, 29 and 30 October 2026 at the Chair of East Asian Art History, University of Zurich, for the inaugural cohort of the Ishibashi Foundation Graduate Programme. Stephanie Santschi taught it as Ishibashi Foundation Lecturer for Digital Curation. Each student worked on an illustrated book of their own choosing, several of them from the Museum Rietberg, and published a digital display of it.</p>
 
-  <p>The three sessions were <strong>understand the book and the viewer</strong>, <strong>build your display</strong>, and <strong>publish and present</strong>, closing with three-minute presentations in which each display carried the evidence for an argument about its book.</p>
+  <p>The three sessions were <strong>understand the book and the viewer</strong>, <strong>build your display</strong>, and <strong>publish and present</strong>, closing with three-minute presentations in which each display presented the evidence for an argument about its book.</p>
 
   <h3>Case study: one book, five records</h3>
 
   <p>The worked example was <em>Bonga hitori keiko</em> 光悦正流 盆画独稽古 (first part, 1828), a manual of tray pictures (<em>bonga</em>) illustrated by Hokusai under the name Iitsu 為一. Five records describe it: the Museum Rietberg, the Smithsonian (National Museum of Asian Art), the National Institute of Japanese Literature (a microfilm of the Ueda City Library copy), the British Museum, and the Art Research Center, Ritsumeikan University, which publishes the British Museum copy. They disagree on the title, on whom they name, and on the date (1827 or 1828).</p>
 
-  <p>Their manifests disagree as well. Only the National Institute of Japanese Literature declares a right-to-left reading direction, and its <code>viewingHint</code> of <em>individuals</em> then makes viewers split every opening. None of the three manifests carries a licence: the one for the British Museum copy appears only on Japan Search and at image level. Each repository suited a different task: colour openings in one, the whole book in sequence in another, the fullest record in a third.</p>
+  <p>Their manifests disagree as well. Only the National Institute of Japanese Literature declares a right-to-left reading direction, and its <code>viewingHint</code> of <em>individuals</em> then makes viewers split every opening. When we checked the three manifests for the workshop, they stated no licence. For the British Museum copy, a licence was given only on Japan Search and only for single images. <em>Update, December 15, 2026:</em> the Art Research Center record page for this copy now states CC BY-NC-SA 4.0. Check the record page again before you reuse an image. Each repository suited a different task: colour openings in one, the whole book in sequence in another, the fullest record in a third.</p>
 
   <div class="box">
     <span class="box-label">What the workshop added</span>
     <ul>
-      <li><strong>Most errors come from missing information.</strong> Where the manifest says nothing, the viewer applies its default. To find the source of an error, check each layer in turn: the book, the images, the manifest, the viewer, your display.</li>
+      <li><strong>Many errors come from missing information.</strong> Where the manifest has no value, the viewer uses its default. To find the source of an error, check each layer in turn: the book, the images, the manifest, the viewer, your display.</li>
       <li><strong>Look for a stated licence.</strong> A link to a terms page is not enough. If reuse is unconfirmed, link to the record instead of showing the image.</li>
       <li><strong>The same book in three tools.</strong> Mirador showed two copies side by side, with the spoken argument in place of a caption; Storiiies walked a reader through one opening, detail by detail (<a href="https://storiiies.cogapp.com/view/768x5/Miniature-garden-page">example</a>); StoryMapJS showed where the copies are held.</li>
       <li><strong>Choose the tool to suit the argument.</strong> Before opening any tool, write down what the book is, which openings you will show, what the audience should understand, and what the material needs a tool to do.</li>
@@ -393,7 +393,7 @@
     <li><strong>What digitisation discarded.</strong> A gutter photographed as two separate leaves cannot be rejoined by a viewer, and no setting brings back a foldout opened flat.</li>
     <li><strong>Conditions the viewer's designers did not consider.</strong> Where a tool fails on this material, that is a finding about the tool. Report it.</li>
     <li><strong>Whether the arrangement is fair.</strong> Sequence is argument. Only you can say what yours is arguing.</li>
-    <li><strong>Freedoms the tool was not built to give.</strong> Whether readers can leave your path, compare two copies, or read a note attached to a region depends on the tool's data model. Choosing the tool decides it.</li>
+    <li><strong>Freedoms the tool was not built to give.</strong> Whether readers can leave your path, compare two copies, or read a note attached to a region depends on the tool's data model. You accept these limits when you choose the tool.</li>
   </ul>
 
 
@@ -415,7 +415,7 @@
       <li>Read the fields in a manifest that govern reading direction and pairing, and recognise their absence as a finding.</li>
       <li>Place a display tool on two axes (who decides the order, and how the text meets the image) and say what each position costs.</li>
       <li>Hold a viewer against a list of conditions and report where it fails.</li>
-      <li>Publish a small exhibition from a spreadsheet, and say in writing what the arrangement decided.</li>
+      <li>Publish a small exhibition from a spreadsheet, and say in writing which choices the arrangement makes.</li>
       <li>Write a caption for a reader new to the book, and present a display in three minutes.</li>
     </ul>
   </div>

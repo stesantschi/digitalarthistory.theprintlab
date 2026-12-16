@@ -32,7 +32,7 @@
 <p>The parts mirror the two side-panels in the modules. Terms marked with a dotted underline anywhere on this site link here. Most of these words describe something you already know under another name, and where that is true the entry says so.</p>
 <div class="box" id="index">
 <span class="box-label">One word, three meanings</span>
-<p><strong>Index.</strong> A <em>printed index</em> — a catalogue raisonné, a checklist, a standard reference — is a scholarly work with an author, a date and a method, and records descend from these. An <em>index in a book</em> is the everyday sense, and the analogy these modules use for a Python <a class="term" href="#dictionary">dictionary</a>. An <em>index in code</em> is a position in a list, counted from zero.</p>
+<p><strong>Index.</strong> A <em>printed index</em> (a catalogue raisonné, a checklist, a standard reference) is a scholarly work with an author, a date and a method, and records descend from these. An <em>index in a book</em> is the everyday sense, and the analogy these modules use for a Python <a class="term" href="#dictionary">dictionary</a>. An <em>index in code</em> is a position in a list, counted from zero.</p>
 <p>Where this site means the first, it says "printed index". The ambiguity is worth holding on to: a date can travel from the first sense to the third without anyone deciding it should.</p>
 </div>
 <div class="gloss-part gloss-japan">
@@ -61,12 +61,12 @@
 <dd>
 <p>A national <a class="term" href="#aggregator">aggregator</a> gathering records from Japanese museums, libraries, archives and universities into one search.</p>
 <p>It inherits its fields from its contributors, so a record found there is generally the contributing institution's record, reshaped. Finding the same claim in Japan Search and at the contributing museum is one claim seen twice.</p>
-<p>It publishes its aggregate as RDF and answers SPARQL queries. On the way in, values for time, place and person are normalised as far as possible and given URIs — which is what makes the whole searchable, and is a decision made on your behalf before you see a record. Module 3 works this directly.</p>
+<p>It publishes its aggregate as RDF and answers SPARQL queries. On the way in, values for time, place and person are normalised as far as possible and given URIs. This makes the whole searchable, and it is a decision made on your behalf before you see a record. Module 3 works this directly.</p>
 </dd>
 <dt id="georeferencing">Georeferencing</dt>
 <dd>
 <p>Assigning a position on the earth to an image. The simple form matches a place name against a gazetteer and returns a point, which locates the <em>subject</em>.</p>
-<p>The harder form, <em>monoplotting</em>, marks the same features in the image and on a 3D terrain model and solves for the position the scene was rendered from — with direction, height and field of view. That locates the <em>viewpoint</em>, and reports how badly the image resisted being fitted at all.</p>
+<p>The harder form, <em>monoplotting</em>, marks the same features in the image and on a 3D terrain model and solves for the position the scene was rendered from, with direction, height and field of view. That locates the <em>viewpoint</em>, and reports how badly the image resisted being fitted at all.</p>
 <p class="seealso">Module 4 works both. See also <a class="term" href="#meisho">meisho</a>.</p>
 </dd>
 <dt id="go">Gō <span class="ja">号</span></dt>
@@ -93,7 +93,7 @@
 <dt id="kuzushiji">Kuzushiji <span class="ja">崩し字</span></dt>
 <dd>
 <p>The cursive script in which most pre-modern Japanese texts are written, and which most readers of modern Japanese cannot read without training.</p>
-<p>Machine recognition of it exists and is improving, and it is a different problem from <a class="term" href="#ocr">OCR</a> on printed roman type. Where a transcription in a record came from a model rather than a reader, it carries a different kind of confidence.</p>
+<p>Machine recognition of it exists and is improving, and it is a different problem from <a class="term" href="#ocr">OCR</a> on printed roman type. Where a transcription in a record came from a model rather than a reader, its reliability has to be judged differently.</p>
 <p class="seealso">Taught separately; these modules assume no reading knowledge.</p>
 </dd>
 <dt id="tehon">Tehon <span class="ja">手本</span></dt>
@@ -104,11 +104,11 @@
 <dt id="censor-seal">Censor seal <span class="ja">改印</span></dt>
 <dd>
 <p>A small stamped mark showing that a design passed official approval before printing. The systems changed several times through the Edo period, and the form of the seal is therefore datable.</p>
-<p>This makes it one of the few dating claims that the sheet itself carries, as distinct from a date a cataloguer inferred. Where a record gives a date and the sheet gives a seal, the seal is the stronger evidence.</p>
+<p>This makes it one of the few dating claims made on the sheet itself, as distinct from a date a cataloguer inferred. Where a record gives a date and the sheet gives a seal, the seal is the stronger evidence.</p>
 </dd>
 <dt id="union-catalogue">Union catalogue</dt>
 <dd>
-<p>A catalogue organised around <em>works</em> rather than holdings, so the variant titles a book has been known by cluster onto one record. A library catalogue asks what this institution holds; a union catalogue asks what this book is.</p>
+<p>A catalogue organised around <em>works</em> rather than holdings, so the variant titles a book has been known by cluster onto one record. A library catalogue records what one institution holds; a union catalogue records what is known of a work across institutions.</p>
 <p>That difference is why a title search can fail in every museum catalogue and succeed here. For early modern Japanese books the union catalogue of Japanese texts at the National Institute of Japanese Literature is the usual starting point when a title search has failed.</p>
 <p class="seealso">The same move an <a class="term" href="#authority-file">authority file</a> makes for names, applied to titles.</p>
 </dd>
@@ -116,6 +116,32 @@
 <dd>
 <p>Pictures of the floating world: the commercial print and painting culture of Edo-period Japan, covering actors, courtesans, landscapes, famous places, warriors and much else.</p>
 <p>The word names a market and a milieu rather than a style, which is why collections that treat it as a genre label end up with records that are hard to compare.</p>
+<p>The term belongs to the Edo period. Woodblock prints made after 1868 are better called <a class="term" href="#meiji-prints">Meiji prints</a>; datasets named after ukiyo-e often include them without saying so.</p>
+<p class="seealso">For Japanese art terms up to 1868, see <a href="https://projects.mcah.columbia.edu/jaanus/">JAANUS</a>, the online dictionary of Japanese architecture and art history.</p>
+</dd>
+<dt id="nishiki-e">Nishiki-e <span class="ja">錦絵</span></dt>
+<dd>
+<p>Brocade pictures: woodblock prints in full colour, printed from several blocks, made from the 1760s on.</p>
+<p>The term names a technique and says nothing about the period. Museum records use it for Edo and for Meiji prints alike, usually inside the free-text medium field.</p>
+</dd>
+<dt id="surimono">Surimono <span class="ja">摺物</span></dt>
+<dd>
+<p>Privately commissioned prints, often for poetry circles, printed in small numbers with costly techniques such as metallic pigments and blind embossing. Many include poems, and the poem is part of the work.</p>
+<p>In the Met data, the poems are not transcribed and the poets are rarely named, so a dataset keeps the picture of a surimono and leaves out its text.</p>
+</dd>
+<dt id="oban">Ōban <span class="ja">大判</span></dt>
+<dd>
+<p>The standard large format of a single-sheet print, about 39 × 26 cm. Chūban (<span class="ja">中判</span>) is about half that size.</p>
+<p>Museum records write the format into the medium field (“vertical ōban”), so it has to be parsed out before prints can be compared by size.</p>
+</dd>
+<dt id="sumizuri-e">Sumizuri-e <span class="ja">墨摺絵</span></dt>
+<dd>
+<p>Prints in black ink only, the technique of the earliest single-sheet prints. Some were coloured by hand afterwards.</p>
+</dd>
+<dt id="meiji-prints">Meiji prints</dt>
+<dd>
+<p>Woodblock prints of the Meiji period (1868–1912) and later: new subjects such as the modern city, war and Western dress, and new imported pigments.</p>
+<p>They continue the technique of ukiyo-e but not its world. In museum data they are distinguished from Edo prints only by the date and period fields, which are not always filled.</p>
 </dd>
 <dt id="hanmoto">Publisher <span class="ja">版元</span></dt>
 <dd>
@@ -129,7 +155,7 @@
 </dd>
 <dt id="ehon">Ehon <span class="ja">絵本</span></dt>
 <dd>
-<p>A picture book: a woodblock-printed book in which the images carry the work. The category covers albums of prints, drawing manuals, illustrated verse anthologies and natural-history books.</p>
+<p>A picture book: a woodblock-printed book in which the images are the main content. The category covers albums of prints, drawing manuals, illustrated verse anthologies and natural-history books.</p>
 <p>Cataloguing struggles with it, because an <em>ehon</em> is simultaneously a publication with an edition and a set of images with a designer. Library and museum systems each capture one of those well.</p>
 </dd>
 </dl>
@@ -145,8 +171,8 @@
 </dd>
 <dt id="annotation">Annotation</dt>
 <dd>
-<p>A note bound to a region of an image rather than placed beside it. The IIIF and W3C annotation models make the binding explicit — this text is about that rectangle on that canvas — so the note travels with the image, can be exported, and can be cited.</p>
-<p>Most display tools put text next to a picture and leave the joining to the reader. For material where what matters is positional — a seal in a corner, a signature at an edge, a line of verse on the facing leaf — that joining is exactly the work a reader new to the material cannot do.</p>
+<p>A note bound to a region of an image rather than placed beside it. The IIIF and W3C annotation models make the binding explicit (this text is about that rectangle on that canvas), so the note travels with the image, can be exported, and can be cited.</p>
+<p>Many display tools put text next to a picture and leave the joining to the reader. For material where position matters (a seal in a corner, a signature at an edge, a line of verse on the facing leaf), that joining is the work a reader new to the material cannot do.</p>
 <p class="seealso">Module 7 treats this as one of two axes on which a display tool can be placed.</p>
 </dd>
 <dt id="api">API <span class="ja">応用プログラム interface</span></dt>
@@ -156,7 +182,7 @@
 </dd>
 <dt id="authority-file">Authority file</dt>
 <dd>
-<p>An agreed list of names, each with one preferred form and an identifier. It exists because Utamaro appears in catalogues as Kitagawa Utamaro, Utamaro I, 喜多川歌麿 and half a dozen romanisations, and something has to decide that these are one person.</p>
+<p>An agreed list of names, each with one preferred form and an identifier. It exists because Utamaro appears in catalogues as Kitagawa Utamaro, Utamaro I, 喜多川歌麿 and half a dozen romanisations, and someone has to establish that these are one person.</p>
 <p>Familiar in a different guise: an authority file is what a well-run index does, formalised so that a machine can follow it.</p>
 <p class="seealso">Used heavily in the spring seminar. See also <a class="term" href="#record">record</a>.</p>
 </dd>
@@ -167,7 +193,7 @@
 </dd>
 <dt id="canvas">Canvas</dt>
 <dd>
-<p>One view in a digitised object: usually one leaf, sometimes one opening. The word is unfortunate. It comes from IIIF's design, where each view is a blank surface onto which images are placed, and it carries no implication about painting.</p>
+<p>One view in a digitised object: usually one leaf, sometimes one opening. The word is unfortunate. It comes from IIIF's design, where each view is a blank surface onto which images are placed, and has nothing to do with painting.</p>
 <p>Counting canvases gives you the digitised extent, which is a different quantity from the extent of the book. Covers, colour charts and rulers all get canvases.</p>
 </dd>
 <dt id="cell">Cell</dt>
@@ -177,13 +203,13 @@
 <dt id="cidoc-crm">CIDOC-CRM and CRMinf</dt>
 <dd>
 <p>The museum sector's shared vocabulary for cultural heritage data. Its organising move is to describe <em>events</em> rather than objects: a production, with participants in distinct roles, at a time, in a place. That costs several more statements per claim and lets you say that four people made a print.</p>
-<p><strong>CRMinf</strong> is its extension for argumentation, supplying classes for belief, inference and premise — so an assertion can be recorded as held by someone, on stated grounds, at a given strength. Most vocabularies have no equivalent, which is why provenance of claims is usually improvised.</p>
+<p><strong>CRMinf</strong> is its extension for argumentation, supplying classes for belief, inference and premise, so that an assertion can be recorded as held by someone, on stated grounds, at a given strength. Most vocabularies have no equivalent, which is why provenance of claims is usually improvised.</p>
 <p class="seealso">Module 3 weighs it against schema.org. See also <a class="term" href="#researchspace">ResearchSpace</a>.</p>
 </dd>
 <dt id="researchspace">ResearchSpace</dt>
 <dd>
 <p>An open-source platform built at the British Museum around a single idea: that a research assertion is a thing in its own right, made by someone, on a stated basis, which others can strengthen or weaken.</p>
-<p>An assertion there can rest on direct observation, on adopting another scholar's belief, or on inference from premises held in the system — and it carries that provenance with it. Reasoning is modelled as adjusting confidence in a hypothesis rather than as proving a fact, which is closer to how an art-historical argument actually runs.</p>
+<p>An assertion there can rest on direct observation, on adopting another scholar's belief, or on inference from premises recorded in the system, and that provenance is stored with it. Reasoning is modelled as adjusting confidence in a hypothesis rather than as proving a fact, which is closer to how an art-historical argument is made.</p>
 <p>Built on <a class="term" href="#cidoc-crm">CIDOC-CRM with CRMinf</a>. Worth reading before designing your own provenance fields; adopting it is a separate decision, since the cost is a platform rather than a file.</p>
 <p>A running instance covers exactly the material of these modules: <a href="https://latehokusai.researchspace.org/resource/rsp:Start">Late Hokusai</a>, holding the artist's late work including the 103 rediscovered drawings, across the British Museum, the Metropolitan Museum and the Freer|Sackler.</p>
 </dd>
@@ -205,7 +231,7 @@
 <dt id="dictionary">Dictionary</dt>
 <dd>
 <p>In Python, a set of labelled values that you look things up in by name: <code>manifest["label"]</code> asks for the value stored under <code>label</code>. A loaded <a class="term" href="#json">JSON</a> file becomes one of these.</p>
-<p>It behaves like a reference book rather than a list — you go to the entry you want instead of counting through from the start.</p>
+<p>It works like a reference book rather than a list: you go to the entry you want instead of counting through from the start.</p>
 <p class="seealso">See also <a class="term" href="#key">key and value</a>.</p>
 </dd>
 <dt id="doi">DOI</dt>
@@ -216,7 +242,7 @@
 <dt id="encoding">Encoding</dt>
 <dd>
 <p>How text is stored as numbers. Modern files use Unicode, which covers Japanese, and older Japanese files often use Shift-JIS, which does not travel.</p>
-<p>The symptom of getting it wrong is a column of 文字化け — text arriving as boxes or nonsense. The fix is to tell the program which encoding the file uses, rather than letting it guess.</p>
+<p>The symptom of getting it wrong is a column of 文字化け (mojibake): text shown as boxes or nonsense. The fix is to tell the program which encoding the file uses, rather than letting it guess.</p>
 </dd>
 <dt id="endpoint">Endpoint</dt>
 <dd>
@@ -225,7 +251,7 @@
 </dd>
 <dt id="field">Field</dt>
 <dd>
-<p>One labelled slot in a <a class="term" href="#record">record</a>: <em>Date</em>, <em>Creator</em>, <em>Call Number</em>. Fields look alike and are not alike. Some hold facts checkable by anyone who visits the building; others hold conclusions reached by argument.</p>
+<p>One labelled slot in a <a class="term" href="#record">record</a>: <em>Date</em>, <em>Creator</em>, <em>Call Number</em>. Fields look alike and are not alike. Some record facts that anyone who visits the building can check; others record conclusions reached by argument.</p>
 <p>Digital display gives both the same typeface and the same row height. Recovering the difference is what these modules are for.</p>
 </dd>
 <dt id="iiif">IIIF</dt>
@@ -267,7 +293,7 @@
 <dt id="ocr">OCR</dt>
 <dd>
 <p>Optical character recognition: software reading text out of an image. It works well on printed roman type and much less well on woodblock-printed Japanese, where the equivalent problem is reading <em>kuzushiji</em> and needs models trained for it.</p>
-<p>Where a record's transcription came from OCR, it carries the confidence of a machine rather than a reader. That is a different kind of claim.</p>
+<p>Where a record's transcription came from OCR, its reliability is that of a machine rather than a reader, and it needs to be checked differently.</p>
 </dd>
 <dt id="opening">Opening <span class="ja">見開き</span></dt>
 <dd>
@@ -289,7 +315,7 @@
 <dd>
 <p>A short field saying what may be done with a digitised image. Two kinds turn up and they are not equivalent.</p>
 <p>A <strong>rightsstatements.org</strong> code describes copyright status and grants nothing. A <strong>Creative Commons</strong> licence grants permission. An empty field states no position, which you should read as closed.</p>
-<p>An Edo-period book is long out of copyright as a work; the photograph of it may carry its own claim.</p>
+<p>An Edo-period book is long out of copyright as a work; the photograph of it may be subject to its own rights claim.</p>
 </dd>
 <dt id="runtime">Runtime</dt>
 <dd>
@@ -298,22 +324,22 @@
 <dt id="schema">Schema</dt>
 <dd>
 <p>The agreed shape of a record: which fields exist, what each is called, what may go in it. Two catalogues using the same schema can be compared directly; two using different schemas require you to decide what corresponds to what.</p>
-<p>That deciding is an interpretive act, and it is where most of the argument in a data project actually happens.</p>
+<p>That deciding is an interpretive act, and much of the argument in a data project is made at this step.</p>
 </dd>
 <dt id="uri">URI</dt>
 <dd>
-<p>An address for a thing. A URL is the familiar kind, pointing at a page you can open. Others point at concepts — a rights statement, a person in an <a class="term" href="#authority-file">authority file</a> — and exist so that two records can refer to the same idea without relying on spelling.</p>
+<p>An address for a thing. A URL is the familiar kind, pointing at a page you can open. Others point at concepts (a rights statement, a person in an <a class="term" href="#authority-file">authority file</a>) and exist so that two records can refer to the same idea without relying on spelling.</p>
 </dd>
 <dt id="viewer">Viewer</dt>
 <dd>
 <p>The interface an institution wraps around a digitised object: the page-turning window with a zoom control. It reads a <a class="term" href="#manifest">manifest</a> and makes display decisions from it.</p>
 <p>A viewer is persuasive. It presents one copy with a smoothness that suggests completeness, and it shows a contested attribution in the same type as a shelfmark.</p>
-<p>It also brings assumptions about what a book is — page as unit, left to right, image inside a text block — which arrive with the software rather than being chosen. Module 7 holds them against what this material requires.</p>
+<p>It also brings assumptions about what a book is (page as unit, left to right, image inside a text block), which come with the software rather than being chosen. Module 7 tests them against what this material requires.</p>
 </dd>
 <dt id="wikidata">Wikidata and Wikibase</dt>
 <dd>
 <p>An openly editable knowledge base and the hub most other datasets point at, which makes a Wikidata identifier the cheapest way for a name to travel between projects.</p>
-<p>What may be added is governed by a notability rule: an item needs a sitelink to a Wikimedia page, or serious publicly available references, or a structural need — being required to make statements on another item more useful. For early modern Japanese material this bites at exactly the point where the field is most interesting, since block cutters, printers and individual prints rarely clear the first condition and depend on external identifiers to clear the second.</p>
+<p>What may be added is governed by a notability rule: an item needs a sitelink to a Wikimedia page, or serious publicly available references, or a structural need: being required to make statements on another item more useful. For early modern Japanese material this rule excludes much of what the field studies, since block cutters, printers and individual prints rarely clear the first condition and depend on external identifiers to clear the second.</p>
 <p><strong>Wikibase</strong> is the same software run as your own instance, with no notability rule, no community and no incoming links. Where your data will not be accepted, this is the project's own suggested alternative, and the trade it represents is the subject of module 3.</p>
 <p class="seealso">Because items can be merged, revised or deleted by others, record the date you reconciled alongside the identifier.</p>
 </dd>
