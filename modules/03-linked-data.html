@@ -43,7 +43,7 @@
 <span class="box-label">Starting point</span>
 <p>I've built a dataset of two hundred prints. How do I publish it so that someone else's project can use it, and mine can use theirs?</p>
 </div>
-<p>Datasets usually refer to people, places and works by name, and projects spell names differently. In module 1, you solved this within one project with a concordance. With linked data, you solve it between projects: each thing receives a shared identifier, so datasets connect even when their spellings differ.</p>
+<p>A dataset can refer to people, places and works by name, and projects spell names differently. In module 1, you solved this within one project with a concordance. With linked data, you solve it between projects: each thing receives a shared identifier, so datasets connect even when their spellings differ.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
 <p>In linked data, you replace a name with an <a class="term" href="/glossary.html#uri">identifier</a>: a web address that stands for the person, place or work.</p>
@@ -51,7 +51,7 @@
 </details>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
-<p>International authority files cover Japanese material unevenly. Major designers have entries; block cutters, printers, minor publishers and many individual works do not.</p>
+<p>International authority files cover Japanese material unevenly. Major designers have entries, but block cutters, printers, minor publishers and individual works can be missing.</p>
 <p>Japanese infrastructures fill part of the gap: the <a class="term" href="/glossary.html#arc">ARC</a> databases, <a class="term" href="/glossary.html#japan-search">Japan Search</a>, and the National Diet Library's authority file. Each follows its own data model, so you can match across them only in part. Report what did not match as well as what did.</p>
 </details>
 
@@ -83,9 +83,9 @@
 <dt>Japan Search</dt>
 <dd>It combines records from museums, libraries, archives and universities. It standardises some values when it takes in the records (see step 4).</dd>
 <dt>ARC, Ritsumeikan</dt>
-<dd>Print researchers built it, and it records publisher marks, seals and states. Projects outside Japan link to it less often.</dd>
+<dd>Print researchers built it, and it records publisher marks, seals and states.</dd>
 <dt>Wikidata</dt>
-<dd>Wikidata is openly editable, and many other datasets link to it. Beyond the major names it has few entries, and it has rules on what may be added (below).</dd>
+<dd>Wikidata is openly editable, and many other datasets link to it. Beyond the major names, entries for this material can be missing, and it has rules on what may be added (below).</dd>
 <dt>VIAF, ULAN</dt>
 <dd>VIAF (the Virtual International Authority File) combines the authority files of national libraries, and ULAN (the Getty Union List of Artist Names) is an authority for artists. Both are edited and reviewed. They cover less Japanese material, and they are built around Western conventions of authorship.</dd>
 </dl>
@@ -94,7 +94,7 @@
 <div class="box">
 <span class="box-label">Before adding to Wikidata</span>
 <p>A Wikidata item must meet at least one of three conditions <a class="cite" href="#src-wikidata-notability">(Wikidata: Notability)</a>: it links to a Wikimedia page, such as a Wikipedia article; it describes a clearly identifiable entity documented in serious, public sources; or other items need it to make their statements useful.</p>
-<p>Major designers meet the first condition. A block cutter, a printer, a minor publisher or a single print usually needs the second or third. In practice, an external identifier such as an ARC record, an NDL authority or a published catalogue meets the second. Items without one are often proposed for deletion.</p>
+<p>Major designers meet the first condition. A block cutter, a printer, a minor publisher or a single print needs the second or third, unless it has a Wikipedia article. An external identifier such as an ARC record, an NDL authority or a published catalogue can serve as such a source. Items without one can be proposed for deletion.</p>
 <p>The rules are under discussion <span class="cite-open">(source to add)</span>; check the current policy. For data outside the rules, you can use Wikibase to run the same software as your own instance. Your instance has no notability rule, but it also has no community, and fewer other sites link to it.</p>
 </div>
 <div class="box">
@@ -110,7 +110,7 @@
 <p>Express your data as statements. For this, you choose a vocabulary, a published set of properties such as <em>creator</em> or <em>dateCreated</em>.</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
-<p>A print has <a class="term" href="/glossary.html#four-hands">four makers</a>: designer, block cutter, printer and publisher. A single <code>creator</code> field contains one of them, usually the designer, which repeats the cataloguing convention examined in module 2. Vocabularies that record roles take more work and can record all four. An example is CIDOC-CRM, a vocabulary for cultural heritage maintained by the documentation committee of the International Council of Museums.</p>
+<p>A print has <a class="term" href="/glossary.html#four-hands">four makers</a>: designer, block cutter, printer and publisher. A single <code>creator</code> field contains one of them. Following the cataloguing convention examined in module 2, this is the designer. Vocabularies that record roles take more work and can record all four. An example is CIDOC-CRM, a vocabulary for cultural heritage maintained by the documentation committee of the International Council of Museums.</p>
 </details>
 <div class="choice">
 <span class="box-label">Choice point</span>
@@ -137,7 +137,7 @@
 <p>Both the standardised value and the value the contributing institution supplied are usually in the data. Query both, so you can see where standardisation changed something.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
-<p>Common vocabularies make it easy to state a date and hard to state where it came from. Saying "this date comes from one printed catalogue, rests on an inference, and has been contested in print" takes deliberate modelling in the common schemas. CIDOC-CRM can record it, with more statements per claim; schema.org has no clear place for it.</p>
+<p>In schema.org, it is easy to state a date and hard to state where it came from. Saying "this date comes from one printed catalogue, rests on an inference, and has been contested in print" takes deliberate modelling in schema.org. CIDOC-CRM can record it, with more statements per claim; schema.org has no clear place for it.</p>
 <p>If you publish a claim without its source, later users will read it as an observation. That is how a date resting on one mid-century catalogue appears, unqualified, in a dozen records.</p>
 </div>
 <div class="box">
@@ -180,7 +180,7 @@
 </details>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
-<p>The entries you will want to add are those the field covers least: block cutters, printers, minor publishers, the poets in a <em>kyōka</em> anthology, single sheets. These entries are also challenged more often, because their evidence is usually in Japanese-language scholarship and specialist databases. Attach an ARC or NDL identifier to support them.</p>
+<p>The entries you will want to add are those the field covers least: block cutters, printers, minor publishers, the poets in a <em>kyōka</em> anthology, single sheets. These entries can also be challenged, because their evidence may be in Japanese-language scholarship and specialist databases. Attach an ARC or NDL identifier to support them.</p>
 </details>
 <div class="choice">
 <span class="box-label">Choice point</span>
@@ -193,7 +193,7 @@
 <dt>A specialist authority</dt>
 <dd>If you propose an entry to ARC, NDL or a subject register, the process is slower, and the result is reviewed. Choose this for entities in a field that already has a responsible institution.</dd>
 <dt>Your own published dataset</dt>
-<dd>This is the quickest option and often the right one. A documented concordance with a DOI (a permanent identifier for a publication) is a citable contribution that others can match against freely.</dd>
+<dd>This is the quickest option. A documented concordance with a DOI (a permanent identifier for a publication) is a citable contribution that others can match against freely.</dd>
 </dl>
 </div>
 <div class="box">

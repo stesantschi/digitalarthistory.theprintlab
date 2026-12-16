@@ -46,7 +46,7 @@
 <p>If you combine records from several sources, you will meet this problem. A mismatch shows that people decided differently: how to romanise a name, which of an artist's names to use, whether a work has one maker or several. These people worked in different institutions and for different purposes. When you merge the list, you choose between their decisions. In this module, you learn to make your choices visible.</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
-<p>Japanese names are written family name first. Western catalogues often reverse the order, usually without saying so.</p>
+<p>Japanese names are written family name first. Western catalogues may reverse the order, sometimes without saying so.</p>
 <p>Long vowels appear in four forms: with a macron (Ryōko), a doubled vowel (Ryouko), an <em>h</em> (Ohno), or unmarked (Ryoko). You will find all four forms in real records.</p>
 <p>Edo-period print designers also worked under art names (<a class="term" href="/glossary.html#go"><em>gō</em></a>) and changed them during their careers. Hokusai signed as Shunrō, Sōri, Taito, Iitsu and others <a class="cite" href="#src-clark2017">(Clark 2017)</a>. These are separate names for one person, so no spelling rule will connect them.</p>
 </details>
@@ -63,14 +63,14 @@
 <p>Before changing anything, check what the file contains: which columns there are, how many rows, and how many cells are empty in each column.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
-<p><strong>Encoding</strong> is the way a file stores text as numbers. Modern files use Unicode, an international standard that covers the writing systems of the world, including Japanese. Older Japanese exports often use Shift-JIS, an earlier standard for Japanese only.</p>
+<p><strong>Encoding</strong> is the way a file stores text as numbers. Modern files use Unicode, an international standard that covers the writing systems of the world, including Japanese. Older Japanese exports may use Shift-JIS, an earlier standard for Japanese only.</p>
 <p>If the wrong encoding is assumed, Japanese text turns into meaningless symbols: <span class="ja">文字化け</span>, <em>mojibake</em>. Before you decide that the file is damaged, open it again and choose <code>shift_jis</code> or <code>cp932</code> as the encoding. In Python, these are the names of Shift-JIS and of its Windows variant.</p>
 <p>The encoding is information about the institution's export system. You cannot learn anything about the print from it.</p>
 </details>
 <p>You can already learn something from the columns. If a file has separate fields for the artist in Latin script and in Japanese script, someone decided to treat these as two kinds of information.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
-<p>Empty cells are usually concentrated in the records of particular sources. One institution fills the Japanese-script field because it catalogues in Japanese; another leaves it empty because it transliterates on entry.</p>
+<p>Empty cells can be concentrated in the records of particular sources. One institution fills the Japanese-script field because it catalogues in Japanese; another leaves it empty because it transliterates on entry.</p>
 <p>A count of empty cells therefore shows you, above all, how the four sources catalogue.</p>
 </div>
 
@@ -78,7 +78,7 @@
 <p>List every form in which each artist's name appears, with how often it occurs. Then sort the forms into four kinds: differences of typing (capitals, spaces), of script (Latin or Japanese), of romanisation (Hokusai, Hokousaï), and different names for one person (Shunrō, Hokusai).</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
-<p>Katsushika is a place name Hokusai adopted as a surname; Hokusai is the <em>gō</em>. Western catalogues pair them by convention, but he rarely signed that way.</p>
+<p>Katsushika is a place name Hokusai adopted as a surname; Hokusai is the <em>gō</em>. Western catalogues pair them by convention, but his signatures do not always do so.</p>
 <p>A record giving only <em>Hokusai</em> still identifies him, because the <em>gō</em> is the identifying part. A record giving only <em>Katsushika</em> would not.</p>
 </details>
 
@@ -88,7 +88,7 @@
 <summary><span class="side-label">The computational operation</span></summary>
 <p>When you normalise, you apply one judgement to the whole column at once. Afterwards, you can no longer see the differences you removed.</p>
 <p>Unicode stores some characters in more than one form: full-width Ａ and half-width A look alike but are different characters. <code>NFKC</code> is a standard way of merging such forms <a class="cite" href="#src-uax15">(Unicode, UAX #15)</a>. It also merges forms that look different: it turns ① into 1.</p>
-<p>If you use it, you state that these differences are not evidence in your material. This is often true, but say so explicitly.</p>
+<p>If you use it, you state that these differences are not evidence in your material. This may be true, but say so explicitly.</p>
 </details>
 <div class="choice">
 <span class="box-label">Choice point</span>
@@ -97,7 +97,7 @@
 <dt>Spaces and capitals only</dt>
 <dd>This option is safe and reversible, but it solves only the simplest cases. It is a good default for a dataset you will publish.</dd>
 <dt>Add Unicode NFKC</dt>
-<dd>This option merges full-width and half-width forms, which is usually right for names. Apply it to the name column only, because it also changes other kinds of text.</dd>
+<dd>This option merges full-width and half-width forms, which suits a column of names. Apply it to the name column only, because it also changes other kinds of text.</dd>
 <dt>Remove macrons and accents</dt>
 <dd>This option matches Ryōko with Ryoko, but it also matches names that should stay apart. It removes information that the cataloguer recorded on purpose.</dd>
 <dt>Convert to lower case</dt>
@@ -126,7 +126,7 @@
 <h2 id="own">Use your own materials</h2>
 <ol>
 <li>Use your own export. A spreadsheet or a CSV file (a table saved as plain text, with commas between the cells) works, as long as it has a column of names.</li>
-<li>Do steps 1 and 2 first. Counting the spellings usually shows how large the task is.</li>
+<li>Do steps 1 and 2 first. When you count the spellings, you see how large the task is.</li>
 <li>Write your concordance from the spellings you counted, and fill in the evidence column from the first line onwards.</li>
 </ol>
 <p>Keep the concordance as a file of its own. You can reuse it in later projects on the same material, and you can publish it: a documented concordance is a contribution others can cite.</p>

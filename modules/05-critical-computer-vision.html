@@ -51,8 +51,8 @@
 </details>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
-<p>General models are trained mostly on photographs and Western art from the web. Early modern Japanese prints make up a tiny share.</p>
-<p>The training data therefore contain little of what organises this material: the conventions of actor portraits, <em>mitate</em> (visual parody by substitution), or the crest or robe pattern that identifies a figure. Edges, colour fields and texture dominate their measurements, so they often group prints by paper tone.</p>
+<p>General models are trained on large collections of images from the web. Check what the developers state about these images.</p>
+<p>No one has labelled these training images for what organises this material: the conventions of actor portraits, <em>mitate</em> (visual parody by substitution), or the crest or robe pattern that identifies a figure. Edges, colour fields and texture can dominate their measurements, so they can group prints by paper tone.</p>
 </details>
 <div class="box">
 <span class="box-label">Where this comes from</span>
@@ -60,7 +60,7 @@
 </div>
 
 <h2 id="plan">What we will do</h2>
-<p>This approach is often called distant viewing: you look at many images through measurements before you look at single images. You turn a set of images into embeddings (a list of numbers for each image), cluster them (group the images whose numbers are close), and look at each group. Then you test which features the groups follow, by comparing them with groups whose membership you already know. The places where the model fails to separate prints often show what the measure leaves out.</p>
+<p>Taylor Arnold and Lauren Tilton call this approach distant viewing <a class="cite" href="#src-arnold2023">(Arnold and Tilton 2023)</a>: you look at many images through measurements before you look at single images. You turn a set of images into embeddings (a list of numbers for each image), cluster them (group the images whose numbers are close), and look at each group. Then you test which features the groups follow, by comparing them with groups whose membership you already know. The places where the model fails to separate prints can show what the measure leaves out.</p>
 
 <p class="step-label">Step 1: Turn the images into embeddings</p>
 <p>Choose a model, run every image through it, and record the model's name, version and date.</p>
@@ -73,19 +73,19 @@
 <dt>A model fine-tuned on Japanese prints</dt>
 <dd>Fine-tuning means that you train a pretrained model further on your own images, which you have labelled by category. It separates prints better, but you need a labelled set to train on. The model can then output only the categories in your labels.</dd>
 <dt>Simple measures you compute yourself</dt>
-<dd>Examples are the distribution of colours, the density of edges and the area of ink. These features are crude, but you can name and defend each one in a footnote, and an argument often needs that more than performance.</dd>
+<dd>Examples are the distribution of colours, the density of edges and the area of ink. These features are crude, but you can name and defend each one in a footnote, and an argument may need that more than performance.</dd>
 </dl>
 </div>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
-<p>Common general models are CLIP <a class="cite" href="#src-radford2021">(Radford et al. 2021)</a>, trained on images with captions, and DINOv2 <a class="cite" href="#src-oquab2023">(Oquab et al. 2023)</a>, trained on images alone. They measure likeness differently, so comparing the two on the same prints is itself a test.</p>
+<p>Two general models are CLIP <a class="cite" href="#src-radford2021">(Radford et al. 2021)</a>, trained on images with captions, and DINOv2 <a class="cite" href="#src-oquab2023">(Oquab et al. 2023)</a>, trained on images alone. They measure likeness differently, so comparing the two on the same prints is itself a test.</p>
 </details>
 
 <p class="step-label">Step 2: Cluster, and look at every group</p>
 <p>Group the embeddings, then open each group and look at the images in it. This step shows whether the groups follow the prints or the way they were photographed.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
-<p>Expect several groups to follow the photograph. These are the common cases, roughly in order of frequency:</p>
+<p>Expect several groups to follow the photograph. Look for these cases:</p>
 <ul>
 <li><strong>Paper tone and staining.</strong> One institution's scans are warmer than another's, and this difference dominates the measurement.</li>
 <li><strong>Crop and margin.</strong> The sheet was photographed with or without a border, a backing board or a colour chart.</li>
@@ -100,7 +100,7 @@
 <div class="box">
 <span class="box-label">How to read this</span>
 <p>If a group matches one institution, it shows that institution's photography.</p>
-<p>A group that matches a series is more interesting and still open, because a series shares designer, publisher, palette, format and often a single photography session.</p>
+<p>A group that matches a series is more interesting and still open, because a series shares designer, publisher, palette, format and sometimes a single photography session.</p>
 <p>If a group matches neither, an art-historical argument may begin there.</p>
 </div>
 <div class="box">
@@ -115,7 +115,7 @@
 
 <p class="step-label">Step 4: Read what the model cannot separate</p>
 <p>List the prints the model consistently places together although you know they differ, and the prints it places apart although you know they belong together. Then ask what each boundary means.</p>
-<p>An example: two impressions of one design, photographed by two institutions, often sit further apart than two different designs photographed by one. That observation is reproducible, and it is direct evidence about digital mediation.</p>
+<p>An example: two impressions of one design, photographed by two institutions, can sit further apart than two different designs photographed by one. If you can reproduce this observation, it is direct evidence about digital mediation.</p>
 
 <p class="step-label">Step 5: From similarity to a claim about copying</p>
 <p>Two images that sit close together are similar. Whether one copies the other is a separate, art-historical claim. Before making it, place the pair on a scale of relations, from closest to loosest:</p>
@@ -130,7 +130,7 @@
 <p>With the model, you can find the candidates. To decide which relation applies, you need the evidence of the sheets: block damage, recutting, dates, publishers.</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
-<p>Blocks were reused, recut and sold on, and designs were copied across books, prints and painting manuals. A close match between two Edo images is therefore common, and the relation behind it varies.</p>
+<p>Blocks were reused, recut and sold on, and designs were copied across books, prints and painting manuals. You will therefore find close matches between Edo images, and the relation behind them varies.</p>
 </details>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>

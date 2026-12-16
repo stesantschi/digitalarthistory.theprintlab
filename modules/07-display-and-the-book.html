@@ -52,14 +52,14 @@
     <p>I want to put a book online so people can read it. Which viewer do I use, and what will it do to the book?</p>
   </div>
 
-  <p>To answer the first half of the question, you need the second. Every display tool is built on assumptions about what a book is, made by people who usually had a different kind of book in mind. You inherit those assumptions when you choose the tool.</p>
+  <p>To answer the first half of the question, you need the second. Every display tool is built on assumptions about what a book is, made by people who may have had a different kind of book in mind. You inherit those assumptions when you choose the tool.</p>
 
   <p>In this module, you work in three steps: state what the object requires, test each tool against that list, then build something and record the choices the tool made by default.</p>
 
   <details class="side side-japan">
     <summary><span class="side-label">The Japanese material</span></summary>
-    <p>Many viewers were designed for codices read left to right, in which the page is the unit and the image sits inside a text block.</p>
-    <p>An early modern Japanese illustrated book differs on each point. It reads right to left, its images often run across the gutter so that the opening is the composed surface, it comes in multi-volume sets that are one work, and its text and image share the same sheet.</p>
+    <p>A viewer designed for codices read left to right treats the page as the unit and places the image inside a text block.</p>
+    <p>An early modern Japanese illustrated book differs on each point. It reads right to left, its images can run across the gutter so that the opening is the composed surface, it comes in multi-volume sets that are one work, and its text and image share the same sheet.</p>
   </details>
 
 
@@ -77,7 +77,7 @@
     <li><h3><span class="num">04</span>Dispersal: one book, many copies</h3>
       <p>A printed book exists in multiple originals, and its copies and editions are dispersed across institutions and their databases. Each holder describes its copy differently, and the records do not always agree.</p></li>
     <li><h3><span class="num">05</span>Sets: several volumes are one work</h3>
-      <p>Three volumes catalogued as three items are three items in many systems, and one book on the shelf. Sets are not always complete, nor always identified as sets by the repositories that hold them.</p></li>
+      <p>Three volumes catalogued as three items are three items in a system that counts items, and one book on the shelf. Sets are not always complete, nor always identified as sets by the repositories that hold them.</p></li>
     <li><h3><span class="num">06</span>Titles: one book, several names</h3>
       <p>The title on the cover slip, the one at the head of the text and the one in a catalogue can all differ, and a volume may have been recorded under any of them.</p></li>
   </ol>
@@ -89,7 +89,7 @@
 
   <p>IIIF is a standard with which institutions share images so that any compatible viewer can show them. For each digitised object, an institution can publish a Manifest, a file that lists the images in order and describes how a viewer should show them. Find your book in at least two repositories and record, for each, what it says: the title in the record and the title on the book, where the date comes from, which volumes are held, and the address of the IIIF Manifest. Then open the book in each repository's own viewer and note which features work well and where the display goes wrong.</p>
 
-  <p>The Manifest address usually ends in <code>manifest.json</code>. Look for the IIIF logo (a small square of coloured bars) or a link reading “IIIF Manifest” near the image, right-click it and copy the link. If a viewer is already running on the page, the address is in its information panel. The address must start with <code>https</code>, and if one viewer shows nothing, try a second before deciding it is wrong.</p>
+  <p>The Manifest address may end in <code>manifest.json</code>. Look for the IIIF logo (a small square of coloured bars) or a link reading “IIIF Manifest” near the image, right-click it and copy the link. If a viewer is already running on the page, the address is in its information panel. The address must start with <code>https</code>, and if one viewer shows nothing, try a second before deciding it is wrong.</p>
 
   <p>The disagreements between the records are your first finding in this module.</p>
 
@@ -103,10 +103,10 @@
       <tr><td><a href="https://ndlsearch.ndl.go.jp/">NDL Search</a></td><td>No</td><td>Bibliographic records, separate from the Digital Collections. Good for secondary information.</td></tr>
       <tr><td><a href="https://www.wul.waseda.ac.jp/kotenseki/">Waseda Kotenseki</a></td><td>Some</td><td>Deep holdings and good images. Not every record has a Manifest.</td></tr>
       <tr><td><a href="https://pulverer.si.edu/">Pulverer Collection</a></td><td>No</td><td>The fullest English-language records for Japanese illustrated books, cover to cover, in a custom page-turner.</td></tr>
-      <tr><td><a href="https://www.si.edu/collections">Smithsonian collections</a></td><td>Yes</td><td>Manifest on the object page. Rights vary by unit: Libraries material is often CC0, the Freer Pulverer books carry conditions. For a multi-volume book, the Manifest may describe one image or several pages.</td></tr>
-      <tr><td><a href="https://www.britishmuseum.org/collection">British Museum</a></td><td>Some</td><td>Provenance detail. Image licensing is separate from the record. Few Manifests.</td></tr>
+      <tr><td><a href="https://www.si.edu/collections">Smithsonian collections</a></td><td>Yes</td><td>Manifest on the object page. Rights vary by unit, so check the rights for each object. For a multi-volume book, the Manifest may describe one image or several pages.</td></tr>
+      <tr><td><a href="https://www.britishmuseum.org/collection">British Museum</a></td><td>Some</td><td>Provenance detail. Image licensing is separate from the record.</td></tr>
       <tr><td><a href="https://www.metmuseum.org/art/collection">Metropolitan Museum</a></td><td>Images only</td><td>Open Access images under CC0, free to reuse. The object page serves its images through a IIIF image address, but the Met publishes no Manifests (checked December 16, 2026). Japanese titles and inscriptions are missing from the API and the CSV; see <a href="../guides/working-with-museum-data.html">Working with museum data</a>.</td></tr>
-      <tr><td><a href="https://collections.mfa.org/">MFA Boston</a></td><td>Some</td><td>Large Japanese holdings, often under copyright.</td></tr>
+      <tr><td><a href="https://collections.mfa.org/">MFA Boston</a></td><td>Some</td><td>Large Japanese holdings. Check the rights for each image.</td></tr>
       <tr><td><a href="https://collections.vam.ac.uk/">Victoria and Albert Museum</a></td><td>Some</td><td>Object-level records. Manifests at <code>iiif.vam.ac.uk/collections/{accession}/manifest.json</code>.</td></tr>
       <tr><td><a href="https://jpsearch.go.jp/">Japan Search</a></td><td>n/a</td><td>Searches several institutions at once. It does not merge their records, so one book can appear twice. A good starting point.</td></tr>
       <tr><td><a href="https://cultural.jp/">Cultural Japan</a></td><td>Some</td><td>Cross-institution search, and one of the fastest ways to find a Manifest.</td></tr>
@@ -126,13 +126,13 @@
     <table>
     <thead><tr><th>Book</th><th>What it makes you notice</th><th>Where to start</th></tr></thead>
     <tbody>
-      <tr><td><em>Hokusai manga</em> <span lang="ja">北斎漫画</span><br>Katsushika Hokusai, 1814–1878</td><td>Titles, dates and volume counts differ from place to place, and Meiji reprints are often catalogued as Edo originals.</td><td>Kokusho, then NDL, then any museum</td></tr>
+      <tr><td><em>Hokusai manga</em> <span lang="ja">北斎漫画</span><br>Katsushika Hokusai, 1814–1878</td><td>Titles, dates and volume counts differ from place to place, and Meiji reprints can be catalogued as Edo originals.</td><td>Kokusho, then NDL, then any museum</td></tr>
       <tr><td><em>Ehon mushi erabi</em> <span lang="ja">画本虫撰</span><br>Kitagawa Utamaro, 1788</td><td>Colour matters, and each repository renders it differently. Poems and images share one surface, so a viewer that treats the page as only picture or only text loses part of the meaning.</td><td>British Museum, Pulverer, NDL, Waseda</td></tr>
       <tr><td><em>Ehon seirō bijin awase</em> <span lang="ja">絵本青楼美人合</span><br>Suzuki Harunobu, 1770</td><td>Five volumes in full colour, verse and portrait interleaved. With this book, you test whether a viewer can keep a set together as one work.</td><td>Smithsonian</td></tr>
       <tr><td><em>Fugaku hyakkei</em> <span lang="ja">富嶽百景</span><br>Katsushika Hokusai, 1834–35</td><td>Reprinted for decades from worn blocks, so copies differ visibly. Good for comparing two impressions side by side.</td><td>NDL, Waseda, Met, MFA Boston</td></tr>
       <tr><td><em>Miyako meisho zue</em> <span lang="ja">都名所図会</span><br>Takehara Shunchōsai, 1780</td><td>Landscape views composed across the opening. A single-page viewer cuts every one in half.</td><td>NDL, Waseda, ARC</td></tr>
       <tr><td><em>Shiohi no tsuto</em> <span lang="ja">潮干のつと</span><br>Kitagawa Utamaro, c. 1789</td><td>Embossing, metallic pigment and blind printing, which flat digitisation records poorly.</td><td>Pulverer, British Museum, MFA</td></tr>
-      <tr><td><em>Onna daigaku takarabako</em> <span lang="ja">女大学宝箱</span><br>various, 1716 onward</td><td>One title, many editions decades apart, often catalogued with dates that belong to a different edition.</td><td>Kokusho first, then NDL and Waseda</td></tr>
+      <tr><td><em>Onna daigaku takarabako</em> <span lang="ja">女大学宝箱</span><br>various, 1716 onward</td><td>One title, many editions decades apart, sometimes catalogued with dates that belong to a different edition.</td><td>Kokusho first, then NDL and Waseda</td></tr>
       <tr><td><em>Wakan sansai zue</em> <span lang="ja">和漢三才図会</span><br>Terajima Ryōan, 1712</td><td>An encyclopedia in 105 volumes. With this book, you see how a display tool handles an object that is too large for it.</td><td>NDL, Waseda</td></tr>
     </tbody>
   </table>
@@ -155,19 +155,19 @@
 
   <p class="step-label">Step 1: Ask what the manifest already asserts</p>
 
-  <p>A viewer depends mainly on two fields in a IIIF manifest to get conditions 1 and 2 right: <code>viewingDirection</code> and <code>behavior</code> (<code>viewingHint</code> in version 2). Open the Manifest and look for them. They are frequently absent.</p>
+  <p>A viewer depends mainly on two fields in a IIIF manifest to get conditions 1 and 2 right: <code>viewingDirection</code> and <code>behavior</code> (<code>viewingHint</code> in version 2). Open the Manifest and look for them. In the case study below, only one of three Manifests states the reading direction.</p>
 
 
   <details class="side side-machine">
     <summary><span class="side-label">The computational operation</span></summary>
     <p><code>viewingDirection</code> takes one of four values and states which way the sequence runs. <code>right-to-left</code> is the one this material needs.</p>
-    <p>The <code>behavior</code> field states how the images are grouped: <em>paged</em> for a book shown as openings, <em>continuous</em> for a scroll, <em>individuals</em> for unrelated sheets. Individual <a class="term" href="/glossary.html#canvas">canvases</a> (the single views in a Manifest, usually one leaf each) can be marked <em>non-paged</em>, which is how covers and colour targets are kept out of the pairing.</p>
-    <p>If these fields are absent, a viewer uses its own defaults, which are usually left to right and single pages. The viewer shows no error, and the book appears backwards.</p>
+    <p>The <code>behavior</code> field states how the images are grouped: <em>paged</em> for a book shown as openings, <em>continuous</em> for a scroll, <em>individuals</em> for unrelated sheets. Individual <a class="term" href="/glossary.html#canvas">canvases</a> (the single views in a Manifest, one leaf or one opening each) can be marked <em>non-paged</em>, which is how covers and colour targets are kept out of the pairing.</p>
+    <p>If these fields are absent, the default of the IIIF specification applies: left to right, and leaves are paired only if the Manifest declares <em>paged</em>. The viewer shows no error, and the book appears backwards.</p>
   </details>
 
   <div class="box">
     <span class="box-label">How to read this</span>
-    <p>The commonest finding is a missing <code>viewingDirection</code>. The institution has published the book without saying which way it reads, so the viewer uses its default, which is usually left to right.</p>
+    <p>In the case study below, two of three Manifests have no <code>viewingDirection</code>. The institution has published the book without saying which way it reads, so the viewer uses the default, which is left to right.</p>
     <p>A stated value has limits too. If a Manifest declares <code>paged</code>, the viewer pairs the leaves, but the Manifest does not state which leaves belong together. One extra image near the front, such as a cover or a title slip, shifts every opening after it. A single unmarked sheet is enough to break condition 2.</p>
   </div>
 
@@ -186,16 +186,16 @@
 
   <details class="side side-machine">
     <summary><span class="side-label">The computational operation</span></summary>
-    <p>Reader agency is rarely a setting. It depends on the data model.</p>
+    <p>Reader agency depends on the data model of the tool, which you cannot change in its settings.</p>
     <p>If a tool stores a list of scenes in order, readers can only go through it in order. If a tool stores items with properties, readers can sort, filter and enter it anywhere, and it is hard to make them follow a sequence.</p>
-    <p>So the choice of tool usually settles this question before anyone asks it.</p>
+    <p>So when you choose a tool, you may already have settled this question.</p>
   </details>
 
   <h3>How does the text meet the image?</h3>
 
   <p>There are three arrangements, listed here in increasing order of difficulty and of usefulness.</p>
 
-  <p><strong>Beside.</strong> A caption, a metadata panel or a paragraph is placed next to a picture. This arrangement is the most frequent. The reader has to connect text and image, which is hard with an unfamiliar script or iconography.</p>
+  <p><strong>Beside.</strong> A caption, a metadata panel or a paragraph is placed next to a picture. Six of the ten tools in the table below use it. The reader has to connect text and image, which is hard with an unfamiliar script or iconography.</p>
 
   <p><strong>Over.</strong> The text controls the view: with each step of the narrative, the image pans and zooms to the part being discussed. The reader is shown where to look.</p>
 
@@ -203,7 +203,7 @@
 
   <details class="side side-japan">
     <summary><span class="side-label">The Japanese material</span></summary>
-    <p>This axis matters more for this material than for many others, because so much of what a reader needs is <em>positional</em>: a seal in a corner, a signature at a particular edge, a publisher's mark, a cartouche, a line of verse on the facing leaf that comments on the image.</p>
+    <p>This axis matters for this material, because much of what a reader needs is <em>positional</em>: a seal in a corner, a signature at a particular edge, a publisher's mark, a cartouche, a line of verse on the facing leaf that comments on the image.</p>
     <p>With a caption beside the picture, a reader who cannot yet read the script has to locate the thing being described. If you attach the note to the region, the reader no longer has to do this, and the object stays visible.</p>
   </details>
 
@@ -240,7 +240,7 @@
     <dt><a href="https://storiiies-editor.cogapp.com/">Storiiies</a> (free account)</dt>
     <dd>You give Storiiies a Manifest and a specific page, and it creates an annotated story that you can share. Add a title and an email address; the editing link arrives by email. Zoom until one detail fills the frame and click “Add annotation”. See a <a href="https://storiiies.cogapp.com/view/768x5/Miniature-garden-page">finished example</a>.</dd>
     <dt><a href="https://view.collections.yale.edu/m3/">Mirador</a> (no account)</dt>
-    <dd>Mirador is a research viewer that many libraries and museums use. Open a second window and set the two to different pages or to two different copies, with deep zoom and annotation in both. It is built for comparison: what you draw is lost on reload, so export the workspace before closing the tab. One-click alternative: <code>projectmirador.org/embed/?iiif-content=</code> followed by the Manifest address.</dd>
+    <dd>Mirador is a research viewer used by libraries and museums. Open a second window and set the two to different pages or to two different copies, with deep zoom and annotation in both. It is built for comparison: what you draw is lost on reload, so export the workspace before closing the tab. One-click alternative: <code>projectmirador.org/embed/?iiif-content=</code> followed by the Manifest address.</dd>
     <dt><a href="https://storymap.knightlab.com/">StoryMapJS</a> (Google account)</dt>
     <dd>StoryMapJS moves a reader through points on a map, with one image and a short text at each point. It takes uploaded image files, so the record stays behind: reading direction, rights and the link to the library are lost. It suits books about places, or where the place of production matters. Ask first: which places does my book discuss? <a href="https://youtu.be/l8QbczQgCmo">Tutorial</a>.</dd>
   </dl>
@@ -248,7 +248,7 @@
   <h4>Further IIIF tools</h4>
   <dl class="tools">
     <dt><a href="https://universalviewer.io/">Universal Viewer</a></dt>
-    <dd>Many museums embed this viewer on their pages. It shows IIIF images, audio and video, and also 3D models and PDF files.</dd>
+    <dd>Libraries and museums embed this viewer on their pages. It shows IIIF images, audio and video, and also 3D models and PDF files.</dd>
     <dt><a href="https://glycerine.io/try-viewer">Glycerine Viewer</a></dt>
     <dd>Drag the IIIF logo from a museum page onto it. It is a workbench in which several people annotate collections together.</dd>
     <dt><a href="https://manifest-editor.digirati.services/">Digirati Manifest Editor</a></dt>
@@ -295,7 +295,7 @@
     </tbody>
   </table>
 
-  <p>Keep the completed table. A comparison of display tools against stated conditions, for one kind of object, is publishable in its own right. It is rare, because it requires knowing the object well enough to state the conditions.</p>
+  <p>Keep the completed table. A comparison of display tools against stated conditions, for one kind of object, is publishable in its own right. Such a comparison requires knowing the object well enough to state the conditions.</p>
 
   <p>Add four practical tests: can you zoom far enough to see block wear, does it show the date and the rights, does a shared link work for someone else, and which device and browser did you use? Then note what it got wrong.</p>
 
@@ -325,7 +325,7 @@
 
   <p class="step-label">Step 5: Write the captions</p>
 
-  <p>Write for a reader who is intelligent and new to your book, in about 150 words, the length of a museum label. Four rules cover the common cases:</p>
+  <p>Write for a reader who is intelligent and new to your book, in about 150 words, the length of a museum label. Follow four rules:</p>
 
   <ul>
     <li><strong>Put the object at the centre.</strong> Point at what is visible: the line, the wear, the design across the fold. If a sentence would also be true of another book, move it elsewhere.</li>
@@ -376,7 +376,7 @@
   <div class="box">
     <span class="box-label">What the workshop added</span>
     <ul>
-      <li><strong>Many errors come from missing information.</strong> Where the manifest has no value, the viewer uses its default. To find the source of an error, check each layer in turn: the book, the images, the manifest, the viewer, your display.</li>
+      <li><strong>In the workshop, many errors came from missing information.</strong> Where the manifest has no value, the viewer uses its default. To find the source of an error, check each layer in turn: the book, the images, the manifest, the viewer, your display.</li>
       <li><strong>Look for a stated licence.</strong> A link to a terms page is not enough. If reuse is unconfirmed, link to the record instead of showing the image.</li>
       <li><strong>The same book in three tools.</strong> Mirador showed two copies side by side, with the spoken argument in place of a caption; Storiiies led a reader through one opening, detail by detail (<a href="https://storiiies.cogapp.com/view/768x5/Miniature-garden-page">example</a>); StoryMapJS showed where the copies are held.</li>
       <li><strong>Choose the tool to suit the argument.</strong> Before opening any tool, write down what the book is, which openings you will show, what the audience should understand, and what the material needs a tool to do.</li>

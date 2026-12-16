@@ -42,7 +42,7 @@
 <p>The examples come from the Metropolitan Museum of Art: its Collection API (an interface through which a program can request records one by one), its catalogue file <code>MetObjects.csv</code> (one large table of all its objects, published on GitHub), and <em>ukiyoe_images</em>, a sample of 473 Japanese prints drawn from them. Golnaz Sarkar Farshi prepared this sample for the seminar <em>Networks of Information</em> (spring 2027). Her notebook, which builds the sample, is in her repository <a href="https://gitlab.uzh.ch/golnaz.sarkarfarshi/data_literacy_intro">data_literacy_intro</a> on the UZH GitLab. The figures in this guide were checked on December 16, 2026. The same points apply to other museums, with other field names.</p>
 
 <h2 id="model">Where the information goes</h2>
-<p>A dataset on prints is several steps away from the print. At each step, some information is added, some is simplified, and some is left out. The model below shows the steps and what typically happens at each.</p>
+<p>A dataset on prints is several steps away from the print. At each step, some information is added, some is simplified, and some is left out. The model below shows the steps and what can happen at each.</p>
 <figure class="figure-wide">
 <div style="overflow-x:auto" tabindex="0" aria-label="Diagram, scrolls sideways on small screens">
 <svg viewBox="0 0 1040 470" role="img" aria-labelledby="model-title model-desc" style="width:100%;min-width:760px;height:auto;font-family:var(--sans)">
@@ -103,7 +103,7 @@
 </div>
 <figcaption><span class="fig-title">Five steps from the print to a dataset.</span> Purple: the Japanese material. Blue: what institutions and their systems make of it. Vermilion: the decisions you make. The arrow back marks the check against the object.</figcaption>
 </figure>
-<p>The model has two consequences. First, a field in a dataset is evidence of the step that made it, as well as of the print. Second, an error found in the data is often corrected only by going back to the print, or to the best image of it.</p>
+<p>The model has two consequences. First, a field in a dataset is evidence of the step that made it, as well as of the print. Second, to correct an error found in the data, you may need to go back to the print, or to the best image of it.</p>
 
 <h2 id="ten">Ten points to check</h2>
 <p>Each point gives what the object is, what the data does with it, a check you can run, and what to do. The checks assume a table with the Met API’s field names, such as <em>ukiyoe_images</em>, loaded with <code>pandas</code>, a Python library for tables. Replace the file name with the name of your own file:</p>
@@ -114,7 +114,7 @@ df = pd.read_csv("your_data.csv")</code></pre></div>
 
 <ol class="rows">
 <li id="people"><h3><span class="num">01</span>Who made it</h3>
-<p><strong>The object.</strong> A print is the work of several people: the designer, the block cutter, the printer and the publisher, and on many prints a calligrapher or the poets whose verses are printed on the sheet (see <a class="term" href="../glossary.html#four-hands">the four hands</a>). The designer is the person Western catalogues call the artist.</p>
+<p><strong>The object.</strong> A print is the work of several people: the designer, the block cutter, the printer and the publisher, and on some prints a calligrapher or the poets whose verses are printed on the sheet (see <a class="term" href="../glossary.html#four-hands">the four hands</a>). The designer is the person Western catalogues call the artist.</p>
 <p><strong>In the data.</strong> The Met lists people with roles in <code>constituents</code>, but the roles are coarse. The carver Yokogawa Horitake is entered as “Engraved by Yokogawa Horitake” with the role “Calligrapher” (JP1550). A donor’s estate appears as “Made by Estate of Samuel Isham” with the role “Artist” (JP832). In the catalogue file, the first name in the artist field is not always the designer.</p>
 <div class="code"><pre><code>def designer(c):
     people = json.loads(c) if isinstance(c, str) else []
@@ -128,7 +128,7 @@ df[df["designer"] != df["artistDisplayName"]]</code></pre></div>
 <p class="note">What to do: take the designer from the first person with the role “Artist” in <code>constituents</code>, and keep everyone else in a separate column. Never group or count by the first name in a list of makers.</p></li>
 
 <li id="units"><h3><span class="num">02</span>One record is not one sheet</h3>
-<p><strong>The object.</strong> Prints were often designed as diptychs, triptychs or longer sets, and sold in series. A set may survive whole, in parts, or mounted in an album.</p>
+<p><strong>The object.</strong> Prints could be designed as diptychs, triptychs or longer sets, and some were issued in series. A set may survive whole, in parts, or mounted in an album.</p>
 <p><strong>In the data.</strong> The unit depends on the holder. The triptych JP173a–c is one record; so is JP150. Three sheets of one set of play scenes are three records (JP1094c, e, f). An album of 72 prints is one record (1984.210.1–.72).</p>
 <div class="code"><pre><code>sets = df["medium"].str.contains("ptych|album", case=False, na=False)
 parts = df["accessionNumber"].str.contains(r"[a-z]$", na=False)
@@ -136,7 +136,7 @@ df[sets | parts][["accessionNumber", "title", "medium"]]</code></pre></div>
 <p class="note">What to do: decide the unit of your analysis before you count. State it: sheet, design, set, or record.</p></li>
 
 <li id="books"><h3><span class="num">03</span>Books are not prints</h3>
-<p><strong>The object.</strong> An illustrated book (<a class="term" href="../glossary.html#ehon">ehon</a>) is a sequence of openings, often in several volumes. Its pictures are designed across the opening.</p>
+<p><strong>The object.</strong> An illustrated book (<a class="term" href="../glossary.html#ehon">ehon</a>) is a sequence of openings, sometimes in several volumes. Its pictures are designed across the opening.</p>
 <p><strong>In the data.</strong> The Met has a separate class, “Illustrated Books”, so a filter on “Prints” leaves books out. Some albums are classed as “Prints” (JIB170, an album of 56 prints by Keisai Eisen, with 59 images). The first image alone does not represent a book or an album.</p>
 <div class="code"><pre><code>def n_images(row):
     extra = row["additionalImages"]
@@ -148,8 +148,8 @@ df.sort_values("n_images", ascending=False).head(10)</code></pre></div>
 <p class="note">What to do: include “Illustrated Books” when your question concerns books, and keep all images of a book in their order.</p></li>
 
 <li id="dates"><h3><span class="num">04</span>Dates as written and as stored</h3>
-<p><strong>The object.</strong> Commercial prints are dated from publishers’ marks, censor seals, signatures and series. Many dates are approximate, and museums disagree.</p>
-<p><strong>In the data.</strong> The Met keeps the date as text (<code>objectDate</code>) and as two stored years (<code>objectBeginDate</code>, <code>objectEndDate</code>) for searching. The stored range is often wider: “ca. 1830–32” is stored as 1820–1842 (JP13). Some ranges are errors: “ca. 1795–99” is stored as 1795–1899 (JP3045). One record has the artist’s life dates as the date of the print (JP2832). Searches and charts use the stored years.</p>
+<p><strong>The object.</strong> Commercial prints are dated from publishers’ marks, censor seals, signatures and series. Dates can be approximate, and museums can disagree about them. In <em>ukiyoe_images</em>, 162 of 473 dates begin with “ca.”.</p>
+<p><strong>In the data.</strong> The Met keeps the date as text (<code>objectDate</code>) and as two stored years (<code>objectBeginDate</code>, <code>objectEndDate</code>) for searching. The stored range can be wider: “ca. 1830–32” is stored as 1820–1842 (JP13). Some ranges are errors: “ca. 1795–99” is stored as 1795–1899 (JP3045). One record has the artist’s life dates as the date of the print (JP2832). Searches and charts use the stored years.</p>
 <div class="code"><pre><code>df["span"] = df["objectEndDate"] - df["objectBeginDate"]
 df.sort_values("span", ascending=False)[
     ["accessionNumber", "objectDate", "objectBeginDate", "objectEndDate"]
@@ -161,17 +161,17 @@ df.sort_values("span", ascending=False)[
 <p><strong>In the data.</strong> The catalogue gives one preferred name. Kanji are added to some names and not to others: in the sample, 26 of 239 artist names have kanji. The same artist can appear in several spellings.</p>
 <div class="code"><pre><code>has_kanji = df["artistDisplayName"].str.contains(r"[぀-鿿]", na=False)
 df.groupby("artistWikidata_URL")["artistDisplayName"].unique()</code></pre></div>
-<p class="note">What to do: group by an identifier, a number that stands for one person regardless of spelling. Wikidata and the Getty Union List of Artist Names (ULAN) both provide such identifiers, and the Met gives Wikidata links for many artists. Spellings vary between records. Record the name as signed separately from the preferred name.</p></li>
+<p class="note">What to do: group by an identifier, a number that stands for one person regardless of spelling. Wikidata and the Getty Union List of Artist Names (ULAN) both provide such identifiers, and the Met gives a Wikidata link for the artist in 320 of the 473 records in <em>ukiyoe_images</em>. Spellings vary between records. Record the name as signed separately from the preferred name.</p></li>
 
 <li id="titles"><h3><span class="num">06</span>Titles</h3>
-<p><strong>The object.</strong> On many prints, the title and series title are printed in a cartouche, in Japanese.</p>
-<p><strong>In the data.</strong> The Met API and the catalogue file have one title field, usually in English, often with the Japanese title in rōmaji in brackets. Kanji appear in 2 of 473 titles in the sample. The Met web page for JP13 shows the Japanese title, 冨嶽三十六景　身延川裏不二; the export does not contain it.</p>
+<p><strong>The object.</strong> Prints can have their title and series title printed in a cartouche, in Japanese.</p>
+<p><strong>In the data.</strong> The Met API and the catalogue file have one title field, in English. In <em>ukiyoe_images</em>, 127 of 473 titles add a Japanese title in rōmaji in brackets. Kanji appear in 2 of 473 titles in the sample. The Met web page for JP13 shows the Japanese title, 冨嶽三十六景　身延川裏不二; the export does not contain it.</p>
 <div class="code"><pre><code>df["title"].str.contains(r"[぀-鿿]", na=False).sum()
 df["title"].str.contains(r"\(", na=False).sum()   # rōmaji in brackets</code></pre></div>
 <p class="note">What to do: do not expect to link records to Japanese databases by title. Read the cartouche from the full-size image, or use a database that records Japanese titles, such as the ARC Ukiyo-e Portal Database.</p></li>
 
 <li id="terms"><h3><span class="num">07</span>Terms</h3>
-<p><strong>The object.</strong> <a class="term" href="../glossary.html#ukiyo-e">Ukiyo-e</a> belongs to the Edo period. Woodblock prints of the Meiji period and later are not ukiyo-e in this sense. <a class="term" href="../glossary.html#nishiki-e">Nishiki-e</a> is a technical term for colour prints from the 1760s on, and <a class="term" href="../glossary.html#surimono">surimono</a> are privately commissioned prints, usually with poems.</p>
+<p><strong>The object.</strong> <a class="term" href="../glossary.html#ukiyo-e">Ukiyo-e</a> belongs to the Edo period. Woodblock prints of the Meiji period and later are not ukiyo-e in this sense. <a class="term" href="../glossary.html#nishiki-e">Nishiki-e</a> is a technical term for colour prints from the 1760s on, and <a class="term" href="../glossary.html#surimono">surimono</a> are privately commissioned prints, many of them with poems.</p>
 <p><strong>In the data.</strong> Format and technique are written into the free-text field <code>medium</code>: “Triptych of woodblock prints (nishiki-e)”, “Woodblock print (surimono)”, “vertical ōban”. The <code>period</code> field has variant spellings, and some records have none.</p>
 <div class="code"><pre><code>df["period"].value_counts(dropna=False)
 df[df["objectBeginDate"] &gt; 1868][["accessionNumber", "title", "period"]]</code></pre></div>

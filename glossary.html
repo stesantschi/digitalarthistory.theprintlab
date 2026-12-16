@@ -91,7 +91,7 @@
 <dt id="annotation">Annotation</dt>
 <dd>
 <p>A note bound to a region of an image rather than placed beside it. The IIIF and W3C annotation models make the binding explicit (this text is about that rectangle on that canvas), so the note travels with the image, can be exported, and can be cited.</p>
-<p>Many display tools put text next to a picture and leave the joining to the reader. For material where position matters (a seal in a corner, a signature at an edge, a line of verse on the facing leaf), that joining is the work a reader new to the material cannot do.</p>
+<p>Six of the ten tools in the table in module 7 put text next to a picture and leave the joining to the reader. For material where position matters (a seal in a corner, a signature at an edge, a line of verse on the facing leaf), that joining is the work a reader new to the material cannot do.</p>
 <p class="seealso">In module 7, this is one of two axes on which you place a display tool.</p>
 </dd>
 <dt id="api">API</dt>
@@ -113,12 +113,12 @@
 <dt id="censor-seal">Censor seal <span class="ja">改印</span></dt>
 <dd>
 <p>A small stamped mark showing that a design passed official approval before printing. The systems changed several times through the Edo period, and the form of the seal is therefore datable.</p>
-<p>This makes it one of the few dating claims made on the sheet itself, as distinct from a date a cataloguer inferred. Where a record gives a date and the sheet gives a seal, the seal is the stronger evidence.</p>
+<p>This makes it a dating claim made on the sheet itself, as distinct from a date a cataloguer inferred. Where a record gives a date and the sheet gives a seal, the seal is the stronger evidence.</p>
 </dd>
 <dt id="colophon">Colophon <span class="ja">奥付</span></dt>
 <dd>
 <p>The block of publication information at the end of a Japanese book: publisher, address, date, sometimes the names of others involved.</p>
-<p>It is the book stating its own origins, and it is the first place to look when a record's date has no visible source. A book whose colophon is missing, replaced or reused across editions is a case in which records often go wrong.</p>
+<p>It is the book stating its own origins, and it is the first place to look when a record's date has no visible source. A book whose colophon is missing, replaced or reused across editions is a case in which records can go wrong.</p>
 </dd>
 </dl></div>
 <div class="gl gl-machine"><dl class="glossary">
@@ -129,7 +129,7 @@
 </dd>
 <dt id="canvas">Canvas</dt>
 <dd>
-<p>One view in a digitised object: usually one leaf, sometimes one opening. The word is unfortunate. It comes from IIIF's design, where each view is a blank surface onto which images are placed, and has nothing to do with painting.</p>
+<p>One view in a digitised object: one leaf or one opening, depending on how the object was photographed. The word is unfortunate. It comes from IIIF's design, where each view is a blank surface onto which images are placed, and has nothing to do with painting.</p>
 <p>Counting canvases gives you the digitised extent, which is a different quantity from the extent of the book. Covers, colour charts and rulers also receive canvases.</p>
 </dd>
 <dt id="cc0">CC0</dt>
@@ -145,7 +145,7 @@
 <dt id="cidoc-crm">CIDOC-CRM and CRMinf</dt>
 <dd>
 <p>The museum sector's shared vocabulary for cultural heritage data. Its organising move is to describe <em>events</em> rather than objects: a production, with participants in distinct roles, at a time, in a place. That costs several more statements per claim and lets you say that four people made a print.</p>
-<p><strong>CRMinf</strong> is its extension for argumentation, supplying classes for belief, inference and premise, so that an assertion can be recorded as held by someone, on stated grounds, at a given strength. Many vocabularies have no equivalent, so projects often improvise how they record the provenance of claims.</p>
+<p><strong>CRMinf</strong> is its extension for argumentation, supplying classes for belief, inference and premise, so that an assertion can be recorded as held by someone, on stated grounds, at a given strength. Schema.org has no equivalent, so a project that uses it has to devise its own way to record the provenance of claims.</p>
 <p class="seealso">Module 3 weighs it against schema.org. See also <a class="term" href="#researchspace">ResearchSpace</a>.</p>
 </dd>
 <dt id="clustering">Clustering</dt>
@@ -211,17 +211,17 @@
 <dt id="embedding">Embedding</dt>
 <dd>
 <p>A list of numbers that a model computes for an image or a text. Items that the model treats as similar receive similar numbers, so you can sort or group thousands of images by computation.</p>
-<p>What the model treats as similar depends on the images it was trained on, and these were mainly photographs. In module 5, you test what this means for prints.</p>
+<p>What the model treats as similar depends on the images it was trained on. Check what the developers state about these images. In module 5, you test what this means for prints.</p>
 <p class="seealso">See also <a class="term" href="#clustering">clustering</a>.</p>
 </dd>
 <dt id="encoding">Encoding</dt>
 <dd>
-<p>How text is stored as numbers. Modern files use Unicode, which covers Japanese, and older Japanese files often use Shift-JIS, which does not travel.</p>
+<p>How text is stored as numbers. Modern files use Unicode, which covers Japanese, and older Japanese files may use Shift-JIS, which other systems can read incorrectly.</p>
 <p>If the wrong encoding is used, the text appears as <a class="term" href="#mojibake">mojibake</a> (<span class="ja">文字化け</span>), shown as boxes or nonsense. The fix is to tell the program which encoding the file uses, rather than letting it guess.</p>
 </dd>
 <dt id="endpoint">Endpoint</dt>
 <dd>
-<p>The particular address an <a class="term" href="#api">API</a> answers at. Institutions move them, retire them and rename them, usually without announcement.</p>
+<p>The particular address an <a class="term" href="#api">API</a> answers at. Institutions can move, retire or rename them, sometimes without announcement.</p>
 <p>A module that hard-codes an endpoint has a lifespan. A module that ships with <a class="term" href="#cached-data">cached data</a> does not.</p>
 </dd>
 </dl></div>
@@ -284,14 +284,14 @@
 <dt id="japan-search">Japan Search <span class="ja">ジャパンサーチ</span></dt>
 <dd>
 <p>A national <a class="term" href="#aggregator">aggregator</a> gathering records from Japanese museums, libraries, archives and universities into one search.</p>
-<p>It inherits its fields from its contributors, so a record found there is generally the contributing institution's record, reshaped. Finding the same claim in Japan Search and at the contributing museum is one claim seen twice.</p>
+<p>It inherits its fields from its contributors, so a record found there is based on the contributing institution's record, reshaped. Finding the same claim in Japan Search and at the contributing museum is one claim seen twice.</p>
 <p>It publishes its aggregate as RDF and answers SPARQL queries. On the way in, values for time, place and person are normalised as far as possible and given URIs. This makes the whole searchable, and it is a decision made on your behalf before you see a record. You work with this directly in module 3.</p>
 </dd>
 </dl></div>
 <div class="gl gl-machine"><dl class="glossary">
 <dt id="json">JSON</dt>
 <dd>
-<p>A way of writing labelled values and nested lists in plain text, readable by a person and by a machine. IIIF <a class="term" href="#manifest">manifests</a> and many museum APIs use it.</p>
+<p>A way of writing labelled values and nested lists in plain text, readable by a person and by a machine. IIIF <a class="term" href="#manifest">manifests</a> and the Met's Collection API use it.</p>
 <p>Opening one for the first time looks forbidding: brackets, quotation marks, colons. It is a list of labels and their values, indented to show what sits inside what. Nothing more.</p>
 </dd>
 </dl></div>
@@ -320,7 +320,7 @@
 <dt id="meiji-prints">Meiji prints</dt>
 <dd>
 <p>Woodblock prints of the Meiji period (1868–1912) and later: new subjects such as the modern city, war and Western dress, and new imported pigments.</p>
-<p>They continue the technique of ukiyo-e but not its world. In museum data they are distinguished from Edo prints only by the date and period fields, which are not always filled.</p>
+<p>They continue the technique of ukiyo-e but not its world. In museum data they are distinguished from Edo prints only by the date and period fields, which are not always filled: in <em>ukiyoe_images</em>, 36 of 473 records have no period.</p>
 </dd>
 <dt id="meisho">Meisho <span class="ja">名所</span></dt>
 <dd>
@@ -342,11 +342,11 @@
 <dt id="metadata">Metadata</dt>
 <dd>
 <p>Description of a thing, as distinct from the thing. A catalogue card is metadata; the book is not.</p>
-<p>The word suggests neutrality and objectivity. Each field in a record was entered by a person, from a source, and the record rarely names that source.</p>
+<p>The word suggests neutrality and objectivity. Each field in a record was entered by a person, from a source, and the record does not always name that source.</p>
 </dd>
 <dt id="mojibake">Mojibake <span class="ja">文字化け</span></dt>
 <dd>
-<p>Text displayed as boxes, question marks or unrelated characters, because a program read the file with the wrong <a class="term" href="#encoding">encoding</a>. Japanese text is affected more often than English text: older Japanese files use Shift-JIS, and current software expects UTF-8.</p>
+<p>Text displayed as boxes, question marks or unrelated characters, because a program read the file with the wrong <a class="term" href="#encoding">encoding</a>. Japanese text is affected because older Japanese files may use Shift-JIS, while current software expects UTF-8. Plain English letters are stored the same way in both, so English text is less exposed.</p>
 <p>To repair it, open the file again and state its encoding. Do not save the garbled version, because the original characters can then be lost.</p>
 </dd>
 </dl></div>
@@ -363,7 +363,7 @@
 <dt id="nishiki-e">Nishiki-e <span class="ja">錦絵</span></dt>
 <dd>
 <p>Brocade pictures: woodblock prints in full colour, printed from several blocks, made from the 1760s on.</p>
-<p>The term names a technique and says nothing about the period. Museum records use it for Edo and for Meiji prints alike, usually inside the free-text medium field.</p>
+<p>The term names a technique and says nothing about the period. In the Met data, the term appears in the free-text medium field, for Edo and for Meiji prints alike: in <em>ukiyoe_images</em>, 59 records use it.</p>
 </dd>
 </dl></div>
 <div class="gl gl-machine"><dl class="glossary">
@@ -397,8 +397,8 @@
 </dd>
 <dt id="opening">Opening <span class="ja">見開き</span></dt>
 <dd>
-<p>Two facing leaves seen together. In an early modern Japanese illustrated book the opening, rather than the page, is the composed surface: images often run across the gutter, and a design read one leaf at a time is a design cut in half.</p>
-<p>Many viewers show single pages by default, and do so tidily enough that the loss is easy to miss.</p>
+<p>Two facing leaves seen together. In an early modern Japanese illustrated book the opening, rather than the page, is the composed surface: images can run across the gutter, and where they do, a design read one leaf at a time is cut in half.</p>
+<p>A viewer that shows single pages does so tidily enough that the loss is easy to miss.</p>
 <p class="seealso">Module 7 makes this the first of six conditions.</p>
 </dd>
 </dl></div>
@@ -415,8 +415,8 @@
 <div class="gl gl-machine"><dl class="glossary">
 <dt id="pretrained-model">Pretrained model</dt>
 <dd>
-<p>A model that its developers have already trained, usually on millions of images or texts from the web, and that you use as it is. CLIP and DINOv2, used in module 5, are pretrained models.</p>
-<p>Its sense of similarity comes from its training data, which contain few Japanese prints. Record the model's name and version, because a new version can give different results.</p>
+<p>A model that its developers have already trained, on a large collection of images or texts, and that you use as it is. CLIP and DINOv2, used in module 5, are pretrained models.</p>
+<p>What it measures as similar depends on its training data. Check what the developers state about these data before you apply the model to prints. Record the model's name and version, because a new version can give different results.</p>
 </dd>
 </dl></div>
 </section>
@@ -469,12 +469,12 @@
 <div class="gl gl-japan"><dl class="glossary">
 <dt id="series">Series <span class="ja">揃物</span></dt>
 <dd>
-<p>A set of prints issued under a common title (<em>soroimono</em>), such as Hokusai's <em>Thirty-six Views of Mount Fuji</em>. The series title is usually printed on each sheet, often in the same cartouche as the title of the single print.</p>
-<p>At the Met, the English series title and the print title often share one title field, separated by a colon. To group prints by series, you have to split that field first.</p>
+<p>A set of prints issued under a common title (<em>soroimono</em>), such as Hokusai's <em>Thirty-six Views of Mount Fuji</em>. The series title can be printed on each sheet, sometimes in the same cartouche as the title of the single print.</p>
+<p>At the Met, the print title and the series title can share one title field, in the form "title, from the series series title". In <em>ukiyoe_images</em>, 28 of 473 titles have this form. To group prints by series, you have to split that field first.</p>
 </dd>
 <dt id="state">State, impression, edition</dt>
 <dd>
-<p>These are three different claims, and records often conflate them.</p>
+<p>These are three different claims, and records can conflate them.</p>
 <p>An <strong>impression</strong> is one sheet pulled from the blocks. An <strong>edition</strong> is a printing run. A <strong>state</strong> is a stage of the blocks themselves, after recutting, replacement or the addition of a new publisher's mark.</p>
 <p>Blocks wear across thousands of impressions, so two sheets from one set of blocks can differ visibly. Where a record says "another impression", ask which of the three it means.</p>
 </dd>
@@ -484,8 +484,8 @@
 </dd>
 <dt id="surimono">Surimono <span class="ja">摺物</span></dt>
 <dd>
-<p>Privately commissioned prints, often for poetry circles, printed in small numbers with costly techniques such as metallic pigments and blind embossing. Many include poems, and the poem is part of the work.</p>
-<p>In the Met data, the poems are not transcribed and the poets are rarely named, so a dataset keeps the picture of a surimono and leaves out its text.</p>
+<p>Privately commissioned prints, for example for poetry circles, printed in small numbers with costly techniques such as metallic pigments and blind embossing. Many include poems, and the poem is part of the work.</p>
+<p>In the Met data, the poems are not transcribed, and in <em>ukiyoe_images</em> the API names a calligrapher for only 6 of 473 records, so a dataset keeps the picture of a surimono and leaves out its text.</p>
 </dd>
 </dl></div>
 <div class="gl gl-machine"><dl class="glossary">
@@ -511,7 +511,7 @@
 </dd>
 <dt id="triptych">Triptych <span class="ja">三枚続</span></dt>
 <dd>
-<p>A design printed on three sheets that are placed side by side (<em>sanmai tsuzuki</em>). Each sheet is a print in its own right and often has its own signature. Many sets are now separated, and a collection may hold only one or two of the three sheets.</p>
+<p>A design printed on three sheets that are placed side by side (<em>sanmai tsuzuki</em>). Each sheet is a print in its own right and may have its own signature. Some sets are now separated, and a collection may hold only one or two of the three sheets.</p>
 <p>In museum data, a triptych can appear as one record with one image, as one record for each sheet, or as one record whose sheets are numbered by letter. Before you count prints, check which of these your source uses.</p>
 <p class="seealso">See <a href="guides/working-with-museum-data.html#units">Working with museum data</a>, point 2.</p>
 </dd>
@@ -525,7 +525,7 @@
 <dd>
 <p>Pictures of the floating world: the commercial print and painting culture of Edo-period Japan, covering actors, courtesans, landscapes, famous places, warriors and much else.</p>
 <p>The word names a market and a milieu rather than a style, which is why collections that treat it as a genre label end up with records that are hard to compare.</p>
-<p>The term belongs to the Edo period. Woodblock prints made after 1868 are better called <a class="term" href="#meiji-prints">Meiji prints</a>; datasets named after ukiyo-e often include them without saying so.</p>
+<p>The term belongs to the Edo period. Woodblock prints made after 1868 are better called <a class="term" href="#meiji-prints">Meiji prints</a>; a dataset named after ukiyo-e can include them without saying so. In <em>ukiyoe_images</em>, 67 of 473 records date from the Meiji or Taishō period.</p>
 <p class="seealso">For Japanese art terms up to 1868, see <a href="https://projects.mcah.columbia.edu/jaanus/">JAANUS</a>, the online dictionary of Japanese architecture and art history.</p>
 </dd>
 <dt id="union-catalogue">Union catalogue</dt>
@@ -555,7 +555,7 @@
 <dt id="viewingdirection">viewingDirection and behavior</dt>
 <dd>
 <p>The two fields in a <a class="term" href="#manifest">manifest</a> that tell a viewer which way a sequence runs and how to group it. <code>viewingDirection</code> takes <code>right-to-left</code> for this material; the behaviour field takes <em>paged</em> for a book shown as openings, <em>continuous</em> for a scroll, <em>individuals</em> for unrelated sheets, and single canvases can be marked <em>non-paged</em>.</p>
-<p>Where they are absent a viewer applies its own defaults, which are usually left to right and single pages. Nothing errors; the book is displayed backwards. An absent <code>viewingDirection</code> means an institution has published a book without saying which way it reads.</p>
+<p>Where they are absent, the default of the IIIF specification applies, which is left to right, and leaves are paired only if the Manifest declares <em>paged</em>. Nothing errors; the book is displayed backwards. An absent <code>viewingDirection</code> means an institution has published a book without saying which way it reads.</p>
 </dd>
 </dl></div>
 </section>
@@ -565,8 +565,8 @@
 <div class="gl gl-machine"><dl class="glossary">
 <dt id="wikidata">Wikidata and Wikibase</dt>
 <dd>
-<p>An openly editable knowledge base and a hub to which many other datasets link, which makes a Wikidata identifier the cheapest way for a name to travel between projects.</p>
-<p>What may be added is governed by a notability rule: an item needs a sitelink to a Wikimedia page, or serious publicly available references, or a structural need: being required to make statements on another item more useful. For early modern Japanese material this rule excludes much of what the field studies, since block cutters, printers and individual prints rarely clear the first condition and depend on external identifiers to clear the second.</p>
+<p>Wikidata is an openly editable knowledge base to which other datasets link, so a Wikidata identifier is a simple way for a name to travel between projects.</p>
+<p>What may be added is governed by a notability rule: an item needs a sitelink to a Wikimedia page, or serious publicly available references, or a structural need: being required to make statements on another item more useful. For early modern Japanese material, block cutters, printers and individual prints without a Wikipedia article depend on external identifiers to meet the second condition.</p>
 <p><strong>Wikibase</strong> is the same software run as your own instance, with no notability rule, no community and no incoming links. Where your data will not be accepted, this is the project's own suggested alternative, and the trade it represents is the subject of module 3.</p>
 <p class="seealso">Because items can be merged, revised or deleted by others, record the date you reconciled alongside the identifier.</p>
 </dd>
