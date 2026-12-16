@@ -64,7 +64,7 @@
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
 <p><strong>Encoding</strong> is the way a file stores text as numbers. Modern files use Unicode, an international standard that covers the writing systems of the world, including Japanese. Older Japanese exports often use Shift-JIS, an earlier standard for Japanese only.</p>
-<p>If the wrong encoding is assumed, Japanese text turns into meaningless symbols: <span class="ja">文字化け</span>, <em>mojibake</em>. Before you decide that the file is damaged, open it again and choose <code>shift_jis</code> or <code>cp932</code> as the encoding. These are the names of Shift-JIS and of its Windows variant in most programs.</p>
+<p>If the wrong encoding is assumed, Japanese text turns into meaningless symbols: <span class="ja">文字化け</span>, <em>mojibake</em>. Before you decide that the file is damaged, open it again and choose <code>shift_jis</code> or <code>cp932</code> as the encoding. In Python, these are the names of Shift-JIS and of its Windows variant.</p>
 <p>The encoding is information about the institution's export system. You cannot learn anything about the print from it.</p>
 </details>
 <p>You can already learn something from the columns. If a file has separate fields for the artist in Latin script and in Japanese script, someone decided to treat these as two kinds of information.</p>
