@@ -43,37 +43,37 @@
 <span class="box-label">Starting point</span>
 <p>I have three hundred print images. Can the computer group them for me, and should I trust the groups?</p>
 </div>
-<p>The computer returns groups for any set of images, whether or not the groups mean anything. The work of this module is the second half of the question: finding out what the groups are based on, and which of them say something about the prints.</p>
+<p>The computer returns groups for any set of images, whether or not the groups mean anything. In this module, you work on the second half of the question: you find out what the groups are based on, and which of them say something about the prints.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
-<p>A vision model turns each image into a list of numbers, an <em>embedding</em>, so that images the model finds similar get similar numbers <a class="cite" href="#src-radford2021">(Radford et al. 2021)</a>. Clustering then groups images whose numbers are close.</p>
-<p>The model's sense of similarity comes from its training images. Record the model's name and version, and the date of every run: a newer version can group the same images differently.</p>
+<p>A vision model turns each image into a list of numbers, an <em>embedding</em>, so that images with similar features receive similar numbers <a class="cite" href="#src-radford2021">(Radford et al. 2021)</a>. Clustering then groups images whose numbers are close.</p>
+<p>What the model measures as similar depends on its training images. Record the model's name and version, and the date of every run: a newer version can group the same images differently.</p>
 </details>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
 <p>General models are trained mostly on photographs and Western art from the web. Early modern Japanese prints make up a tiny share.</p>
-<p>The models therefore know little about what organises this material: the conventions of actor portraits, <em>mitate</em> (visual parody by substitution), or the crest or robe pattern that identifies a figure. They respond strongly to edges, colour fields and texture, and so often group prints by paper tone.</p>
+<p>The training data therefore contain little of what organises this material: the conventions of actor portraits, <em>mitate</em> (visual parody by substitution), or the crest or robe pattern that identifies a figure. Edges, colour fields and texture dominate their measurements, so they often group prints by paper tone.</p>
 </details>
 <div class="box">
 <span class="box-label">Where this comes from</span>
-<p>This module draws on computer vision work in <a href="https://landscapes.theprintlab.org">Drawing from the Crowd</a>, developed with Himanshu Panday and the project team. Two results of that work shape it: a set of prints with the holding institution recorded for every image, which step 3 needs, and a typology of the ways these models fail on this material. The findings are being published separately; this module will cite them once they appear.</p>
+<p>This module draws on computer vision work in <a href="https://landscapes.theprintlab.org">Drawing from the Crowd</a>, developed with Himanshu Panday and the project team. This module is based on two results of that work: a set of prints with the holding institution recorded for every image, which step 3 needs, and a typology of the ways these models fail on this material. The findings are being published separately; this module will cite them once they appear.</p>
 </div>
 
 <h2 id="plan">What we will do</h2>
-<p>This approach is often called distant viewing: you look at many images through measurements before you look at single images. Turn a set of images into embeddings (a list of numbers for each image), cluster them (group the images whose numbers are close), and look at each group. Then test what the clustering responded to, against groups whose membership you already know. The places where the model fails to separate prints often show what the measure leaves out.</p>
+<p>This approach is often called distant viewing: you look at many images through measurements before you look at single images. You turn a set of images into embeddings (a list of numbers for each image), cluster them (group the images whose numbers are close), and look at each group. Then you test which features the groups follow, by comparing them with groups whose membership you already know. The places where the model fails to separate prints often show what the measure leaves out.</p>
 
 <p class="step-label">Step 1: Turn the images into embeddings</p>
 <p>Choose a model, run every image through it, and record the model's name, version and date.</p>
 <div class="choice">
 <span class="box-label">Choice point</span>
-<p>Which model, and what does the choice commit you to?</p>
+<p>Which model do you choose, and what does the choice commit you to?</p>
 <dl>
 <dt>A general pretrained model</dt>
-<dd>A pretrained model has already been trained by its developers on millions of images, and you use it as it is. It is free, fast and repeatable. Its idea of similarity comes from training images that include little of your material.</dd>
+<dd>A pretrained model has already been trained by its developers on millions of images, and you use it as it is. It is free, fast and repeatable. What it measures as similar depends on training images that include little of your material.</dd>
 <dt>A model fine-tuned on Japanese prints</dt>
 <dd>Fine-tuning means that you train a pretrained model further on your own images, which you have labelled by category. It separates prints better, but you need a labelled set to train on. The model can then output only the categories in your labels.</dd>
 <dt>Simple measures you compute yourself</dt>
-<dd>Colour distribution, density of edges, area of ink. These features are crude, but you can name and defend each one in a footnote, and an argument often needs that more than performance.</dd>
+<dd>Examples are the distribution of colours, the density of edges and the area of ink. These features are crude, but you can name and defend each one in a footnote, and an argument often needs that more than performance.</dd>
 </dl>
 </div>
 <details class="side side-machine">
@@ -87,25 +87,25 @@
 <span class="box-label">How to read this</span>
 <p>Expect several groups to follow the photograph. These are the common cases, roughly in order of frequency:</p>
 <ul>
-<li><strong>Paper tone and staining.</strong> One institution's scans are warmer than another's, and the model registers that first.</li>
-<li><strong>Crop and margin.</strong> Whether the sheet was photographed with a border, a backing board or a colour chart.</li>
-<li><strong>Format.</strong> Vertical or horizontal, single sheet or diptych: a real distinction, found by measuring the outline.</li>
+<li><strong>Paper tone and staining.</strong> One institution's scans are warmer than another's, and this difference dominates the measurement.</li>
+<li><strong>Crop and margin.</strong> The sheet was photographed with or without a border, a backing board or a colour chart.</li>
+<li><strong>Format.</strong> Prints are vertical or horizontal, single sheets or diptychs. This is a real distinction, but the model finds it only by measuring the outline.</li>
 <li><strong>Condition.</strong> Faded impressions group together, which mixes printing history with preservation history.</li>
 </ul>
-<p>These groups show the method working on the photographs. They are results about digitisation.</p>
+<p>These groups show what the method measures in the photographs. They are results about digitisation.</p>
 </div>
 
 <p class="step-label">Step 3: Test what the clustering responded to</p>
-<p>Compare the groups with facts you already hold about each image: holding institution, series, designer, date. This makes the model's behaviour measurable.</p>
+<p>Compare the groups with facts you already hold about each image: holding institution, series, designer, date. With this comparison, you can measure which features the groups follow.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
-<p>A group that matches one institution measures that institution's photography.</p>
+<p>If a group matches one institution, it shows that institution's photography.</p>
 <p>A group that matches a series is more interesting and still open, because a series shares designer, publisher, palette, format and often a single photography session.</p>
-<p>Groups that match neither are where an art-historical argument may begin.</p>
+<p>If a group matches neither, an art-historical argument may begin there.</p>
 </div>
 <div class="box">
 <span class="box-label">Question</span>
-<p>The model puts almost every actor print in one large group and will not divide it. Is that a failure?</p>
+<p>The model puts nearly all actor prints in one large group and does not divide it. Is that a failure?</p>
 <details>
 <summary>Show the answer</summary>
 <p>It is a finding. Actor prints share a tight visual vocabulary of pose, framing, cartouche placement and robe, so by a general model's measure they are alike.</p>
@@ -115,7 +115,7 @@
 
 <p class="step-label">Step 4: Read what the model cannot separate</p>
 <p>List the prints the model consistently places together although you know they differ, and the prints it places apart although you know they belong together. Then ask what each boundary means.</p>
-<p>A telling example: two impressions of one design, photographed by two institutions, often sit further apart than two different designs photographed by one. That observation is reproducible, and it is direct evidence about digital mediation.</p>
+<p>An example: two impressions of one design, photographed by two institutions, often sit further apart than two different designs photographed by one. That observation is reproducible, and it is direct evidence about digital mediation.</p>
 
 <p class="step-label">Step 5: From similarity to a claim about copying</p>
 <p>Two images that sit close together are similar. Whether one copies the other is a separate, art-historical claim. Before making it, place the pair on a scale of relations, from closest to loosest:</p>
@@ -127,7 +127,7 @@
 <li>a shared convention;</li>
 <li>an unrelated resemblance.</li>
 </ol>
-<p>The model can find the candidates. Deciding which relation holds needs the evidence of the sheets: block damage, recutting, dates, publishers.</p>
+<p>With the model, you can find the candidates. To decide which relation applies, you need the evidence of the sheets: block damage, recutting, dates, publishers.</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
 <p>Blocks were reused, recut and sold on, and designs were copied across books, prints and painting manuals. A close match between two Edo images is therefore common, and the relation behind it varies.</p>
@@ -140,10 +140,10 @@
 <h2 id="limits">What this cannot tell you</h2>
 <ul>
 <li><strong>Who made a print.</strong> Visual similarity is evidence for comparison, and attribution rests on other evidence.</li>
-<li><strong>Iconography the model never saw.</strong> A missing pattern may reflect the training images.</li>
-<li><strong>The print apart from its photograph.</strong> Every measurement is of an image of an object, made under conditions you did not control.</li>
+<li><strong>Iconography absent from the training images.</strong> If a pattern is missing from the groups, the reason may be the training images.</li>
+<li><strong>The print apart from its photograph.</strong> Each measurement is of an image of an object, made under conditions you did not control.</li>
 <li><strong>Whether a group means something.</strong> Clustering returns groups even when the material has no meaningful division. Whether a boundary matters is an art-historical judgement, made after looking.</li>
-<li><strong>An accuracy score.</strong> With no agreed answer for "correctly grouped", a percentage measures agreement with your own labels. Report that agreement as such.</li>
+<li><strong>An accuracy score.</strong> Because there is no agreed answer for "correctly grouped", a percentage measures only the agreement with your own labels. Report that agreement as such.</li>
 </ul>
 
 <h2 id="own">Use your own materials</h2>
