@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Working with museum data on Japanese prints — e_tehon</title>
+<meta name="description" content="Ten points where museum data on Japanese prints and illustrated books goes wrong, how to see each one in the data, and what to do.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22130%2088%20818%20818%22%3E%3Cg%20fill%3D%22%23211E18%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M674.3%20332.6C674.3%20200.4%20599.1%20128.0%20461.5%20128.0H170.0V788.0H305.8V552.6H475.1C596.4%20552.6%20674.3%20466.6%20674.3%20332.6ZM538.5%20340.8C538.5%20407.8%20505.0%20439.4%20432.6%20439.4H305.8V241.2H432.6C505.0%20241.2%20538.5%20272.9%20538.5%20340.8Z%22/%3E%3Cpath%20d%3D%22M170%20812H357V866H170Z%22/%3E%3Cpath%20d%3D%22M429%20812H854V600H908V866H429Z%22/%3E%3Cpath%20d%3D%22M318%20249h30v30h-30zM318%20287h30v30h-30zM318%20325h30v30h-30zM318%20363h30v30h-30zM318%20401h30v30h-30zM356%20249h30v30h-30zM356%20325h30v30h-30zM356%20363h30v30h-30zM356%20401h30v30h-30zM394%20249h30v30h-30zM394%20325h30v30h-30zM394%20401h30v30h-30zM432%20287h30v30h-30zM432%20363h30v30h-30zM470%20325h30v30h-30z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://digitalarthistory.theprintlab.org/guides/working-with-museum-data.html">
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="130 88 818 818" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" d="M674.3 332.6C674.3 200.4 599.1 128.0 461.5 128.0H170.0V788.0H305.8V552.6H475.1C596.4 552.6 674.3 466.6 674.3 332.6ZM538.5 340.8C538.5 407.8 505.0 439.4 432.6 439.4H305.8V241.2H432.6C505.0 241.2 538.5 272.9 538.5 340.8Z"/><path d="M170 812H357V866H170Z"/><path d="M429 812H854V600H908V866H429Z"/><path d="M318 249h30v30h-30zM318 287h30v30h-30zM318 325h30v30h-30zM318 363h30v30h-30zM318 401h30v30h-30zM356 249h30v30h-30zM356 325h30v30h-30zM356 363h30v30h-30zM356 401h30v30h-30zM394 249h30v30h-30zM394 325h30v30h-30zM394 401h30v30h-30zM432 287h30v30h-30zM432 363h30v30h-30zM470 325h30v30h-30z"/></svg><span class="logo-brand">ThePrintLab</span><span class="logo-rule" aria-hidden="true"></span><span class="logo-site">e_tehon <span class="ja" lang="ja">e_手本</span></span></a>
+    <ul>
+      <li><a href="/start.html" aria-current="true">Start</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#modules">Modules</a></li>
+      <li><a href="/glossary.html">Glossary</a></li>
+      <li><a href="/map.html">Map</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<main class="wide">
+<header class="masthead">
+<p class="crumb"><a href="../start.html">Guides</a></p>
+<p class="chip">guide, no prerequisite</p>
+<h1>Working with museum data on Japanese prints</h1>
+<p class="subtitle">Ten points where data about prints and illustrated books goes wrong, how to see each one in the data, and what to do about it.</p>
+<ul class="facts">
+<li>~45 min</li>
+<li>no prerequisite</li>
+<li>Python optional</li>
+<li>CC BY 4.0</li>
+</ul>
+</header>
+<p>This guide is for two kinds of reader: people who work with data and have no training in Japanese art history, and art historians who are new to working with data. Both make the same mistakes, from opposite sides.</p>
+<p>The examples come from the Metropolitan Museum of Art: its Collection API, its catalogue file <code>MetObjects.csv</code>, and a sample of 473 Japanese prints drawn from them. All were checked on December 16, 2026. The same points apply to other museums, with other field names.</p>
+
+<h2 id="model">Where the information goes</h2>
+<p>Every dataset on prints is several steps away from the print. At each step, some information is added, some is simplified, and some is left out. The model below shows the steps and what typically happens at each.</p>
+<figure class="figure-wide">
+<div style="overflow-x:auto" tabindex="0" aria-label="Diagram, scrolls sideways on small screens">
+<svg viewBox="0 0 1040 470" role="img" aria-labelledby="model-title model-desc" style="width:100%;min-width:760px;height:auto;font-family:var(--sans)">
+<title id="model-title">Where the information on a print goes</title>
+<desc id="model-desc">Five steps from the print to a dataset: the print, the catalogue record, the web page, the export, and your dataset. For each step, what it contains and what is lost or changed. An arrow leads back from the dataset to the print.</desc>
+<defs>
+<marker id="m-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--sumi-soft)"/></marker>
+<marker id="m-sap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--sap)"/></marker>
+</defs>
+<g font-size="13">
+<!-- columns -->
+<rect x="20" y="40" width="176" height="332" rx="6" style="fill:none;stroke:var(--sap);stroke-width:2"/>
+<rect x="226" y="40" width="176" height="332" rx="6" style="fill:none;stroke:var(--ai);stroke-width:1.5"/>
+<rect x="432" y="40" width="176" height="332" rx="6" style="fill:none;stroke:var(--ai);stroke-width:1.5"/>
+<rect x="638" y="40" width="176" height="332" rx="6" style="fill:none;stroke:var(--ai);stroke-width:1.5"/>
+<rect x="844" y="40" width="176" height="332" rx="6" style="fill:none;stroke:var(--ochre);stroke-width:2"/>
+<g style="stroke:var(--rule)"><line x1="20" y1="104" x2="196" y2="104"/><line x1="226" y1="104" x2="402" y2="104"/><line x1="432" y1="104" x2="608" y2="104"/><line x1="638" y1="104" x2="814" y2="104"/><line x1="844" y1="104" x2="1020" y2="104"/></g>
+<!-- arrows between steps -->
+<g style="stroke:var(--sumi-soft);stroke-width:1.25;fill:none"><path d="M196 72H224" marker-end="url(#m-ink)"/><path d="M402 72H430" marker-end="url(#m-ink)"/><path d="M608 72H636" marker-end="url(#m-ink)"/><path d="M814 72H842" marker-end="url(#m-ink)"/></g>
+<!-- headers -->
+<text x="32" y="66" font-size="15" font-weight="600" style="fill:var(--sap)">The print</text>
+<text x="32" y="86" font-size="12" style="fill:var(--sumi-soft)">one impression, one copy</text>
+<text x="238" y="66" font-size="15" font-weight="600" style="fill:var(--ai)">The catalogue record</text>
+<text x="238" y="86" font-size="12" style="fill:var(--sumi-soft)">the holder’s description</text>
+<text x="444" y="66" font-size="15" font-weight="600" style="fill:var(--ai)">The web page</text>
+<text x="444" y="86" font-size="12" style="fill:var(--sumi-soft)">the public record</text>
+<text x="650" y="66" font-size="15" font-weight="600" style="fill:var(--ai)">The export</text>
+<text x="650" y="86" font-size="12" style="fill:var(--sumi-soft)">API and catalogue file</text>
+<text x="856" y="66" font-size="15" font-weight="600" style="fill:var(--ochre)">Your dataset</text>
+<text x="856" y="86" font-size="12" style="fill:var(--sumi-soft)">your selection</text>
+<!-- contains -->
+<g font-size="11" font-weight="600" letter-spacing="0.06em" style="fill:var(--sumi-soft)">
+<text x="32" y="128">CONTAINS</text><text x="238" y="128">CONTAINS</text><text x="444" y="128">CONTAINS</text><text x="650" y="128">CONTAINS</text><text x="856" y="128">CONTAINS</text>
+</g>
+<g style="fill:var(--sumi)">
+<text x="32" y="150"><tspan x="32">the picture</tspan><tspan x="32" dy="17">title cartouche (kanji)</tspan><tspan x="32" dy="17">signature and seals</tspan><tspan x="32" dy="17">poems (on surimono)</tspan><tspan x="32" dy="17">publisher’s mark</tspan><tspan x="32" dy="17">censor seals</tspan></text>
+<text x="238" y="150"><tspan x="238">designer as main name</tspan><tspan x="238" dy="17">other people, with roles</tspan><tspan x="238" dy="17">English or rōmaji title</tspan><tspan x="238" dy="17">date as text</tspan><tspan x="238" dy="17">credit line</tspan></text>
+<text x="444" y="150"><tspan x="444">the record</tspan><tspan x="444" dy="17">kanji title on some</tspan><tspan x="444" dy="17">pages</tspan><tspan x="444" dy="17">signatures and seals</tspan><tspan x="444" dy="17">full-size image</tspan></text>
+<text x="650" y="150"><tspan x="650">one title field</tspan><tspan x="650" dy="17">people with roles</tspan><tspan x="650" dy="17">date as text and as</tspan><tspan x="650" dy="17">a stored year range</tspan><tspan x="650" dy="17">image links</tspan></text>
+<text x="856" y="150"><tspan x="856">the rows you selected</tspan><tspan x="856" dy="17">the columns you kept</tspan><tspan x="856" dy="17">the images you</tspan><tspan x="856" dy="17">downloaded</tspan></text>
+</g>
+<!-- lost -->
+<g font-size="11" font-weight="600" letter-spacing="0.06em" style="fill:var(--ochre)">
+<text x="32" y="268">ONLY HERE</text><text x="238" y="268">LOST OR CHANGED</text><text x="444" y="268">LOST OR CHANGED</text><text x="650" y="268">LOST OR CHANGED</text><text x="856" y="268">LOST OR CHANGED</text>
+</g>
+<g style="fill:var(--sumi)">
+<text x="32" y="290"><tspan x="32">everything else in this</tspan><tspan x="32" dy="17">model is derived from</tspan><tspan x="32" dy="17">the print</tspan></text>
+<text x="238" y="290"><tspan x="238">poems and seals often</tspan><tspan x="238" dy="17">not described; roles</tspan><tspan x="238" dy="17">simplified (a carver as</tspan><tspan x="238" dy="17">“Calligrapher”)</tspan></text>
+<text x="444" y="290"><tspan x="444">inconsistent: kanji</tspan><tspan x="444" dy="17">title and inscriptions</tspan><tspan x="444" dy="17">on some pages only</tspan></text>
+<text x="650" y="290"><tspan x="650">no kanji title, no</tspan><tspan x="650" dy="17">inscriptions; “ca.”</tspan><tspan x="650" dy="17">dates widened to a</tspan><tspan x="650" dy="17">stored range</tspan></text>
+<text x="856" y="290"><tspan x="856">what your filters</tspan><tspan x="856" dy="17">removed: books, prints</tspan><tspan x="856" dy="17">without released images,</tspan><tspan x="856" dy="17">all but the first image</tspan></text>
+</g>
+<!-- return arrow -->
+<path d="M932 372V412H108V376" style="fill:none;stroke:var(--sap);stroke-width:1.5" marker-end="url(#m-sap)"/>
+<text x="520" y="440" text-anchor="middle" font-size="13" style="fill:var(--sap)">Check the data against the print: only the print shows what the data left out</text>
+</g>
+</svg>
+</div>
+<figcaption><span class="fig-title">Five steps from the print to a dataset.</span> Purple: the Japanese material. Blue: what institutions and their systems make of it. Vermilion: the decisions you make. The arrow back marks the check against the object.</figcaption>
+</figure>
+<p>The model has two consequences. First, a field in a dataset is evidence of the step that made it, as well as of the print. Second, an error found in the data is often corrected only by going back to the print, or to the best image of it.</p>
+
+<h2 id="ten">Ten points to check</h2>
+<p>Each point gives what the object is, what the data does with it, a check you can run, and what to do. The checks assume a table with the Met API’s field names, loaded with <code>pandas</code>:</p>
+<div class="code"><pre><code>import json
+import pandas as pd
+
+df = pd.read_csv("metadata.csv")</code></pre></div>
+
+<ol class="rows">
+<li id="people"><h3><span class="num">01</span>Who made it</h3>
+<p><strong>The object.</strong> A print is the work of several people: the designer, the block cutter, the printer and the publisher, and on many prints a calligrapher or the poets whose verses are printed on the sheet (see <a class="term" href="../glossary.html#four-hands">the four hands</a>). The designer is the person Western catalogues call the artist.</p>
+<p><strong>In the data.</strong> The Met lists people with roles in <code>constituents</code>, but the roles are coarse. The carver Yokogawa Horitake is entered as “Engraved by Yokogawa Horitake” with the role “Calligrapher” (JP1550). A donor’s estate appears as “Made by Estate of Samuel Isham” with the role “Artist” (JP832). In the catalogue file, the first name in the artist field is not always the designer.</p>
+<div class="code"><pre><code>def designer(c):
+    people = json.loads(c) if isinstance(c, str) else []
+    for p in people:
+        if p.get("role") == "Artist":
+            return p["name"]
+    return None
+
+df["designer"] = df["constituents"].apply(designer)
+df[df["designer"] != df["artistDisplayName"]]</code></pre></div>
+<p class="note">What to do: take the designer from the first person with the role “Artist” in <code>constituents</code>, and keep everyone else in a separate column. Never group or count by the first name in a list of makers.</p></li>
+
+<li id="units"><h3><span class="num">02</span>One record is not one sheet</h3>
+<p><strong>The object.</strong> Prints were often designed as diptychs, triptychs or longer sets, and sold in series. A set may survive whole, in parts, or mounted in an album.</p>
+<p><strong>In the data.</strong> The unit depends on the holder. The triptych JP173a–c is one record; so is JP150. Three sheets of one set of play scenes are three records (JP1094c, e, f). An album of 72 prints is one record (1984.210.1–.72).</p>
+<div class="code"><pre><code>sets = df["medium"].str.contains("ptych|album", case=False, na=False)
+parts = df["accessionNumber"].str.contains(r"[a-z]$", na=False)
+df[sets | parts][["accessionNumber", "title", "medium"]]</code></pre></div>
+<p class="note">What to do: decide the unit of your analysis before you count. State it: sheet, design, set, or record.</p></li>
+
+<li id="books"><h3><span class="num">03</span>Books are not prints</h3>
+<p><strong>The object.</strong> An illustrated book (<a class="term" href="../glossary.html#ehon">ehon</a>) is a sequence of openings, often in several volumes. Its pictures are designed across the opening.</p>
+<p><strong>In the data.</strong> The Met has a separate class, “Illustrated Books”, so a filter on “Prints” leaves books out. Some albums are classed as “Prints” (JIB170, an album of 56 prints by Keisai Eisen, with 59 images). The first image alone does not represent a book or an album.</p>
+<div class="code"><pre><code>def n_images(row):
+    extra = row["additionalImages"]
+    extra = json.loads(extra) if isinstance(extra, str) else []
+    return len(extra) + (1 if isinstance(row["primaryImage"], str) else 0)
+
+df["n_images"] = df.apply(n_images, axis=1)
+df.sort_values("n_images", ascending=False).head(10)</code></pre></div>
+<p class="note">What to do: include “Illustrated Books” when your question concerns books, and keep all images of a book in their order.</p></li>
+
+<li id="dates"><h3><span class="num">04</span>Dates as written and as stored</h3>
+<p><strong>The object.</strong> Commercial prints are dated from publishers’ marks, censor seals, signatures and series. Many dates are approximate, and museums disagree.</p>
+<p><strong>In the data.</strong> The Met keeps the date as text (<code>objectDate</code>) and as two stored years (<code>objectBeginDate</code>, <code>objectEndDate</code>) for searching. The stored range is often wider: “ca. 1830–32” is stored as 1820–1842 (JP13). Some ranges are errors: “ca. 1795–99” is stored as 1795–1899 (JP3045). One record has the artist’s life dates as the date of the print (JP2832). Searches and charts use the stored years.</p>
+<div class="code"><pre><code>df["span"] = df["objectEndDate"] - df["objectBeginDate"]
+df.sort_values("span", ascending=False)[
+    ["accessionNumber", "objectDate", "objectBeginDate", "objectEndDate"]
+].head(20)</code></pre></div>
+<p class="note">What to do: keep the text date next to the stored years, flag ranges wider than about ten years, and read the text before you chart.</p></li>
+
+<li id="names"><h3><span class="num">05</span>Names</h3>
+<p><strong>The object.</strong> Artists used several art names over their careers. Hokusai signed as Shunrō, Sōri, Hokusai, Taito, Iitsu and Manji, among others. The signature on a print is evidence for its date.</p>
+<p><strong>In the data.</strong> The catalogue gives one preferred name. Kanji are added to some names and not to others: in the sample, 26 of 239 artist names have kanji. The same artist can appear in several spellings.</p>
+<div class="code"><pre><code>has_kanji = df["artistDisplayName"].str.contains(r"[぀-鿿]", na=False)
+df.groupby("artistWikidata_URL")["artistDisplayName"].unique()</code></pre></div>
+<p class="note">What to do: group by an identifier (Wikidata, ULAN). Spellings vary between records. Record the name as signed separately from the preferred name.</p></li>
+
+<li id="titles"><h3><span class="num">06</span>Titles</h3>
+<p><strong>The object.</strong> On many prints, the title and series title are printed in a cartouche, in Japanese.</p>
+<p><strong>In the data.</strong> The Met API and the catalogue file have one title field, usually in English, often with the Japanese title in rōmaji in brackets. Kanji appear in 2 of 473 titles in the sample. The Met web page for JP13 shows the Japanese title, 冨嶽三十六景　身延川裏不二; the export does not contain it.</p>
+<div class="code"><pre><code>df["title"].str.contains(r"[぀-鿿]", na=False).sum()
+df["title"].str.contains(r"\(", na=False).sum()   # rōmaji in brackets</code></pre></div>
+<p class="note">What to do: do not expect to link records to Japanese databases by title. Read the cartouche from the full-size image, or use a database that records Japanese titles, such as the ARC Ukiyo-e Portal Database.</p></li>
+
+<li id="terms"><h3><span class="num">07</span>Terms</h3>
+<p><strong>The object.</strong> <a class="term" href="../glossary.html#ukiyo-e">Ukiyo-e</a> belongs to the Edo period. Woodblock prints of the Meiji period and later are not ukiyo-e in this sense. <a class="term" href="../glossary.html#nishiki-e">Nishiki-e</a> is a technical term for colour prints from the 1760s on, and <a class="term" href="../glossary.html#surimono">surimono</a> are privately commissioned prints, usually with poems.</p>
+<p><strong>In the data.</strong> Format and technique are written into the free-text field <code>medium</code>: “Triptych of woodblock prints (nishiki-e)”, “Woodblock print (surimono)”, “vertical ōban”. The <code>period</code> field has variant spellings, and some records have none.</p>
+<div class="code"><pre><code>df["period"].value_counts(dropna=False)
+df[df["objectBeginDate"] &gt; 1868][["accessionNumber", "title", "period"]]</code></pre></div>
+<p class="note">What to do: parse format and technique into their own columns, keep the original text, and mark Edo and later prints. For terms, use <a href="https://projects.mcah.columbia.edu/jaanus/">JAANUS</a>, which covers terms up to 1868.</p></li>
+
+<li id="images"><h3><span class="num">08</span>Images</h3>
+<p><strong>The object.</strong> Signatures, seals and inscriptions are small. One print is one impression: other impressions of the same design differ in colour, state and condition.</p>
+<p><strong>In the data.</strong> The Met gives a web-size image (<code>primaryImageSmall</code>), a full-size image (<code>primaryImage</code>) and further images (<code>additionalImages</code>). The web size is enough for overviews and image comparison. Reading a seal needs the full-size image.</p>
+<p class="note">What to do: keep the links to the full-size image and the web page in your table, even if you download only the small images. Treat one image as one impression of the design. Other impressions can differ in colour, state and condition.</p></li>
+
+<li id="selection"><h3><span class="num">09</span>Selection</h3>
+<p><strong>The object.</strong> A museum’s holdings reflect what collectors bought. Many of the Met’s Japanese prints came from a few collections, such as H. O. Havemeyer’s.</p>
+<p><strong>In the data.</strong> Every filter is a decision. Only records with <code>isPublicDomain</code> True have image links, so a dataset that needs images leaves the others out. In the sample, 95 of 473 prints come from the Havemeyer collection.</p>
+<div class="code"><pre><code>[c for c in df.columns if df[c].nunique(dropna=False) == 1]   # what was held constant
+df["creditLine"].str.split(",").str[0].value_counts().head(10)</code></pre></div>
+<p class="note">What to do: write down every filter and the reason for it. State which questions the dataset cannot answer, for example counts by artist in a sample capped per artist.</p></li>
+
+<li id="versions"><h3><span class="num">10</span>Versions</h3>
+<p><strong>The object.</strong> The print does not change. Its records do: museums revise dates, names and attributions.</p>
+<p><strong>In the data.</strong> <code>metadataDate</code> gives the last change of each record. In the sample, 48 records were changed in 2026. The catalogue file on GitHub is replaced when the Met updates it, so the same script with the same random seed can draw a different sample later.</p>
+<div class="code"><pre><code>pd.to_datetime(df["metadataDate"], format="ISO8601").dt.year.value_counts()</code></pre></div>
+<p class="note">What to do: save the date of your download and a copy of the data. Cite the dataset as of that date.</p></li>
+</ol>
+
+<h2 id="checklist">Checklist</h2>
+<table>
+<thead><tr><th>Before you analyse</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td>Who made it</td><td>Designer taken from the role field (the first listed name can be someone else)</td></tr>
+<tr><td>Unit</td><td>Sheet, design, set or record, stated</td></tr>
+<tr><td>Books</td><td>Included if the question concerns books, with all images</td></tr>
+<tr><td>Dates</td><td>Text date kept; wide stored ranges flagged</td></tr>
+<tr><td>Names</td><td>Grouped by identifier; name as signed kept</td></tr>
+<tr><td>Titles</td><td>No linking by title; Japanese titles from the image or a Japanese database</td></tr>
+<tr><td>Terms</td><td>Format and technique in own columns; Edo and later marked</td></tr>
+<tr><td>Images</td><td>Links to full-size images and web pages kept</td></tr>
+<tr><td>Selection</td><td>Every filter written down, with what it excludes</td></tr>
+<tr><td>Version</td><td>Download date and a copy saved</td></tr>
+</tbody>
+</table>
+
+<h2 id="limits">What this cannot do</h2>
+<ul>
+<li><strong>Replace looking.</strong> The checks find records that need a second look. The decision is made on the print or the best image of it.</li>
+<li><strong>Replace reading.</strong> Titles, poems and seals in Japanese need someone who reads the script. The guide <a href="identifying-a-book-you-cannot-read.html">Identifying a book you cannot read</a> covers what can be done without it.</li>
+<li><strong>Cover every museum.</strong> Field names and conventions differ. The ten points apply; the code needs adapting.</li>
+</ul>
+<nav class="pager">
+<a href="../start.html"><span class="nav-label">Back to</span>Start where your question is</a>
+<a href="../glossary.html"><span class="nav-label">Reference</span>Glossary</a>
+<a href="../modules/02-images-and-metadata.html"><span class="nav-label">Next</span>02. Images and metadata →</a>
+</nav>
+</main>
+
+<footer>
+  <div class="container">
+    <p>e_tehon, a ThePrintLab project. Guide, draft.</p>
+    <p>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://opensource.org/licenses/MIT">MIT</a>. <a href="/#cite">Cite this</a>. <a href="https://github.com/stesantschi/digitalarthistory.theprintlab">Repository</a>. <a href="mailto:stephanie@theprintlab.org">stephanie@theprintlab.org</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
