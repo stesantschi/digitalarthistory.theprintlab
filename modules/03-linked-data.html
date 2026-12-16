@@ -58,10 +58,10 @@
 <h2 id="plan">What we will do</h2>
 <p>Give the things in your dataset identifiers. Match them against existing authority files, and count what does not match. Write the relationships as statements. Then attach to each claim where it came from and who disputes it. Finally, decide where any new entries belong.</p>
 
-<p class="step-label">Step 1 — Give your things identifiers</p>
+<p class="step-label">Step 1: Give your things identifiers</p>
 <p>Give each print, person and place in your dataset a stable web address. A useful identifier never changes, and someone intends to keep it working. Both are commitments about the future, so choose a web domain you will still control in ten years.</p>
 
-<p class="step-label">Step 2 — Match your names against Japanese authorities</p>
+<p class="step-label">Step 2: Match your names against Japanese authorities</p>
 <p>Two Japanese institutions publish their data as linked data that you can query directly. <a href="https://jpsearch.go.jp/">Japan Search</a> combines the holdings of many Japanese museums, libraries and archives <span class="cite-open">(source to add: number of contributing databases)</span>. <a href="https://id.ndl.go.jp/auth/ndla/">Web NDL Authorities</a> publishes the National Diet Library's authority file of names.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
@@ -106,7 +106,7 @@
 <p class="meta">Notability measures how much has already been written about something. That follows the geography of scholarship as much as importance.</p>
 </div>
 
-<p class="step-label">Step 3 — Write the statements</p>
+<p class="step-label">Step 3: Write the statements</p>
 <p>Express your data as statements, choosing a vocabulary: a published set of properties such as <em>creator</em> or <em>dateCreated</em>.</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
@@ -114,7 +114,7 @@
 </details>
 <div class="choice">
 <span class="box-label">Choice point</span>
-<p>Which vocabulary? Each decides what you can say.</p>
+<p>Which vocabulary? Each one limits the statements you can make.</p>
 <dl>
 <dt>schema.org</dt>
 <dd>Used by Japan Search and read by search engines <a class="cite" href="#src-schema">(schema.org)</a>. Made for describing things on the web, with one value per field.</dd>
@@ -127,7 +127,7 @@
 </dl>
 </div>
 
-<p class="step-label">Step 4 — Publish each claim with its source</p>
+<p class="step-label">Step 4: Publish each claim with its source</p>
 <p>Most of what a dataset holds are claims with sources, and some are disputed. This step attaches to each claim who made it, on what basis, and who disagrees.</p>
 <p>Start with what an aggregator does before you see its data. Japan Search standardises time, place and person on the way in, gives them identifiers, and links them to international hubs <span class="cite-open">(source to add: Japan Search documentation)</span>. That makes the data searchable, and it is a large interpretive step taken on your behalf.</p>
 <details class="side side-japan">
@@ -141,9 +141,9 @@
 <p>Published without its source, a claim looks like an observation to everyone downstream. That is how a date resting on one mid-century catalogue appears, unqualified, in a dozen records.</p>
 </div>
 <div class="box">
-<span class="box-label">Worked case: what a record should carry</span>
+<span class="box-label">Worked case: what a record should contain</span>
 <p>The British Museum drawings again. Their maker field changed from Katsushika Issai in a 2019 auction catalogue to Hokusai on acquisition in 2020, and their dating has since widened from 1829 to the 1820s–1840s (module 2).</p>
-<p>A schema.org record keeps almost none of this: <code>creator</code> takes one value, with no date and no author. The seventy years in which the drawings were absent from any record has no field at all.</p>
+<p>A schema.org record has fields for little of this: <code>creator</code> takes one value, with no date and no author. The seventy years in which the drawings were absent from any record has no field at all.</p>
 </div>
 <div class="box">
 <span class="box-label">Where this has been worked out</span>
@@ -157,7 +157,7 @@
 <p>Open a drawing in Late Hokusai and note its address. Does that address return data to a program, or only a page to a person?</p>
 <details>
 <summary>Show the answer</summary>
-<p>Test it; it takes two minutes and decides whether the address can be used as linked data.</p>
+<p>Test it; it takes two minutes and shows whether the address can be used as linked data.</p>
 <p>Request the address asking for data (RDF) instead of a web page. Any tool that lets you set the <code>Accept</code> header will do. Compare the result with what the browser shows.</p>
 <p>Some interfaces build the page in the browser, so a program following the link receives an empty page. Then the data exists, but its addresses cannot be used as linked data. Record what you find, with the date.</p>
 </details>
@@ -171,7 +171,7 @@
 </details>
 </div>
 
-<p class="step-label">Step 5 — Contribute what is missing</p>
+<p class="step-label">Step 5: Contribute what is missing</p>
 <p>Steps 1 to 4 read and connect existing data. This step adds to a resource other people depend on. An entry you create circulates under your name, and others will copy it and cite it as a source.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
@@ -209,8 +209,8 @@
 <p>You have found a block cutter named in a colophon, absent from every authority file. Should you create a Wikidata item?</p>
 <details>
 <summary>Show the answer</summary>
-<p>It depends on what the item would do. If it will carry statements about works that are themselves described (this person cut these blocks for that book), it meets the third condition and is useful.</p>
-<p>If it is one name from one colophon, publish it in your own dataset with the colophon cited. It stays available for matching, carries its evidence, and waits for more.</p>
+<p>It depends on what the item would do. If it will be the subject of statements about works that are themselves described (this person cut these blocks for that book), it meets the third condition and is useful.</p>
+<p>If it is one name from one colophon, publish it in your own dataset with the colophon cited. It stays available for matching, with its evidence, until more is known.</p>
 </details>
 </div>
 
@@ -220,7 +220,7 @@
 <li><strong>Coverage that is missing.</strong> Where the authorities are thin for Japanese material, links are thin too, and on Wikidata the rules may limit what you can add.</li>
 <li><strong>Whether a cited entry stays the same.</strong> Openly edited items change. Record the date you linked alongside the identifier.</li>
 <li><strong>What standardisation removed.</strong> Query both the standardised and the original value to see it.</li>
-<li><strong>Everything you know.</strong> Every vocabulary decides what can be said, according to the material its makers had in view.</li>
+<li><strong>Everything you know.</strong> Every vocabulary limits what can be stated to what its makers had in view.</li>
 <li><strong>Reuse.</strong> Publishing well makes reuse more likely; others decide whether it happens.</li>
 <li><strong>Addresses that outlive their owner.</strong> An identifier works only while someone keeps it running, and institutional services do close <span class="cite-open">(example and source to add)</span>. Choose a domain you will control, and expect some outgoing links to break.</li>
 </ul>
@@ -229,7 +229,7 @@
 <ol>
 <li>Create identifiers under a domain you own.</li>
 <li>Match against at least two authorities, one Japanese and one international, and record both results, including the misses.</li>
-<li>For every date and attribution, add a field saying who stated it and where. Even as free text in a spreadsheet, this is the most valuable column in the file.</li>
+<li>For every date and attribution, add a field saying who stated it and where. Even as free text in a spreadsheet, this column lets a later reader check every claim in the file.</li>
 <li>Publish the data, your concordance from module 1, and a note on what the collection leaves out.</li>
 <li>Before designing your own source fields, read how CRMinf models belief and inference.</li>
 </ol>
@@ -238,7 +238,7 @@
 <ul>
 <li>Create stable identifiers and say what they commit you to.</li>
 <li>Match names against an authority file and report the misses as a finding.</li>
-<li>Write data as statements, and see where the vocabulary decides what you can say.</li>
+<li>Write data as statements, and note where the vocabulary limits what you can state.</li>
 <li>Attach a source and a dissent to a claim, and explain why common schemas make that hard.</li>
 <li>Decide where a new entry belongs, and what creating one obliges you to do.</li>
 <li>Name a vocabulary that models assertion, belief and inference, and say what adopting it costs.</li>
