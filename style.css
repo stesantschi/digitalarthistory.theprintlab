@@ -12,7 +12,11 @@
    computational operation; vermilion, the colour of a seal, for a
    decision you make. Blue and vermilion are ThePrintLab's colours.
    
-   No JavaScript anywhere on this site. Every page is HTML and
+   No JavaScript on this site, with one exception: the interactive
+   map in cases/sumida-map/, which needs a script for zooming, the
+   pop-ups and the boat tour. It is a self-contained page, embedded
+   in the case study, and keeps its own small stylesheet, set to the
+   colours and typeface defined here. Every other page is HTML and
    this one stylesheet.
    ============================================================ */
 
@@ -985,3 +989,6 @@ main .step-label, main h2, main h3, main figure, main .rows > li, main .numbered
 main h2 { display: flex; }
 @supports (display: flow-root) { main h2 { overflow: hidden; } }
 td .asked { display: block; margin-top: 0.5rem; font-size: var(--s--1); line-height: 1.55; color: var(--sumi-soft); }
+
+/* Embedded map on the case pages */
+.map-frame { display: block; width: 100%; height: 85vh; min-height: 40rem; border: 1px solid var(--rule); }
