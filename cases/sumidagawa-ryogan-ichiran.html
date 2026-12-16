@@ -59,20 +59,27 @@
 <p>All positions are recorded in one table of control points. Each row describes one feature in one source. The table has 53 rows:</p>
 <ul>
 <li>37 place terms from the openings of <em>Ryōgan ichiran</em>;</li>
-<li>7 points on Keisai's bird's-eye view of Edo (1803);</li>
+<li>7 points on Kuwagata Keisai's bird's-eye view of Edo, <em>Edo meisho no e</em> (1803);</li>
 <li>9 points on Ichihōsai Kunimori's bird's-eye view of Edo (1840s, Edo-Tokyo Museum).</li>
 </ul>
 <p>For each feature, the table records its position on the print, whether it has been identified, its position on the ground, and the ground basis: the map or source from which the ground position was taken.</p>
-<p>The rows for <em>Ryōgan ichiran</em> are published here as <a href="data/ryogan_ichiran_places.csv"><code>ryogan_ichiran_places.csv</code></a> (37 rows). For each place term, the file gives the opening and its title, the position on the ground, the ground basis, the result of the survey check, the Wikidata item used, and the Met image of the opening. Of the 37 place terms, 32 are placed on the map. The other five (<span class="ja" lang="ja">不峯</span>, <span class="ja" lang="ja">房総</span>, <span class="ja" lang="ja">元柳橋</span>, <span class="ja" lang="ja">椎木</span>, <span class="ja" lang="ja">隅田</span>) are not placed. The rows for the two bird's-eye views are not published here.</p>
+<p>The table is published here as <a href="data/control_points.csv"><code>control_points.csv</code></a>. Its columns are: point_id, source, image, feature, feature_ja, print_x, print_y, print_units, print_ref, identification, lat, lon, elev_m, ground_basis, used_in, check_1884 and note.</p>
+<ul>
+<li>For <em>Ryōgan ichiran</em>, print_x and print_y give the centre of the label in the title cartouche, as a percentage of the opening. They do not give the depicted spot. The image column names the opening and the Met image file.</li>
+<li>For Keisai, the print coordinates are pixels on Tokyo Metropolitan Library image 86200902, at 1000 × 791 pixels.</li>
+<li>For Kunimori, the print coordinates are pixels on the larger impression used, at 1595 × 1144 pixels.</li>
+<li>The column check_1884 records the result of the survey check for each place.</li>
+</ul>
+<p>Of the 37 place terms in the book, 32 are placed on the map. The other five (<span class="ja" lang="ja">不峯</span>, <span class="ja" lang="ja">房総</span>, <span class="ja" lang="ja">元柳橋</span>, <span class="ja" lang="ja">椎木</span>, <span class="ja" lang="ja">隅田</span>) are not placed.</p>
 
 <details class="ref" id="openings">
 <summary>The openings and their places</summary>
-<p class="meta">Openings are numbered by volume (V1 to V3) and by their order in the volume. The Met image column links to the full-size image of the opening at the Met. Openings without a mapped place are not linked.</p>
+<p class="meta">Openings are numbered by volume (V1 to V3) and by their order in the volume. The Met image column links to the full-size image of the opening at the Met.</p>
 <table>
 <thead><tr><th>Opening</th><th>Title in the cartouche</th><th>Places</th><th>Met image</th></tr></thead>
 <tbody>
 <tr><td>V1-01</td><td><span class="ja" lang="ja">高輪の暁鳥 / 不峯の積雪</span></td><td><span class="ja" lang="ja">高輪</span> (Takanawa); <span class="ja" lang="ja">不峯</span> (Mt Fuji (far view)), not placed</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_04.jpg">a_04</a></td></tr>
-<tr><td>V1-02</td><td><span class="ja" lang="ja">旭 元船乗(祭?)初 / 房総 春暁(眺?)</span></td><td><span class="ja" lang="ja">房総</span> (Bōsō (far view)), not placed</td><td>not linked</td></tr>
+<tr><td>V1-02</td><td><span class="ja" lang="ja">旭 元船乗(祭?)初 / 房総 春暁(眺?)</span></td><td><span class="ja" lang="ja">房総</span> (Bōsō (far view)), not placed</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_05.jpg">a_05</a></td></tr>
 <tr><td>V1-03</td><td><span class="ja" lang="ja">築地の凧 / 佃住吉恵方</span></td><td><span class="ja" lang="ja">築地</span> (Tsukiji); <span class="ja" lang="ja">佃住吉</span> (Tsukuda Sumiyoshi)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_06.jpg">a_06</a></td></tr>
 <tr><td>V1-04</td><td><span class="ja" lang="ja">三俣の白魚 / 永代春風</span></td><td><span class="ja" lang="ja">三俣</span> (Mitsumata); <span class="ja" lang="ja">永代</span> (Eitai)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_07.jpg">a_07</a></td></tr>
 <tr><td>V1-05</td><td><span class="ja" lang="ja">市中の花 / 新寺の新樹</span></td><td><span class="ja" lang="ja">新寺</span> (Shindera (?))</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_08.jpg">a_08</a></td></tr>
@@ -108,8 +115,8 @@
 <table>
 <thead><tr><th>Source</th><th>What it is</th><th>How it was used</th></tr></thead>
 <tbody>
-<tr><td>Tokyo survey, 1883–84, 1:5,000</td><td>Survey published by NIAES (Historical Agro-Environment Browsing System), CC BY 2.1, as map tiles on source.coop</td><td>Already aligned to modern coordinates. It covers the river as far north as just south of Ōkawabashi.</td></tr>
-<tr><td>Kantō rapid survey, 1880–86, 1:20,000</td><td>Survey published by NIAES, CC BY 2.1, as map tiles on source.coop</td><td>Covers the upper river. At Ryōgoku, Shin-Ōhashi and Eitai, it agrees with the 1:5,000 survey to within about 30 m.</td></tr>
+<tr><td>Tokyo survey, 1883–84, 1:5,000</td><td>Survey by the Army survey bureau, digitised and georeferenced by NIAES (Historical Agro-Environment Browsing System), CC BY 2.1, published as map tiles on source.coop (wata909/historical-topomaps-jp)</td><td>Already aligned to modern coordinates. It covers the river as far north as just south of Ōkawabashi.</td></tr>
+<tr><td>Kantō rapid survey, 1880–86, 1:20,000</td><td>Survey by the Army survey bureau, digitised and georeferenced by NIAES, CC BY 2.1, published as map tiles on source.coop (wata909/historical-topomaps-jp)</td><td>Covers the upper river. At Ryōgoku, Shin-Ōhashi and Eitai, it agrees with the 1:5,000 survey to within about 30 m.</td></tr>
 <tr><td><em>Bunken Edo ōezu</em>, 1833</td><td>Printed map of Edo</td><td>Warped to 10 landmarks. When each landmark is left out in turn and predicted from the others, the error is about 350 m.</td></tr>
 <tr><td>Wikidata and modern markers</td><td>Present-day coordinates</td><td>Used where no historical source places a feature.</td></tr>
 </tbody>
