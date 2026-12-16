@@ -43,7 +43,7 @@
     --s-2:  1.625rem;
     --s-3:  2.15rem;
 
-    --measure: 66ch;
+    --measure: 52rem;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -214,7 +214,7 @@ code {
 
 .masthead { margin-bottom: 3.5rem; }
 .masthead h1 { max-width: 20ch; }
-.masthead .lede { max-width: 48ch; color: var(--sumi-soft); }
+.masthead .lede { max-width: var(--measure); color: var(--sumi-soft); }
 
 /* --- the one box -------------------------------------------- */
 /* Every aside on the site is this. The label says what it is;
@@ -500,7 +500,7 @@ td:not(:last-child), th:not(:last-child) { padding-right: 1.5rem; }
 .wide p, .wide ul, .wide ol, .wide h2, .wide table,
 .wide .box, .wide .code, .wide .output, .wide .run,
 .wide .toc, .wide .pager, .wide .meta, .wide .provenance,
-.wide .steps { max-width: 66ch; }
+.wide .steps { max-width: var(--measure); }
 .wide h1 { max-width: 24ch; }
 
 /* --- the two side-panels --------------------------------------- */
@@ -569,7 +569,7 @@ td:not(:last-child), th:not(:last-child) { padding-right: 1.5rem; }
     .side {
         float: none;
         width: auto;
-        max-width: 66ch;
+        max-width: var(--measure);
         margin: 1.5rem 0;
     }
 }
@@ -614,7 +614,7 @@ td:not(:last-child), th:not(:last-child) { padding-right: 1.5rem; }
     padding: 0.75rem 0;
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
-    max-width: 66ch;
+    max-width: var(--measure);
     font-family: var(--sans);
     font-size: var(--s--1);
     color: var(--sumi-soft);
@@ -645,7 +645,7 @@ td:not(:last-child), th:not(:last-child) { padding-right: 1.5rem; }
     margin: 3rem 0 0.75rem;
     padding-bottom: 0.35rem;
     border-bottom: 1px solid var(--rule);
-    max-width: 66ch;
+    max-width: var(--measure);
 }
 
 /* --- the choice point -------------------------------------------- */
@@ -743,7 +743,7 @@ figcaption {
     font-size: var(--s--1);
     line-height: 1.65;
     color: var(--sumi-soft);
-    max-width: 66ch;
+    max-width: var(--measure);
 }
 figcaption .fig-title { color: var(--sumi); }
 figcaption .fig-title em { font-style: italic; }
@@ -763,7 +763,7 @@ figcaption .fig-title em { font-style: italic; }
 
 /* A figure that runs the full width of a module page, margin column included */
 .figure-wide { max-width: none; }
-.figure-wide figcaption { max-width: 66ch; }
+.figure-wide figcaption { max-width: var(--measure); }
 
 /* The opening on the front page: edge to edge of the reading column */
 .figure-lead { margin: 0 0 3rem; }
@@ -794,13 +794,13 @@ figcaption .fig-title em { font-style: italic; }
 .legend b { font-weight: 600; color: var(--sumi); }
 
 /* --- wide layout ---------------------------------------------- */
-/* Reading text keeps its measure (66ch); the wider frame is used by
+/* Reading text keeps its measure (52rem, about 80 characters); the wider frame is used by
    the opening image, the introduction beside "Where to begin",
    and the modules in two columns. */
-.container { width: min(94vw, 1080px); }
+.container { width: min(94vw, 1200px); }
 .figure-lead { max-width: none; }
 .figure-lead img { width: 100%; height: auto; }
-.figure-lead figcaption { max-width: 66ch; }
+.figure-lead figcaption { max-width: var(--measure); }
 .intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 3rem; align-items: end; margin-bottom: 3rem; }
 .intro .masthead { margin-bottom: 0; }
 .intro .box { margin: 0; }
@@ -854,7 +854,7 @@ main h2::before {
     border: 1px solid var(--frame);
     padding: 1.1rem 1.35rem 1.2rem;
     margin: 2rem 0;
-    max-width: 66ch;
+    max-width: var(--measure);
 }
 .box-close { background: var(--paper-deep); }
 
@@ -865,7 +865,7 @@ main h2::before {
     background: var(--paper-deep);
     padding: 1.4rem 1.6rem;
     margin: 1.5rem 0 2.5rem;
-    max-width: 66ch;
+    max-width: var(--measure);
 }
 
 /* margin panels: framed in their colour, no side bar */
@@ -886,17 +886,17 @@ main h2::before {
 .fill .hint { display: block; color: var(--sumi-soft); font-size: 0.9em; line-height: 1.5; margin-top: 0.15rem; }
 .fill th + th { padding-left: 0.75rem; }
 .tools dt { font-weight: 600; margin-top: 1rem; }
-.tools dd { margin: 0.1rem 0 0; max-width: 66ch; font-size: var(--s--1); line-height: 1.65; color: var(--sumi-soft); }
+.tools dd { margin: 0.1rem 0 0; max-width: var(--measure); font-size: var(--s--1); line-height: 1.65; color: var(--sumi-soft); }
 
 /* one reading column: every block on a module page ends at the same line */
-.wide { --col: 44rem; }
+.wide { --col: 52rem; }
 .wide p, .wide ul, .wide ol, .wide h2, .wide table, .wide .box, .wide .choice,
 .wide .starting, .wide .code, .wide .output, .wide .run, .wide .toc, .wide .pager,
 .wide .meta, .wide .provenance, .wide .steps, .wide .step-label, .wide .facts,
 .wide .rows, .wide .numbered, .wide .tools dd, .wide figcaption { max-width: var(--col); }
 .box p, .box ul, .box ol, .choice p, .starting p, .rows p, .numbered p { max-width: none; }
 .choice .meta { margin-top: 1rem; }
-.ref { border-top: 1px solid var(--rule); max-width: var(--col, 44rem); }
+.ref { border-top: 1px solid var(--rule); max-width: var(--col, 52rem); }
 .ref + .ref { border-top: 1px solid var(--rule); }
 .ref:has(+ :not(.ref)) { border-bottom: 1px solid var(--rule); margin-bottom: 2rem; }
 .ref > summary { cursor: pointer; list-style: none; position: relative; padding: 0.7rem 2rem 0.7rem 0; font-weight: 600; }
@@ -938,3 +938,9 @@ main h2::before {
 .sitemap a { text-decoration: none; }
 .sitemap-figure { margin-top: 0; }
 @media (max-width: 640px) { .sitemap-figure { overflow-x: auto; } .sitemap { min-width: 640px; } }
+
+/* glossary: the two vocabularies side by side on wide screens */
+.gloss-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; align-items: start; margin-top: 2.5rem; }
+.gloss-split .glossary, .gloss-split .gloss-part p { max-width: none; }
+.gloss-split h2 { margin-top: 0; max-width: none; }
+@media (max-width: 900px) { .gloss-split { display: block; } .gloss-split .gloss-col + .gloss-col { margin-top: 3rem; } }

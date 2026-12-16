@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Module 01: Data literacy for Japanese datasets — e_tehon</title>
-<meta name="description" content="Names and lists: what your data already decided before you opened it. Making a computer understand Japanese terms written three different ways.">
+<meta name="description" content="You work with names in lists. You find out which decisions were made in your data before you opened it, and how to make a computer match Japanese names written in different ways.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22130%2088%20818%20818%22%3E%3Cg%20fill%3D%22%23211E18%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M674.3%20332.6C674.3%20200.4%20599.1%20128.0%20461.5%20128.0H170.0V788.0H305.8V552.6H475.1C596.4%20552.6%20674.3%20466.6%20674.3%20332.6ZM538.5%20340.8C538.5%20407.8%20505.0%20439.4%20432.6%20439.4H305.8V241.2H432.6C505.0%20241.2%20538.5%20272.9%20538.5%20340.8Z%22/%3E%3Cpath%20d%3D%22M170%20812H357V866H170Z%22/%3E%3Cpath%20d%3D%22M429%20812H854V600H908V866H429Z%22/%3E%3Cpath%20d%3D%22M318%20249h30v30h-30zM318%20287h30v30h-30zM318%20325h30v30h-30zM318%20363h30v30h-30zM318%20401h30v30h-30zM356%20249h30v30h-30zM356%20325h30v30h-30zM356%20363h30v30h-30zM356%20401h30v30h-30zM394%20249h30v30h-30zM394%20325h30v30h-30zM394%20401h30v30h-30zM432%20287h30v30h-30zM432%20363h30v30h-30zM470%20325h30v30h-30z%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="canonical" href="https://digitalarthistory.theprintlab.org/modules/01-data-literacy.html">
@@ -29,21 +29,21 @@
 <p class="crumb"><a href="/#modules">Modules</a> / Module 1</p>
 <p class="chip">Module 01</p>
 <h1>Data literacy for Japanese datasets</h1>
-<p class="subtitle">Names in a list: what each source decided before you opened the file.</p>
+<p class="subtitle">You work with names in a list and find out which decisions each source made before you opened the file.</p>
 <ul class="facts">
 <li>~60 min</li>
 <li>no prerequisite</li>
 <li>your own spreadsheet, or the example</li>
 <li>CC BY 4.0</li>
 </ul>
-<p class="meta outline">Outline. The worked example and its code are being prepared; this page gives the question, the steps and their limits.</p></header>
+<p class="meta outline">This page is an outline. The worked example and its code are being prepared, and until then the page gives you the question, the steps and their limits.</p></header>
 
 <h2 id="question">The research question</h2>
 <div class="starting">
 <span class="box-label">Starting point</span>
 <p>I have a spreadsheet of two hundred prints I gathered from four sources. Half the artist names don't match each other. How do I turn this into one list?</p>
 </div>
-<p>Almost every project starts here. Each mismatch records a decision someone made: how to romanise a name, which of an artist's names to use, whether a work has one maker or several. Different people made these decisions, in different institutions, for different purposes. Merging the list means choosing between them, and this module shows how to make those choices visible.</p>
+<p>If you combine records from several sources, you will meet this problem. A mismatch shows that people decided differently: how to romanise a name, which of an artist's names to use, whether a work has one maker or several. These people worked in different institutions and for different purposes. When you merge the list, you choose between their decisions. In this module, you learn to make your choices visible.</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
 <p>Japanese names are written family name first. Western catalogues often reverse the order, usually without saying so.</p>
@@ -63,7 +63,7 @@
 <p>Before changing anything, check what the file contains: which columns there are, how many rows, and how many cells are empty in each column.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
-<p><strong>Encoding</strong> is the way a file stores text as numbers. Modern files use Unicode. Older Japanese exports often use Shift-JIS.</p>
+<p><strong>Encoding</strong> is the way a file stores text as numbers. Modern files use Unicode, an international standard that covers the writing systems of the world, including Japanese. Older Japanese exports often use Shift-JIS, an earlier standard for Japanese only.</p>
 <p>If the wrong encoding is assumed, Japanese text turns into meaningless symbols: <span class="ja">文字化け</span>, <em>mojibake</em>. Open the file again as <code>shift_jis</code> or <code>cp932</code> before deciding it is damaged.</p>
 <p>The encoding describes the institution's export system. It tells you nothing about the print.</p>
 </details>
@@ -86,7 +86,7 @@
 <p>Standardising (normalising) makes names comparable by removing differences you have decided do not matter. Each such decision should be written down.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
-<p>Normalisation applies one judgement to every row at once, and afterwards the differences it removed are no longer visible.</p>
+<p>When you normalise, you apply one judgement to the whole column at once. Afterwards, you can no longer see the differences you removed.</p>
 <p>Unicode stores some characters in more than one form: full-width Ａ and half-width A look alike but are different characters. <code>NFKC</code> is a standard way of merging such forms <a class="cite" href="#src-uax15">(Unicode, UAX #15)</a>. It also merges forms that look different: it turns ① into 1.</p>
 <p>Using it means stating that these differences are not evidence in your material. That is often true. Say so explicitly.</p>
 </details>
@@ -103,14 +103,14 @@
 <dt>Lowercase everything</dt>
 <dd>Useful for matching, poor for display. Match on a lowercase copy and keep the original for display.</dd>
 </dl>
-<p class="meta">Always standardise into a new column and keep the original. The original is your evidence.</p>
+<p class="meta">Standardise into a new column and keep the original. The original is your evidence.</p>
 </div>
 
 <p class="step-label">Step 4: Build the concordance by hand</p>
 <p>What remains are names that are genuinely different and refer to the same maker. Write a concordance with three columns: the name as recorded, the name you will use, and the evidence for the match (a signature, a seal, a reference work). The third column lets a reader check, and disagree with, each line on its own.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
-<p>The list of unmatched names is your working list, and it should shrink slowly. A concordance that matches everything on the first pass usually contains matches that are too generous.</p>
+<p>The list of unmatched names is your working list, and it should shrink slowly. If your concordance matches each name on the first pass, check it for matches that are too generous.</p>
 <p>Fuzzy matching scores how similar two spellings look. It will merge two different artists with similar names and miss that Shunrō and Hokusai are one person. Use it to suggest candidates, and decide each one yourself.</p>
 </div>
 
@@ -125,11 +125,11 @@
 
 <h2 id="own">Use your own materials</h2>
 <ol>
-<li>Use your own export. Any spreadsheet or CSV file with a name column will do.</li>
+<li>Use your own export. A spreadsheet or a CSV file (a table saved as plain text, with commas between the cells) works, as long as it has a column of names.</li>
 <li>Do steps 1 and 2 first. Counting the spellings usually shows how large the task is.</li>
 <li>Write your concordance from the spellings you counted, with the evidence column from the first line.</li>
 </ol>
-<p>Keep the concordance as a file of its own. You can reuse it in every later project on the same material, and you can publish it: a documented concordance is a contribution others can cite.</p>
+<p>Keep the concordance as a file of its own. You can reuse it in later projects on the same material, and you can publish it: a documented concordance is a contribution others can cite.</p>
 <div class="box box-close">
 <span class="box-label">What you should now be able to do</span>
 <ul>

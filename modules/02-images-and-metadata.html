@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Module 02: Japanese images and metadata in art-historical research — e_tehon</title>
-<meta name="description" content="What a catalogue record contains, and how each field got there. Compare records for one print in four databases and read the disagreements.">
+<meta name="description" content="You read what a catalogue record contains and how each field got there. You compare the records for one print in four databases and read their disagreements.">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22130%2088%20818%20818%22%3E%3Cg%20fill%3D%22%23211E18%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M674.3%20332.6C674.3%20200.4%20599.1%20128.0%20461.5%20128.0H170.0V788.0H305.8V552.6H475.1C596.4%20552.6%20674.3%20466.6%20674.3%20332.6ZM538.5%20340.8C538.5%20407.8%20505.0%20439.4%20432.6%20439.4H305.8V241.2H432.6C505.0%20241.2%20538.5%20272.9%20538.5%20340.8Z%22/%3E%3Cpath%20d%3D%22M170%20812H357V866H170Z%22/%3E%3Cpath%20d%3D%22M429%20812H854V600H908V866H429Z%22/%3E%3Cpath%20d%3D%22M318%20249h30v30h-30zM318%20287h30v30h-30zM318%20325h30v30h-30zM318%20363h30v30h-30zM318%20401h30v30h-30zM356%20249h30v30h-30zM356%20325h30v30h-30zM356%20363h30v30h-30zM356%20401h30v30h-30zM394%20249h30v30h-30zM394%20325h30v30h-30zM394%20401h30v30h-30zM432%20287h30v30h-30zM432%20363h30v30h-30zM470%20325h30v30h-30z%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="canonical" href="https://digitalarthistory.theprintlab.org/modules/02-images-and-metadata.html">
@@ -29,14 +29,14 @@
 <p class="crumb"><a href="/#modules">Modules</a> / Module 2</p>
 <p class="chip">Module 02</p>
 <h1>Japanese images and metadata in art-historical research</h1>
-<p class="subtitle">What a catalogue record contains, and how each field got there.</p>
+<p class="subtitle">You read what a catalogue record contains and find out how each field got there.</p>
 <ul class="facts">
 <li>~75 min</li>
 <li>requires module 1</li>
 <li>the Met, NDL, Japan Search, ARC</li>
 <li>CC BY 4.0</li>
 </ul>
-<p class="meta outline">Outline. The worked example and its code are being prepared; this page gives the question, the steps and their limits.</p></header>
+<p class="meta outline">This page is an outline. The worked example and its code are being prepared, and until then the page gives you the question, the steps and their limits.</p></header>
 
 <h2 id="question">The research question</h2>
 <div class="starting">
@@ -64,18 +64,18 @@
 <ul>
 <li><strong>Observations</strong> anyone can check: the opening number printed on the sheet, the institution that holds it, the licence.</li>
 <li><strong>Conclusions</strong> reached by argument from evidence the record does not show: the designer and the date. They appear in the same typeface as the observations.</li>
-<li><strong>A capture date</strong>, because everything else can change. Licences are revised, holdings move, attributions are revisited. The date says when the record was true.</li>
+<li><strong>A capture date</strong>, because the other fields can change. Licences are revised, holdings move, attributions are revisited. The date says when the record was true.</li>
 </ul>
 <p>Asking who made a print quickly becomes a question about records. Several databases may hold a record for your print. They use different fields, different romanisations, and different rules for who counts as the maker. To compare them, read each one on its own terms first.</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
 <p>An Edo-period print designer worked under an art name (<a class="term" href="/glossary.html#go"><em>gō</em></a>) and often changed it: to mark a new stage of work, or on taking over a teacher's studio.</p>
-<p>The artist catalogued as Hokusai signed as Shunrō, Sōri, Taito, Iitsu and Gakyō Rōjin Manji at different times. All of these are him.</p>
+<p>The artist catalogued as Hokusai signed as Shunrō, Sōri, Taito, Iitsu and Gakyō Rōjin Manji at different times. These are all names of one artist.</p>
 <p>A search on one name therefore finds part of the work, and a record with a different name may still describe the same person.</p>
 </details>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
-<p>A search treats your query literally. To a database, <code>Hokusai</code>, <code>hokusai</code> and <code>北斎</code> can be three unrelated strings.</p>
+<p>A search treats your query literally. To a database, <code>Hokusai</code>, <code>hokusai</code> and <code>北斎</code> can be three unrelated strings, that is, sequences of characters with no meaning for the machine.</p>
 <p>So a search finds only records that match your query, and the results do not show what was missed.</p>
 </details>
 <div class="choice">
@@ -89,7 +89,7 @@
 <dt>Which institutions name a maker, on what basis, and where do they disagree?</dt>
 <dd>States its evidence and what would count as no answer. A database can help with this version.</dd>
 </dl>
-<p class="meta">This module works with the third question.</p>
+<p class="meta">In this module, you work with the third question.</p>
 </div>
 
 <h2 id="plan">What we will do</h2>
@@ -106,7 +106,7 @@
 <p>These three fields make three different kinds of claim. The name is an attribution. The artist's dates are biography. The object's date is an estimate about this print, and a <em>ca.</em> before it is the museum saying so.</p>
 <div class="choice">
 <span class="box-label">Choice point</span>
-<p>Which field do you search on? The choice shapes everything after it.</p>
+<p>Which field do you search on? Your choice determines which records you find.</p>
 <dl>
 <dt>The artist's name as displayed</dt>
 <dd>Readable, and what you would say aloud. It varies by institution and by romanisation, so it compares poorly between databases.</dd>
@@ -137,7 +137,7 @@
 <span class="box-label">How to read this</span>
 <p>The column for where the date comes from usually stays empty. Each institution gives a date; few say what it rests on.</p>
 <p>Agreement between records is weak evidence when the records share a source. Aggregators take their fields from contributors, and contributors often copy from the same published catalogue, so four records with the same date may be one record repeated.</p>
-<p>Disagreement is more useful. It shows that someone made a decision, and so that there is something to investigate.</p>
+<p>Disagreement is more useful. It shows that someone made a decision, and so you know that there is something to investigate.</p>
 </div>
 <div class="box">
 <span class="box-label">Question</span>
@@ -150,7 +150,7 @@
 </div>
 
 <h2 id="case">A worked case: the Great Picture Book of Everything</h2>
-<p>All of this is easier to see where a record changed recently, in public, with every stage documented. The 103 Hokusai drawings the British Museum acquired in 2020 are such a case <a class="cite" href="#src-clark2021">(Clark 2021)</a>.</p>
+<p>You can see this more easily in a record that changed recently, in public, with each stage documented. The 103 Hokusai drawings the British Museum acquired in 2020 are such a case <a class="cite" href="#src-clark2021">(Clark 2021)</a>.</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
 <p>The drawings were made for an illustrated encyclopaedia, <em>Banmotsu ehon daizen zu</em>, which was never published. They are block-ready drawings, roughly postcard-sized, brushed on thin paper and pasted onto card, and kept in a wooden box inscribed with the title and Hokusai's name.</p>
@@ -175,7 +175,7 @@
 <p>With a capture date, the first becomes a citation and the second a stated limitation. Without one, a later reader cannot tell whether you disagreed with the institution or simply recorded an earlier version. For this reason, the record at the top of this page has a <em>captured</em> field.</p>
 </details>
 </div>
-<p>All 103 drawings are in the British Museum's online collection. They are also in <a href="https://latehokusai.researchspace.org/resource/rsp:Start">Late Hokusai</a>, a research database of the artist's late work across the British Museum, the Metropolitan Museum and the Freer|Sackler: a comparison of the kind this module teaches, built by researchers who faced the same problem.</p>
+<p>All 103 drawings are in the British Museum's online collection. They are also in <a href="https://latehokusai.researchspace.org/resource/rsp:Start">Late Hokusai</a>, a research database of the artist's late work across the British Museum, the Metropolitan Museum and the Freer|Sackler: a comparison of the kind you learn in this module, built by researchers who faced the same problem.</p>
 
 
 <h2 id="limits">What this cannot tell you</h2>
@@ -184,7 +184,7 @@
 <li><strong>The date of the object.</strong> That comes from the sheet itself: a colophon, a censor's seal, a publisher's address that can be dated.</li>
 <li><strong>Whether records are independent.</strong> Whether two records share a source is a bibliographic question, answered in the literature.</li>
 <li><strong>What was never catalogued.</strong> Absence from four databases is a fact about those databases.</li>
-<li><strong>Which names belong together.</strong> Linking 北斎, Hokusai and Hokousaï takes an authority file or your own judgement. Module 1 covers the method.</li>
+<li><strong>Which names belong together.</strong> Linking 北斎, Hokusai and Hokousaï takes an <a class="term" href="/glossary.html#authority-file">authority file</a>, a list in which a library records which name forms belong to one person, or your own judgement. You learn the method in module 1.</li>
 </ul>
 <p>The comparison gives you a shortlist of places where the record reflects a decision. The art-historical work starts there.</p>
 
@@ -195,7 +195,7 @@
 <li>Build the comparison table from step 3.</li>
 </ol>
 <p>Then write four sentences: which fields differ, what each institution appears to be describing, which claim you trust least, and what evidence would settle it. Bring the last sentence to a supervisor.</p>
-<p>If you download many records at once, from an API or an export file, read <a href="../guides/working-with-museum-data.html">Working with museum data on Japanese prints</a> first. It lists ten points at which a table of records differs from the prints it describes.</p>
+<p>If you download many records at once, through an API (an interface through which a program requests records) or as an export file, read <a href="../guides/working-with-museum-data.html">Working with museum data on Japanese prints</a> first. There you find ten points at which a table of records differs from the prints it describes.</p>
 <div class="box box-close">
 <span class="box-label">What you should now be able to do</span>
 <ul>
