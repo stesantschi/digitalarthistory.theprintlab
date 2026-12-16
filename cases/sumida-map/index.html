@@ -1,24 +1,23 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px var(--f-body);background:var(--paper);color:var(--ink)}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Ryōgan Ichiran Places</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 
 
 <style>
 /* Layout: one reading column; the route strip summarises book order, then volume sections list each opening with its places. */
+@font-face{font-family:"TeX Gyre Heros";src:url("/fonts/TeXGyreHeros-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"TeX Gyre Heros";src:url("/fonts/TeXGyreHeros-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"TeX Gyre Heros";src:url("/fonts/TeXGyreHeros-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+/* Colours and typeface follow the site's style.css: Edo purple for what was read from the book, Prussian blue for the computational step, vermilion for a decision. */
 :root{
-  --paper:#F4EEDA; --ink:#2a2620; --muted:#6c6455; --rule:#d9cfb4; --card:#faf6ea;
-  --green:#5F6B36;   /* from the book: readings */
-  --blue:#2F4A85;    /* computational: lookup */
-  --ochre:#75531B;   /* decisions */
-  --grey:#8b8578; --red:#b3261e; --v1:#2e4a7d; --v2:#4f6b2a; --v3:#7a3f86; --river:#2f7fc4; --land:#efe6cc; --wat:#dfe4df; --wardline:#c9bc97;
-  --f-display:"Fraunces",Georgia,serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --paper:#EEF1F4; --ink:#211E18; --muted:#57513F; --rule:#CBD3DB; --card:#E3E8ED;
+  --green:#5B3A84;   /* Edo purple (style.css --sap): readings from the book */
+  --blue:#1D4A73;    /* Prussian blue (style.css --ai): computational lookup */
+  --ochre:#B8301B;   /* vermilion (style.css --ochre): decisions */
+  --grey:#8b8578; --red:#A3271F; --v1:#2e4a7d; --v2:#4f6b2a; --v3:#7a3f86; --river:#2f7fc4; --land:#efe6cc; --wat:#dfe4df; --wardline:#c9bc97;
+  --f-display:"TeX Gyre Heros","Helvetica Neue",Helvetica,Arial,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
+  --f-body:var(--f-display); --f-jp:var(--f-display);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#1d1b16; --ink:#ece4cf; --muted:#a79f8c; --rule:#3a352b; --card:#25221c;
-  --green:#a3b06e; --blue:#8ea7e0; --ochre:#d1a35c; --grey:#8f897c; --red:#e5736a; --v1:#9db4ea; --v2:#b2c97a; --v3:#d3a6e0; --river:#5ea5e0; --land:#2b2821; --wat:#1a1f1e; --wardline:#4a4436; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#1d1b16; --ink:#ece4cf; --muted:#a79f8c; --rule:#3a352b; --card:#25221c;
-  --green:#a3b06e; --blue:#8ea7e0; --ochre:#d1a35c; --grey:#8f897c; --red:#e5736a; --v1:#9db4ea; --v2:#b2c97a; --v3:#d3a6e0; --river:#5ea5e0; --land:#2b2821; --wat:#1a1f1e; --wardline:#4a4436; color-scheme:dark}
 body{background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body)}
 .wrap{max-width:1280px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
 [lang=ja]{font-family:var(--f-jp)}

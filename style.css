@@ -985,3 +985,6 @@ main .step-label, main h2, main h3, main figure, main .rows > li, main .numbered
 main h2 { display: flex; }
 @supports (display: flow-root) { main h2 { overflow: hidden; } }
 td .asked { display: block; margin-top: 0.5rem; font-size: var(--s--1); line-height: 1.55; color: var(--sumi-soft); }
+
+/* Embedded map on the case pages */
+.map-frame { display: block; width: 100%; height: 85vh; min-height: 40rem; border: 1px solid var(--rule); }
