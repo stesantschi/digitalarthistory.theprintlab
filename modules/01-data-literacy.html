@@ -47,31 +47,31 @@
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
 <p>Japanese names are written family name first. Western catalogues often reverse the order, usually without saying so.</p>
-<p>Long vowels appear in four forms: with a macron (Ryōko), a doubled vowel (Ryouko), an <em>h</em> (Ohno), or unmarked (Ryoko). All four occur in real records.</p>
+<p>Long vowels appear in four forms: with a macron (Ryōko), a doubled vowel (Ryouko), an <em>h</em> (Ohno), or unmarked (Ryoko). You will find all four forms in real records.</p>
 <p>Edo-period print designers also worked under art names (<a class="term" href="/glossary.html#go"><em>gō</em></a>) and changed them during their careers. Hokusai signed as Shunrō, Sōri, Taito, Iitsu and others <a class="cite" href="#src-clark2017">(Clark 2017)</a>. These are separate names for one person, so no spelling rule will connect them.</p>
 </details>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
 <p>A computer treats two names as the same when their characters are identical. A cataloguer identifies an artist by signature, seal, date and context.</p>
-<p>This module translates the cataloguer's judgement into a form the computer can use, one decision at a time, and records what each decision leaves out.</p>
+<p>In this module, you translate the cataloguer's judgement into a form the computer can use, one decision at a time, and you record what each decision leaves out.</p>
 </details>
 
 <h2 id="plan">What we will do</h2>
-<p>Open a messy list and see what it contains. Count the spellings of each name. Merge the ones that differ only in how they are written. Then build a concordance by hand for the names that are different but refer to the same person. That last part needs a person's judgement.</p>
+<p>You open a messy list and check what it contains. You count the spellings of each name and merge the ones that differ only in how they are written. Then you build a concordance by hand: a table in which you record which different names refer to the same person. For this last step, you need your own judgement.</p>
 
 <p class="step-label">Step 1: Open the file and look</p>
 <p>Before changing anything, check what the file contains: which columns there are, how many rows, and how many cells are empty in each column.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
 <p><strong>Encoding</strong> is the way a file stores text as numbers. Modern files use Unicode, an international standard that covers the writing systems of the world, including Japanese. Older Japanese exports often use Shift-JIS, an earlier standard for Japanese only.</p>
-<p>If the wrong encoding is assumed, Japanese text turns into meaningless symbols: <span class="ja">文字化け</span>, <em>mojibake</em>. Open the file again as <code>shift_jis</code> or <code>cp932</code> before deciding it is damaged.</p>
-<p>The encoding describes the institution's export system. It tells you nothing about the print.</p>
+<p>If the wrong encoding is assumed, Japanese text turns into meaningless symbols: <span class="ja">文字化け</span>, <em>mojibake</em>. Before you decide that the file is damaged, open it again and choose <code>shift_jis</code> or <code>cp932</code> as the encoding. These are the names of Shift-JIS and of its Windows variant in most programs.</p>
+<p>The encoding is information about the institution's export system. You cannot learn anything about the print from it.</p>
 </details>
-<p>The columns already tell you something. A file with separate fields for the artist in Latin script and in Japanese script reflects a decision to treat them as two kinds of information.</p>
+<p>You can already learn something from the columns. If a file has separate fields for the artist in Latin script and in Japanese script, someone decided to treat these as two kinds of information.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
-<p>Empty cells usually cluster by source. One institution fills the Japanese-script field because it catalogues in Japanese; another leaves it empty because it transliterates on entry.</p>
-<p>A count of empty cells therefore describes four cataloguing practices first, and your data second.</p>
+<p>Empty cells are usually concentrated in the records of particular sources. One institution fills the Japanese-script field because it catalogues in Japanese; another leaves it empty because it transliterates on entry.</p>
+<p>A count of empty cells therefore shows you, above all, how the four sources catalogue.</p>
 </div>
 
 <p class="step-label">Step 2: Count the spellings</p>
@@ -83,51 +83,51 @@
 </details>
 
 <p class="step-label">Step 3: Standardise the spelling, and note what it costs</p>
-<p>Standardising (normalising) makes names comparable by removing differences you have decided do not matter. Each such decision should be written down.</p>
+<p>When you standardise (normalise) names, you remove differences that you have decided do not matter, so that the names can be compared. Write down each of these decisions.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
 <p>When you normalise, you apply one judgement to the whole column at once. Afterwards, you can no longer see the differences you removed.</p>
 <p>Unicode stores some characters in more than one form: full-width Ａ and half-width A look alike but are different characters. <code>NFKC</code> is a standard way of merging such forms <a class="cite" href="#src-uax15">(Unicode, UAX #15)</a>. It also merges forms that look different: it turns ① into 1.</p>
-<p>Using it means stating that these differences are not evidence in your material. That is often true. Say so explicitly.</p>
+<p>If you use it, you state that these differences are not evidence in your material. This is often true, but say so explicitly.</p>
 </details>
 <div class="choice">
 <span class="box-label">Choice point</span>
-<p>How far do you standardise? Each option removes something.</p>
+<p>How far do you standardise? Each option removes some information.</p>
 <dl>
 <dt>Spaces and capitals only</dt>
-<dd>Safe and reversible, and it solves only the simplest cases. A good default for a dataset you will publish.</dd>
+<dd>This option is safe and reversible, but it solves only the simplest cases. It is a good default for a dataset you will publish.</dd>
 <dt>Add Unicode NFKC</dt>
-<dd>Merges full-width and half-width forms, usually right for names. Apply it to the name column only, since it also changes other kinds of text.</dd>
+<dd>This option merges full-width and half-width forms, which is usually right for names. Apply it to the name column only, because it also changes other kinds of text.</dd>
 <dt>Remove macrons and accents</dt>
-<dd>Matches Ryōko with Ryoko, and also matches names that should stay apart. It discards information the cataloguer recorded on purpose.</dd>
-<dt>Lowercase everything</dt>
-<dd>Useful for matching, poor for display. Match on a lowercase copy and keep the original for display.</dd>
+<dd>This option matches Ryōko with Ryoko, but it also matches names that should stay apart. It removes information that the cataloguer recorded on purpose.</dd>
+<dt>Convert to lower case</dt>
+<dd>This option is useful for matching and poor for display. Match on a lower-case copy, and keep the original for display.</dd>
 </dl>
-<p class="meta">Standardise into a new column and keep the original. The original is your evidence.</p>
+<p class="meta">Standardise into a new column and keep the original. You need the original as evidence.</p>
 </div>
 
 <p class="step-label">Step 4: Build the concordance by hand</p>
-<p>What remains are names that are genuinely different and refer to the same maker. Write a concordance with three columns: the name as recorded, the name you will use, and the evidence for the match (a signature, a seal, a reference work). The third column lets a reader check, and disagree with, each line on its own.</p>
+<p>The names that remain are different names for the same maker. Write a concordance with three columns: the name as recorded, the name you will use, and the evidence for the match (a signature, a seal, a reference work). With the third column, a reader can check each line on its own and disagree with it.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
 <p>The list of unmatched names is your working list, and it should shrink slowly. If your concordance matches each name on the first pass, check it for matches that are too generous.</p>
-<p>Fuzzy matching scores how similar two spellings look. It will merge two different artists with similar names and miss that Shunrō and Hokusai are one person. Use it to suggest candidates, and decide each one yourself.</p>
+<p>Fuzzy matching is a method that gives two spellings a score for how similar their characters are. If you rely on it, you will merge different artists with similar names, and you will miss that Shunrō and Hokusai are one person. Use it to suggest candidates, and decide each one yourself.</p>
 </div>
 
 <h2 id="limits">What this cannot tell you</h2>
 <ul>
-<li><strong>Whether two names belong to one person.</strong> That is an art-historical judgement, based on signatures, dates, seals and the literature. The concordance records the judgement; you make it.</li>
+<li><strong>Whether two names belong to one person.</strong> That is an art-historical judgement, based on signatures, dates, seals and the literature. You make this judgement, and the concordance records it.</li>
 <li><strong>When a name changed.</strong> Knowing that Shunrō became Hokusai is one question. Knowing when, and so which prints fall on which side, is a separate one, and scholars disagree about it.</li>
 <li><strong>What was never recorded.</strong> If no source names the block cutter, the block cutter is missing from your analysis too, and the gap can look like a fact about Edo publishing.</li>
 <li><strong>Which source to trust.</strong> When two records disagree, the concordance makes you choose, and you are the one who has to justify the choice.</li>
 </ul>
-<p>At the end you have two things: a list a computer can count, and a written record of every decision that made it countable. The record is what allows someone else to check your work.</p>
+<p>At the end, you have a list that a computer can count, and a written record of each decision that made it countable. With this record, someone else can check your work.</p>
 
 <h2 id="own">Use your own materials</h2>
 <ol>
 <li>Use your own export. A spreadsheet or a CSV file (a table saved as plain text, with commas between the cells) works, as long as it has a column of names.</li>
 <li>Do steps 1 and 2 first. Counting the spellings usually shows how large the task is.</li>
-<li>Write your concordance from the spellings you counted, with the evidence column from the first line.</li>
+<li>Write your concordance from the spellings you counted, and fill in the evidence column from the first line onwards.</li>
 </ol>
 <p>Keep the concordance as a file of its own. You can reuse it in later projects on the same material, and you can publish it: a documented concordance is a contribution others can cite.</p>
 <div class="box box-close">

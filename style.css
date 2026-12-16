@@ -939,8 +939,38 @@ main h2::before {
 .sitemap-figure { margin-top: 0; }
 @media (max-width: 640px) { .sitemap-figure { overflow-x: auto; } .sitemap { min-width: 640px; } }
 
-/* glossary: the two vocabularies side by side on wide screens */
-.gloss-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; align-items: start; margin-top: 2.5rem; }
-.gloss-split .glossary, .gloss-split .gloss-part p { max-width: none; }
-.gloss-split h2 { margin-top: 0; max-width: none; }
-@media (max-width: 900px) { .gloss-split { display: block; } .gloss-split .gloss-col + .gloss-col { margin-top: 3rem; } }
+/* glossary: A to Z rows, the two vocabularies side by side in each row */
+.gloss-az { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 2rem; margin-top: 2.5rem; align-items: start; }
+.az { position: sticky; top: 1rem; font-family: var(--sans); font-size: var(--s--1); line-height: 1.35; }
+.az ol { list-style: none; margin: 0; padding: 0; max-width: none; }
+.az li { margin: 0; text-align: center; }
+.az a { display: block; padding: 0.05rem 0; text-decoration: none; color: var(--sumi); font-weight: 600; }
+.az a:hover, .az a:focus { color: var(--ochre); text-decoration: underline; }
+.az span { display: block; padding: 0.05rem 0; color: var(--rule); }
+.gloss-heads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; position: sticky; top: 0; z-index: 2; background: var(--paper); padding-top: 0.5rem; }
+.gloss-heads h2 { margin-top: 0; max-width: none; }
+.gloss-heads p { max-width: none; }
+.gloss-letter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; scroll-margin-top: 12rem; }
+.gloss-letter h2.letter { grid-column: 1 / -1; font-size: var(--s-2); margin: 2.5rem 0 0; padding-bottom: 0.3rem; max-width: none; }
+.gloss-letter .glossary { max-width: none; margin-bottom: 0; }
+.gloss-letter .glossary dt:first-of-type { margin-top: 1rem; }
+.gloss-letter .glossary dt { scroll-margin-top: 12rem; }
+.gl-japan dt { color: var(--sap); }
+.gl-machine dt { color: var(--ai); }
+@media (max-width: 900px) {
+    .gloss-az { display: block; }
+    .az { position: sticky; top: 0; z-index: 3; background: var(--paper); padding: 0.4rem 0; border-bottom: 1px solid var(--rule); }
+    .az ol { display: flex; flex-wrap: wrap; gap: 0.1rem 0.55rem; }
+    .gloss-heads { position: static; display: block; }
+    .gloss-heads .gloss-part + .gloss-part { margin-top: 1.5rem; }
+    .gloss-letter { display: block; scroll-margin-top: 4.5rem; }
+    .gloss-letter .glossary dt { scroll-margin-top: 4.5rem; }
+}
+.gloss-letter h2.letter { counter-increment: none; }
+.gloss-letter h2.letter::before { content: none; }
+.gloss-heads { align-items: end; }
+@media (max-width: 900px) {
+    .gl .glossary::before { display: block; font-family: var(--sans); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; margin-top: 1rem; }
+    .gl-japan .glossary::before { content: "The Japanese material"; color: var(--sap); }
+    .gl-machine .glossary::before { content: "The computational operation"; color: var(--ai); }
+}

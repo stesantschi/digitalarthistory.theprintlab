@@ -39,7 +39,7 @@
 </ul>
 </header>
 <p>This guide is for two kinds of reader: people who work with data and have no training in Japanese art history, and art historians who are new to working with data. Both make the same mistakes, from opposite sides.</p>
-<p>The examples come from the Metropolitan Museum of Art: its Collection API (an interface through which a program can request records one by one), its catalogue file <code>MetObjects.csv</code> (one large table of all its objects, published on GitHub), and a sample of 473 Japanese prints drawn from them. All were checked on December 16, 2026. The same points apply to other museums, with other field names.</p>
+<p>The examples come from the Metropolitan Museum of Art: its Collection API (an interface through which a program can request records one by one), its catalogue file <code>MetObjects.csv</code> (one large table of all its objects, published on GitHub), and <em>ukiyoe_images</em>, a sample of 473 Japanese prints drawn from them. Golnaz Sarkar Farshi prepared this sample for the seminar <em>Networks of Information</em> (spring 2027). Her notebook, which builds the sample, is on <a href="https://github.com/Goli-SF">her GitHub page</a>. The figures in this guide were checked on December 16, 2026. The same points apply to other museums, with other field names.</p>
 
 <h2 id="model">Where the information goes</h2>
 <p>A dataset on prints is several steps away from the print. At each step, some information is added, some is simplified, and some is left out. The model below shows the steps and what typically happens at each.</p>
@@ -106,11 +106,11 @@
 <p>The model has two consequences. First, a field in a dataset is evidence of the step that made it, as well as of the print. Second, an error found in the data is often corrected only by going back to the print, or to the best image of it.</p>
 
 <h2 id="ten">Ten points to check</h2>
-<p>Each point gives what the object is, what the data does with it, a check you can run, and what to do. The checks assume a table with the Met API’s field names, loaded with <code>pandas</code>:</p>
+<p>Each point gives what the object is, what the data does with it, a check you can run, and what to do. The checks assume a table with the Met API’s field names, such as <em>ukiyoe_images</em>, loaded with <code>pandas</code>, a Python library for tables. Replace the file name with the name of your own file:</p>
 <div class="code"><pre><code>import json
 import pandas as pd
 
-df = pd.read_csv("metadata.csv")</code></pre></div>
+df = pd.read_csv("your_data.csv")</code></pre></div>
 
 <ol class="rows">
 <li id="people"><h3><span class="num">01</span>Who made it</h3>
@@ -187,11 +187,11 @@ df[df["objectBeginDate"] &gt; 1868][["accessionNumber", "title", "period"]]</cod
 <p><strong>In the data.</strong> Each filter is a decision. Only records with <code>isPublicDomain</code> True have image links, so a dataset that needs images leaves the others out. In the sample, 95 of 473 prints come from the Havemeyer collection.</p>
 <div class="code"><pre><code>[c for c in df.columns if df[c].nunique(dropna=False) == 1]   # what was held constant
 df["creditLine"].str.split(",").str[0].value_counts().head(10)</code></pre></div>
-<p class="note">What to do: write down every filter and the reason for it. State which questions the dataset cannot answer, for example counts by artist in a sample capped per artist.</p></li>
+<p class="note">What to do: write down every filter and the reason for it. State which questions the dataset cannot answer. For example, if the sample takes the same number of prints from each artist, you cannot use it to count prints by artist. The selection steps of <em>ukiyoe_images</em> are documented in the notebook on <a href="https://github.com/Goli-SF">Golnaz Sarkar Farshi’s GitHub page</a>.</p></li>
 
 <li id="versions"><h3><span class="num">10</span>Versions</h3>
 <p><strong>The object.</strong> The print does not change. Its records do: museums revise dates, names and attributions.</p>
-<p><strong>In the data.</strong> <code>metadataDate</code> gives the last change of each record. In the sample, 48 records were changed in 2026. The catalogue file on GitHub is replaced when the Met updates it, so the same script can draw a different sample later, even with the same random seed (the number that makes a random selection repeatable).</p>
+<p><strong>In the data.</strong> <code>metadataDate</code> gives the last change of each record. In the sample, 48 records were changed in 2026. The catalogue file on GitHub is replaced when the Met updates it, so a script that draws a random sample from it can draw a different sample later, even with the same random seed (the number that makes a random selection repeatable). Record the date on which you downloaded the file.</p>
 <div class="code"><pre><code>pd.to_datetime(df["metadataDate"], format="ISO8601").dt.year.value_counts()</code></pre></div>
 <p class="note">What to do: save the date of your download and a copy of the data. Cite the dataset as of that date.</p></li>
 </ol>

@@ -35,144 +35,54 @@
 <p><strong>Index.</strong> A <em>printed index</em> (a catalogue raisonné, a checklist, a standard reference) is a scholarly work with an author, a date and a method, and records descend from these. An <em>index in a book</em> is the everyday sense, and the analogy these modules use for a Python <a class="term" href="#dictionary">dictionary</a>. An <em>index in code</em> is a position in a list, counted from zero.</p>
 <p>Where this site means the first, it says "printed index". The ambiguity is worth holding on to: a date can travel from the first sense to the third without anyone deciding it should.</p>
 </div>
-<div class="gloss-split">
-<section class="gloss-col">
-<div class="gloss-part gloss-japan">
+<div class="gloss-az">
+<nav class="az" aria-label="Glossary A to Z"><ol>
+<li><a href="#letter-a">A</a></li>
+<li><span aria-hidden="true">B</span></li>
+<li><a href="#letter-c">C</a></li>
+<li><a href="#letter-d">D</a></li>
+<li><a href="#letter-e">E</a></li>
+<li><a href="#letter-f">F</a></li>
+<li><a href="#letter-g">G</a></li>
+<li><span aria-hidden="true">H</span></li>
+<li><a href="#letter-i">I</a></li>
+<li><a href="#letter-j">J</a></li>
+<li><a href="#letter-k">K</a></li>
+<li><span aria-hidden="true">L</span></li>
+<li><a href="#letter-m">M</a></li>
+<li><a href="#letter-n">N</a></li>
+<li><a href="#letter-o">O</a></li>
+<li><a href="#letter-p">P</a></li>
+<li><span aria-hidden="true">Q</span></li>
+<li><a href="#letter-r">R</a></li>
+<li><a href="#letter-s">S</a></li>
+<li><a href="#letter-t">T</a></li>
+<li><a href="#letter-u">U</a></li>
+<li><a href="#letter-v">V</a></li>
+<li><a href="#letter-w">W</a></li>
+<li><span aria-hidden="true">X</span></li>
+<li><span aria-hidden="true">Y</span></li>
+<li><a href="#letter-z">Z</a></li>
+</ol></nav>
+<div class="gloss-table">
+<div class="gloss-heads"><div class="gloss-part gloss-japan">
 <h2 id="japan">The Japanese material</h2>
 <p>These entries explain what the sources require: names, formats, and the conventions by which this material was made and described.</p>
 </div>
-<dl class="glossary">
-<dt id="four-hands">The four hands</dt>
-<dd>
-<p>A woodblock print is made by at least four people: the designer who supplies the drawing, the block cutter (<span class="ja">彫師</span>), the printer (<span class="ja">摺師</span>), and the publisher (<span class="ja">版元</span>) who commissions and finances it.</p>
-<p>Cataloguing convention places the designer in the artist field and the other three in a note, or nowhere. That is an argument about authorship, made once and then rendered invisible by the interface.</p>
-<p class="seealso">See also <a class="term" href="#hanmoto">publisher</a>.</p>
-</dd>
-<dt id="romanisation">Romanisation</dt>
-<dd>
-<p>Writing Japanese in the Latin alphabet. Hepburn is standard in English-language scholarship; Kunrei and older systems appear in older records, and French and German catalogues bring their own conventions.</p>
-<p>Hokusai therefore appears as Hokusai, Hokousaï and ホクサイ in different records, and a database treats those as three unrelated things.</p>
-</dd>
-<dt id="state">State, impression, edition</dt>
-<dd>
-<p>These are three different claims, and records often conflate them.</p>
-<p>An <strong>impression</strong> is one sheet pulled from the blocks. An <strong>edition</strong> is a printing run. A <strong>state</strong> is a stage of the blocks themselves, after recutting, replacement or the addition of a new publisher's mark.</p>
-<p>Blocks wear across thousands of impressions, so two sheets from one set of blocks can differ visibly. Where a record says "another impression", ask which of the three it means.</p>
-</dd>
-<dt id="japan-search">Japan Search <span class="ja">ジャパンサーチ</span></dt>
-<dd>
-<p>A national <a class="term" href="#aggregator">aggregator</a> gathering records from Japanese museums, libraries, archives and universities into one search.</p>
-<p>It inherits its fields from its contributors, so a record found there is generally the contributing institution's record, reshaped. Finding the same claim in Japan Search and at the contributing museum is one claim seen twice.</p>
-<p>It publishes its aggregate as RDF and answers SPARQL queries. On the way in, values for time, place and person are normalised as far as possible and given URIs. This makes the whole searchable, and it is a decision made on your behalf before you see a record. You work with this directly in module 3.</p>
-</dd>
-<dt id="go">Gō <span class="ja">号</span></dt>
-<dd>
-<p>An art name. An Edo print designer worked under one and changed it, sometimes several times across a career, to mark a new stage of work or on inheriting a studio.</p>
-<p>The man catalogued as Hokusai signed as Shunrō, Sōri, Taito, Iitsu and Gakyō Rōjin Manji at different points. These are all names of one artist. A search on one name returns part of a body of work.</p>
-</dd>
-<dt id="meisho">Meisho <span class="ja">名所</span></dt>
-<dd>
-<p>A famous place: a site with an established literary and pictorial reputation, depicted according to conventions built up over centuries rather than from direct observation.</p>
-<p>This matters the moment prints are put on a map. A <em>meisho</em> view records where a place sits in a tradition of depiction, which is a different fact from where it sits on the ground.</p>
-</dd>
-<dt id="ndl">NDL <span class="ja">国立国会図書館</span></dt>
-<dd>
-<p>The National Diet Library, Japan's legal deposit library. Its digital collections are extensive and its records are bibliographic: they describe publications.</p>
-<p>An NDL record therefore answers questions about edition, extent and publisher well, and questions about attribution and image content thinly. That is the cataloguing tradition working as designed.</p>
-<p>Its authority file, <em>Web NDL Authorities</em>, is published separately as linked data: each record has a URI serving RDF/XML, Turtle or JSON-LD, with a SPARQL endpoint alongside. It records the preferred form of a name, the variant forms treated as the same, and increasingly links out to Wikidata.</p>
-</dd>
-<dt id="colophon">Colophon <span class="ja">奥付</span></dt>
-<dd>
-<p>The block of publication information at the end of a Japanese book: publisher, address, date, sometimes the names of others involved.</p>
-<p>It is the book stating its own origins, and it is the first place to look when a record's date has no visible source. A book whose colophon is missing, replaced or reused across editions is a case in which records often go wrong.</p>
-</dd>
-<dt id="kuzushiji">Kuzushiji <span class="ja">崩し字</span></dt>
-<dd>
-<p>The cursive script in which most pre-modern Japanese texts are written, and which readers of modern Japanese usually cannot read without training.</p>
-<p>Machine recognition of it exists and is improving, and it is a different problem from <a class="term" href="#ocr">OCR</a> on printed roman type. Where a transcription in a record came from a model rather than a reader, its reliability has to be judged differently.</p>
-<p class="seealso">Taught separately; these modules assume no reading knowledge.</p>
-</dd>
-<dt id="tehon">Tehon <span class="ja">手本</span></dt>
-<dd>
-<p>An early modern practice book, usually illustrated, that taught a learner to make something: how to hold the brush, how a form is built up, what to attempt next.</p>
-<p>A <em>tehon</em> assumed you would work through it with materials in front of you rather than read it through. This site takes its name and its method from that.</p>
-</dd>
-<dt id="censor-seal">Censor seal <span class="ja">改印</span></dt>
-<dd>
-<p>A small stamped mark showing that a design passed official approval before printing. The systems changed several times through the Edo period, and the form of the seal is therefore datable.</p>
-<p>This makes it one of the few dating claims made on the sheet itself, as distinct from a date a cataloguer inferred. Where a record gives a date and the sheet gives a seal, the seal is the stronger evidence.</p>
-</dd>
-<dt id="union-catalogue">Union catalogue</dt>
-<dd>
-<p>A catalogue organised around <em>works</em> rather than holdings, so the variant titles a book has been known by cluster onto one record. A library catalogue records what one institution holds; a union catalogue records what is known of a work across institutions.</p>
-<p>That difference is why a title search can fail in museum catalogues and succeed here. For early modern Japanese books the union catalogue of Japanese texts at the National Institute of Japanese Literature is the usual starting point when a title search has failed.</p>
-<p class="seealso">The same move an <a class="term" href="#authority-file">authority file</a> makes for names, applied to titles.</p>
-</dd>
-<dt id="ukiyo-e">Ukiyo-e <span class="ja">浮世絵</span></dt>
-<dd>
-<p>Pictures of the floating world: the commercial print and painting culture of Edo-period Japan, covering actors, courtesans, landscapes, famous places, warriors and much else.</p>
-<p>The word names a market and a milieu rather than a style, which is why collections that treat it as a genre label end up with records that are hard to compare.</p>
-<p>The term belongs to the Edo period. Woodblock prints made after 1868 are better called <a class="term" href="#meiji-prints">Meiji prints</a>; datasets named after ukiyo-e often include them without saying so.</p>
-<p class="seealso">For Japanese art terms up to 1868, see <a href="https://projects.mcah.columbia.edu/jaanus/">JAANUS</a>, the online dictionary of Japanese architecture and art history.</p>
-</dd>
-<dt id="nishiki-e">Nishiki-e <span class="ja">錦絵</span></dt>
-<dd>
-<p>Brocade pictures: woodblock prints in full colour, printed from several blocks, made from the 1760s on.</p>
-<p>The term names a technique and says nothing about the period. Museum records use it for Edo and for Meiji prints alike, usually inside the free-text medium field.</p>
-</dd>
-<dt id="surimono">Surimono <span class="ja">摺物</span></dt>
-<dd>
-<p>Privately commissioned prints, often for poetry circles, printed in small numbers with costly techniques such as metallic pigments and blind embossing. Many include poems, and the poem is part of the work.</p>
-<p>In the Met data, the poems are not transcribed and the poets are rarely named, so a dataset keeps the picture of a surimono and leaves out its text.</p>
-</dd>
-<dt id="oban">Ōban <span class="ja">大判</span></dt>
-<dd>
-<p>The standard large format of a single-sheet print, about 39 × 26 cm. Chūban (<span class="ja">中判</span>) is about half that size.</p>
-<p>Museum records write the format into the medium field (“vertical ōban”), so it has to be parsed out before prints can be compared by size.</p>
-</dd>
-<dt id="sumizuri-e">Sumizuri-e <span class="ja">墨摺絵</span></dt>
-<dd>
-<p>Prints in black ink only, the technique of the earliest single-sheet prints. Some were coloured by hand afterwards.</p>
-</dd>
-<dt id="meiji-prints">Meiji prints</dt>
-<dd>
-<p>Woodblock prints of the Meiji period (1868–1912) and later: new subjects such as the modern city, war and Western dress, and new imported pigments.</p>
-<p>They continue the technique of ukiyo-e but not its world. In museum data they are distinguished from Edo prints only by the date and period fields, which are not always filled.</p>
-</dd>
-<dt id="triptych">Triptych <span class="ja">三枚続</span></dt>
-<dd>
-<p>A design printed on three sheets that are placed side by side (<em>sanmai tsuzuki</em>). Each sheet is a print in its own right and often has its own signature. The sheets were sold together, but many sets have been separated since.</p>
-<p>In museum data, a triptych can appear as one record with one image, as one record for each sheet, or as one record whose sheets are numbered by letter. Before you count prints, check which of these your source uses.</p>
-<p class="seealso">See <a href="guides/working-with-museum-data.html#units">Working with museum data</a>, point 2.</p>
-</dd>
-<dt id="series">Series <span class="ja">揃物</span></dt>
-<dd>
-<p>A set of prints issued under a common title (<em>soroimono</em>), such as Hokusai's <em>Thirty-six Views of Mount Fuji</em>. The series title is usually printed on each sheet, often in the same cartouche as the title of the single print.</p>
-<p>At the Met, the English series title and the print title usually share one title field, separated by a colon. To group prints by series, you have to split that field first.</p>
-</dd>
-<dt id="hanmoto">Publisher <span class="ja">版元</span></dt>
-<dd>
-<p>The <em>hanmoto</em> commissioned the design, owned the blocks, financed the printing and carried the commercial risk. Publishers' marks appear on the sheet and are datable, since firms moved address, changed marks and were inherited.</p>
-<p>Blocks were also sold on. A set of blocks could be reissued decades later by a different firm, under a different title, which is how one book comes to have six.</p>
-</dd>
+<div class="gloss-part gloss-machine">
+<h2 id="machine">The computational operation</h2>
+<p>These entries explain formats, methods and infrastructures, and what each one commits you to.</p>
+</div></div>
+<section class="gloss-letter" id="letter-a" aria-label="A">
+<h2 class="letter">A</h2>
+<div class="gl gl-japan"><dl class="glossary">
 <dt id="arc">ARC <span class="ja">立命館大学アート・リサーチセンター</span></dt>
 <dd>
 <p>The Art Research Center at Ritsumeikan University, Kyoto. A specialist database of Japanese prints and illustrated books, built by researchers rather than by a holding institution, and the largest of its kind.</p>
 <p>Because it was built for research on prints, it records things a general museum system has no field for: publisher marks, censor seals, states. Its conventions are those of Japanese print scholarship, which is worth knowing before comparing it with a Western museum record.</p>
 </dd>
-<dt id="ehon">Ehon <span class="ja">絵本</span></dt>
-<dd>
-<p>A picture book: a woodblock-printed book in which the images are the main content. The category covers albums of prints, drawing manuals, illustrated verse anthologies and natural-history books.</p>
-<p>Cataloguing struggles with it, because an <em>ehon</em> is simultaneously a publication with an edition and a set of images with a designer. Library and museum systems each capture one of those well.</p>
-</dd>
-</dl>
-</section>
-<section class="gloss-col">
-<div class="gloss-part gloss-machine">
-<h2 id="machine">The computational operation</h2>
-<p>These entries explain formats, methods and infrastructures, and what each one commits you to.</p>
-</div>
-<dl class="glossary">
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="aggregator">Aggregator</dt>
 <dd>
 <p>A service that gathers records from many institutions into one search. Japan Search and Europeana are the large examples.</p>
@@ -195,6 +105,23 @@
 <p>Familiar in a different guise: an authority file is what a well-run index does, formalised so that a machine can follow it.</p>
 <p class="seealso">Used heavily in the spring seminar. See also <a class="term" href="#record">record</a>.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-c" aria-label="C">
+<h2 class="letter">C</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="censor-seal">Censor seal <span class="ja">改印</span></dt>
+<dd>
+<p>A small stamped mark showing that a design passed official approval before printing. The systems changed several times through the Edo period, and the form of the seal is therefore datable.</p>
+<p>This makes it one of the few dating claims made on the sheet itself, as distinct from a date a cataloguer inferred. Where a record gives a date and the sheet gives a seal, the seal is the stronger evidence.</p>
+</dd>
+<dt id="colophon">Colophon <span class="ja">奥付</span></dt>
+<dd>
+<p>The block of publication information at the end of a Japanese book: publisher, address, date, sometimes the names of others involved.</p>
+<p>It is the book stating its own origins, and it is the first place to look when a record's date has no visible source. A book whose colophon is missing, replaced or reused across editions is a case in which records often go wrong.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="cached-data">Cached data</dt>
 <dd>
 <p>A copy of a file kept locally so that the work continues when the original becomes unreachable. Each module comes with cached data in <code>data/</code>, and each cached file records where it came from, when it was captured, and what its licence permits.</p>
@@ -221,13 +148,6 @@
 <p><strong>CRMinf</strong> is its extension for argumentation, supplying classes for belief, inference and premise, so that an assertion can be recorded as held by someone, on stated grounds, at a given strength. Many vocabularies have no equivalent, so projects often improvise how they record the provenance of claims.</p>
 <p class="seealso">Module 3 weighs it against schema.org. See also <a class="term" href="#researchspace">ResearchSpace</a>.</p>
 </dd>
-<dt id="researchspace">ResearchSpace</dt>
-<dd>
-<p>An open-source platform built at the British Museum around a single idea: that a research assertion is a thing in its own right, made by someone, on a stated basis, which others can strengthen or weaken.</p>
-<p>An assertion there can rest on direct observation, on adopting another scholar's belief, or on inference from premises recorded in the system, and that provenance is stored with it. Reasoning is modelled as adjusting confidence in a hypothesis rather than as proving a fact, which is closer to how an art-historical argument is made.</p>
-<p>Built on <a class="term" href="#cidoc-crm">CIDOC-CRM with CRMinf</a>. Worth reading before designing your own provenance fields; adopting it is a separate decision, since the cost is a platform rather than a file.</p>
-<p>A running instance covers the material of these modules: <a href="https://latehokusai.researchspace.org/resource/rsp:Start">Late Hokusai</a>, holding the artist's late work including the 103 rediscovered drawings, across the British Museum, the Metropolitan Museum and the Freer|Sackler.</p>
-</dd>
 <dt id="clustering">Clustering</dt>
 <dd>
 <p>A method that divides items into groups by their distance from each other, for example images by their <a class="term" href="#embedding">embeddings</a>. It returns groups even when the material has no meaningful division.</p>
@@ -249,6 +169,12 @@
 <p>Comma-separated values: a table stored as plain text, one row per line, columns divided by commas. It opens in Excel, in a text editor, and in any programming language, and it will still open in forty years.</p>
 <p>This durability is why the modules use it in preference to a spreadsheet file.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-d" aria-label="D">
+<h2 class="letter">D</h2>
+<div class="gl gl-japan"></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="dataframe">DataFrame</dt>
 <dd>
 <p>The table used by pandas, a Python library for tabular data. Each column has a name, and each row has an index. In a <a class="term" href="#notebook">notebook</a>, you load a <a class="term" href="#csv">CSV</a> file into a DataFrame, filter and count its rows, and save the result.</p>
@@ -270,6 +196,18 @@
 <p>A permanent identifier for a published thing, which resolves to wherever that thing currently lives. Journals have used them for decades; datasets, software and teaching resources can have them too.</p>
 <p>Each released version of this site gets one through <a class="term" href="#zenodo">Zenodo</a>, so a citation keeps working after the domain stops.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-e" aria-label="E">
+<h2 class="letter">E</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="ehon">Ehon <span class="ja">絵本</span></dt>
+<dd>
+<p>A picture book: a woodblock-printed book in which the images are the main content. The category covers albums of prints, drawing manuals, illustrated verse anthologies and natural-history books.</p>
+<p>Cataloguing struggles with it, because an <em>ehon</em> is simultaneously a publication with an edition and a set of images with a designer. Library and museum systems each capture one of those well.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="embedding">Embedding</dt>
 <dd>
 <p>A list of numbers that a model computes for an image or a text. Items that the model treats as similar receive similar numbers, so you can sort or group thousands of images by computation.</p>
@@ -286,6 +224,19 @@
 <p>The particular address an <a class="term" href="#api">API</a> answers at. Institutions move them, retire them and rename them, usually without announcement.</p>
 <p>A module that hard-codes an endpoint has a lifespan. A module that ships with <a class="term" href="#cached-data">cached data</a> does not.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-f" aria-label="F">
+<h2 class="letter">F</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="four-hands">The four hands</dt>
+<dd>
+<p>A woodblock print is made by at least four people: the designer who supplies the drawing, the block cutter (<span class="ja">彫師</span>), the printer (<span class="ja">摺師</span>), and the publisher (<span class="ja">版元</span>) who commissions and finances it.</p>
+<p>Cataloguing convention places the designer in the artist field and the other three in a note, or nowhere. That is an argument about authorship, made once and then rendered invisible by the interface.</p>
+<p class="seealso">See also <a class="term" href="#hanmoto">publisher</a>.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="field">Field</dt>
 <dd>
 <p>One labelled slot in a <a class="term" href="#record">record</a>: <em>Date</em>, <em>Creator</em>, <em>Call Number</em>. Fields look alike and are not alike. Some record facts that anyone who visits the building can check; others record conclusions reached by argument.</p>
@@ -296,27 +247,88 @@
 <p>Further training of a <a class="term" href="#pretrained-model">pretrained model</a> on a smaller set of your own examples, which you have labelled. The model then separates your categories better.</p>
 <p>The model can only learn the categories in your labels, so your labelling decides what it can find.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-g" aria-label="G">
+<h2 class="letter">G</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="go">Gō <span class="ja">号</span></dt>
+<dd>
+<p>An art name. An Edo print designer worked under one and changed it, sometimes several times across a career, to mark a new stage of work or on inheriting a studio.</p>
+<p>The man catalogued as Hokusai signed as Shunrō, Sōri, Taito, Iitsu and Gakyō Rōjin Manji at different points. These are all names of one artist. A search on one name returns part of a body of work.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="georeferencing">Georeferencing</dt>
 <dd>
 <p>Assigning a position on the earth to an image. The simple form matches a place name against a gazetteer and returns a point, which locates the <em>subject</em>.</p>
 <p>The harder form, <em>monoplotting</em>, marks the same features in the image and on a 3D terrain model and solves for the position the scene was rendered from, with direction, height and field of view. That locates the <em>viewpoint</em>, and reports how badly the image resisted being fitted at all.</p>
 <p class="seealso">You work with both in module 4. See also <a class="term" href="#meisho">meisho</a>.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-i" aria-label="I">
+<h2 class="letter">I</h2>
+<div class="gl gl-japan"></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="iiif">IIIF</dt>
 <dd>
 <p>International Image Interoperability Framework, said "triple-eye-eff". An agreement among libraries and museums about how to publish digitised objects so that one viewer can display material from many institutions.</p>
 <p>What it gives you in practice: the ability to put a copy at Waseda beside a copy at the Met in the same window, and a <a class="term" href="#manifest">manifest</a> for each that you can read directly.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-j" aria-label="J">
+<h2 class="letter">J</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="japan-search">Japan Search <span class="ja">ジャパンサーチ</span></dt>
+<dd>
+<p>A national <a class="term" href="#aggregator">aggregator</a> gathering records from Japanese museums, libraries, archives and universities into one search.</p>
+<p>It inherits its fields from its contributors, so a record found there is generally the contributing institution's record, reshaped. Finding the same claim in Japan Search and at the contributing museum is one claim seen twice.</p>
+<p>It publishes its aggregate as RDF and answers SPARQL queries. On the way in, values for time, place and person are normalised as far as possible and given URIs. This makes the whole searchable, and it is a decision made on your behalf before you see a record. You work with this directly in module 3.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="json">JSON</dt>
 <dd>
 <p>A way of writing labelled values and nested lists in plain text, readable by a person and by a machine. IIIF <a class="term" href="#manifest">manifests</a> and many museum APIs use it.</p>
 <p>Opening one for the first time looks forbidding: brackets, quotation marks, colons. It is a list of labels and their values, indented to show what sits inside what. Nothing more.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-k" aria-label="K">
+<h2 class="letter">K</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="kuzushiji">Kuzushiji <span class="ja">崩し字</span></dt>
+<dd>
+<p>The cursive script in which most pre-modern Japanese texts are written, and which readers of modern Japanese usually cannot read without training.</p>
+<p>Machine recognition of it exists and is improving, and it is a different problem from <a class="term" href="#ocr">OCR</a> on printed roman type. Where a transcription in a record came from a model rather than a reader, its reliability has to be judged differently.</p>
+<p class="seealso">Taught separately; these modules assume no reading knowledge.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="key">Key and value</dt>
 <dd>
 <p>The two halves of an entry. In <code>"label": "Ehon mushi erabi"</code> the key is <code>label</code> and the value is the title. You ask for a key and receive its value.</p>
 <p>The keys are chosen by whoever wrote the file, which is why two institutions describing the same book can share few key names.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-m" aria-label="M">
+<h2 class="letter">M</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="meiji-prints">Meiji prints</dt>
+<dd>
+<p>Woodblock prints of the Meiji period (1868–1912) and later: new subjects such as the modern city, war and Western dress, and new imported pigments.</p>
+<p>They continue the technique of ukiyo-e but not its world. In museum data they are distinguished from Edo prints only by the date and period fields, which are not always filled.</p>
+</dd>
+<dt id="meisho">Meisho <span class="ja">名所</span></dt>
+<dd>
+<p>A famous place: a site with an established literary and pictorial reputation, depicted according to conventions built up over centuries rather than from direct observation.</p>
+<p>This matters the moment prints are put on a map. A <em>meisho</em> view records where a place sits in a tradition of depiction, which is a different fact from where it sits on the ground.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="manifest">Manifest</dt>
 <dd>
 <p>A single file, in <a class="term" href="#json">JSON</a>, describing one digitised object: how many views, in what order, with what description, under what rights. A <a class="term" href="#viewer">viewer</a> reads it before showing you anything.</p>
@@ -337,6 +349,24 @@
 <p>Text displayed as boxes, question marks or unrelated characters, because a program read the file with the wrong <a class="term" href="#encoding">encoding</a>. Japanese text is affected more often than English text: older Japanese files use Shift-JIS, and current software expects UTF-8.</p>
 <p>To repair it, open the file again and state its encoding. Do not save the garbled version, because the original characters can then be lost.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-n" aria-label="N">
+<h2 class="letter">N</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="ndl">NDL <span class="ja">国立国会図書館</span></dt>
+<dd>
+<p>The National Diet Library, Japan's legal deposit library. Its digital collections are extensive and its records are bibliographic: they describe publications.</p>
+<p>An NDL record therefore answers questions about edition, extent and publisher well, and questions about attribution and image content thinly. That is the cataloguing tradition working as designed.</p>
+<p>Its authority file, <em>Web NDL Authorities</em>, is published separately as linked data: each record has a URI serving RDF/XML, Turtle or JSON-LD, with a SPARQL endpoint alongside. It records the preferred form of a name, the variant forms treated as the same, and increasingly links out to Wikidata.</p>
+</dd>
+<dt id="nishiki-e">Nishiki-e <span class="ja">錦絵</span></dt>
+<dd>
+<p>Brocade pictures: woodblock prints in full colour, printed from several blocks, made from the 1760s on.</p>
+<p>The term names a technique and says nothing about the period. Museum records use it for Edo and for Meiji prints alike, usually inside the free-text medium field.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="normalisation">Normalisation (NFKC)</dt>
 <dd>
 <p>Unicode can store the same visible character in more than one form, for example full-width Ａ and half-width A. Normalisation converts these forms into one, so that two spellings that look alike also match in a search or a comparison. NFKC is the form used in module 1.</p>
@@ -348,6 +378,18 @@
 <p>These open in Colab, which runs them on Google's machine so that nothing installs on yours.</p>
 <p class="seealso">See also <a class="term" href="#cell">cell</a>.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-o" aria-label="O">
+<h2 class="letter">O</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="oban">Ōban <span class="ja">大判</span></dt>
+<dd>
+<p>The standard large format of a single-sheet print, about 39 × 26 cm. Chūban (<span class="ja">中判</span>) is about half that size.</p>
+<p>Museum records write the format into the medium field (“vertical ōban”), so it has to be parsed out before prints can be compared by size.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="ocr">OCR</dt>
 <dd>
 <p>Optical character recognition: software reading text out of an image. It works well on printed roman type and much less well on woodblock-printed Japanese, where the equivalent problem is reading <em>kuzushiji</em> and needs models trained for it.</p>
@@ -359,11 +401,35 @@
 <p>Many viewers show single pages by default, and do so tidily enough that the loss is easy to miss.</p>
 <p class="seealso">Module 7 makes this the first of six conditions.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-p" aria-label="P">
+<h2 class="letter">P</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="hanmoto">Publisher <span class="ja">版元</span></dt>
+<dd>
+<p>The <em>hanmoto</em> commissioned the design, owned the blocks, financed the printing and carried the commercial risk. Publishers' marks appear on the sheet and are datable, since firms moved address, changed marks and were inherited.</p>
+<p>Blocks were also sold on. A set of blocks could be reissued decades later by a different firm, under a different title, which is how one book comes to have six.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="pretrained-model">Pretrained model</dt>
 <dd>
 <p>A model that its developers have already trained, usually on millions of images or texts from the web, and that you use as it is. CLIP and DINOv2, used in module 5, are pretrained models.</p>
 <p>Its sense of similarity comes from its training data, which contain few Japanese prints. Record the model's name and version, because a new version can give different results.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-r" aria-label="R">
+<h2 class="letter">R</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="romanisation">Romanisation</dt>
+<dd>
+<p>Writing Japanese in the Latin alphabet. Hepburn is standard in English-language scholarship; Kunrei and older systems appear in older records, and French and German catalogues bring their own conventions.</p>
+<p>Hokusai therefore appears as Hokusai, Hokousaï and ホクサイ in different records, and a database treats those as three unrelated things.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="rdf">RDF</dt>
 <dd>
 <p>The Resource Description Framework, the format in which linked data is written. Each piece of information is a statement in three parts: a thing, a property, and a value, for example "this print", "has designer", "Hokusai". Each part can be a <a class="term" href="#uri">URI</a>, so statements from different institutions can be joined.</p>
@@ -379,6 +445,13 @@
 <p>On GitHub, a folder of files with a permanent public address and a full history of changes. This site is one.</p>
 <p>The word also means a holding institution, and both senses appear in the same manifest. Where a record says <em>Repository</em> it means the library.</p>
 </dd>
+<dt id="researchspace">ResearchSpace</dt>
+<dd>
+<p>An open-source platform built at the British Museum around a single idea: that a research assertion is a thing in its own right, made by someone, on a stated basis, which others can strengthen or weaken.</p>
+<p>An assertion there can rest on direct observation, on adopting another scholar's belief, or on inference from premises recorded in the system, and that provenance is stored with it. Reasoning is modelled as adjusting confidence in a hypothesis rather than as proving a fact, which is closer to how an art-historical argument is made.</p>
+<p>Built on <a class="term" href="#cidoc-crm">CIDOC-CRM with CRMinf</a>. Worth reading before designing your own provenance fields; adopting it is a separate decision, since the cost is a platform rather than a file.</p>
+<p>A running instance covers the material of these modules: <a href="https://latehokusai.researchspace.org/resource/rsp:Start">Late Hokusai</a>, holding the artist's late work including the 103 rediscovered drawings, across the British Museum, the Metropolitan Museum and the Freer|Sackler.</p>
+</dd>
 <dt id="rights-statement">Rights statement</dt>
 <dd>
 <p>A short field saying what may be done with a digitised image. Two kinds turn up and they are not equivalent.</p>
@@ -389,6 +462,33 @@
 <dd>
 <p>The machine Colab lends you for the session, and the menu that controls it. <strong>Runtime → Run all</strong> executes every cell in order. Closing the tab gives the machine back.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-s" aria-label="S">
+<h2 class="letter">S</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="series">Series <span class="ja">揃物</span></dt>
+<dd>
+<p>A set of prints issued under a common title (<em>soroimono</em>), such as Hokusai's <em>Thirty-six Views of Mount Fuji</em>. The series title is usually printed on each sheet, often in the same cartouche as the title of the single print.</p>
+<p>At the Met, the English series title and the print title usually share one title field, separated by a colon. To group prints by series, you have to split that field first.</p>
+</dd>
+<dt id="state">State, impression, edition</dt>
+<dd>
+<p>These are three different claims, and records often conflate them.</p>
+<p>An <strong>impression</strong> is one sheet pulled from the blocks. An <strong>edition</strong> is a printing run. A <strong>state</strong> is a stage of the blocks themselves, after recutting, replacement or the addition of a new publisher's mark.</p>
+<p>Blocks wear across thousands of impressions, so two sheets from one set of blocks can differ visibly. Where a record says "another impression", ask which of the three it means.</p>
+</dd>
+<dt id="sumizuri-e">Sumizuri-e <span class="ja">墨摺絵</span></dt>
+<dd>
+<p>Prints in black ink only, the technique of the earliest single-sheet prints. Some were coloured by hand afterwards.</p>
+</dd>
+<dt id="surimono">Surimono <span class="ja">摺物</span></dt>
+<dd>
+<p>Privately commissioned prints, often for poetry circles, printed in small numbers with costly techniques such as metallic pigments and blind embossing. Many include poems, and the poem is part of the work.</p>
+<p>In the Met data, the poems are not transcribed and the poets are rarely named, so a dataset keeps the picture of a surimono and leaves out its text.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="schema">Schema</dt>
 <dd>
 <p>The agreed shape of a record: which fields exist, what each is called, what may go in it. Two catalogues using the same schema can be compared directly; two using different schemas require you to decide what corresponds to what.</p>
@@ -399,16 +499,70 @@
 <p>A query language for data in <a class="term" href="#rdf">RDF</a>. You write a pattern of statements with gaps, and the database returns the values that fill the gaps.</p>
 <p>Japan Search and Wikidata each offer a web page on which you can write and run SPARQL queries. You work with it in module 3.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-t" aria-label="T">
+<h2 class="letter">T</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="tehon">Tehon <span class="ja">手本</span></dt>
+<dd>
+<p>An early modern practice book, usually illustrated, that taught a learner to make something: how to hold the brush, how a form is built up, what to attempt next.</p>
+<p>A <em>tehon</em> assumed you would work through it with materials in front of you rather than read it through. This site takes its name and its method from that.</p>
+</dd>
+<dt id="triptych">Triptych <span class="ja">三枚続</span></dt>
+<dd>
+<p>A design printed on three sheets that are placed side by side (<em>sanmai tsuzuki</em>). Each sheet is a print in its own right and often has its own signature. The sheets were sold together, but many sets have been separated since.</p>
+<p>In museum data, a triptych can appear as one record with one image, as one record for each sheet, or as one record whose sheets are numbered by letter. Before you count prints, check which of these your source uses.</p>
+<p class="seealso">See <a href="guides/working-with-museum-data.html#units">Working with museum data</a>, point 2.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"></div>
+</section>
+<section class="gloss-letter" id="letter-u" aria-label="U">
+<h2 class="letter">U</h2>
+<div class="gl gl-japan"><dl class="glossary">
+<dt id="ukiyo-e">Ukiyo-e <span class="ja">浮世絵</span></dt>
+<dd>
+<p>Pictures of the floating world: the commercial print and painting culture of Edo-period Japan, covering actors, courtesans, landscapes, famous places, warriors and much else.</p>
+<p>The word names a market and a milieu rather than a style, which is why collections that treat it as a genre label end up with records that are hard to compare.</p>
+<p>The term belongs to the Edo period. Woodblock prints made after 1868 are better called <a class="term" href="#meiji-prints">Meiji prints</a>; datasets named after ukiyo-e often include them without saying so.</p>
+<p class="seealso">For Japanese art terms up to 1868, see <a href="https://projects.mcah.columbia.edu/jaanus/">JAANUS</a>, the online dictionary of Japanese architecture and art history.</p>
+</dd>
+<dt id="union-catalogue">Union catalogue</dt>
+<dd>
+<p>A catalogue organised around <em>works</em> rather than holdings, so the variant titles a book has been known by cluster onto one record. A library catalogue records what one institution holds; a union catalogue records what is known of a work across institutions.</p>
+<p>That difference is why a title search can fail in museum catalogues and succeed here. For early modern Japanese books the union catalogue of Japanese texts at the National Institute of Japanese Literature is the usual starting point when a title search has failed.</p>
+<p class="seealso">The same move an <a class="term" href="#authority-file">authority file</a> makes for names, applied to titles.</p>
+</dd>
+</dl></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="uri">URI</dt>
 <dd>
 <p>An address for a thing. A URL is the familiar kind, pointing at a page you can open. Others point at concepts (a rights statement, a person in an <a class="term" href="#authority-file">authority file</a>) and exist so that two records can refer to the same idea without relying on spelling.</p>
 </dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-v" aria-label="V">
+<h2 class="letter">V</h2>
+<div class="gl gl-japan"></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="viewer">Viewer</dt>
 <dd>
 <p>The interface an institution wraps around a digitised object: the page-turning window with a zoom control. It reads a <a class="term" href="#manifest">manifest</a> and makes display decisions from it.</p>
 <p>A viewer is persuasive. Because the display looks finished, one copy can look like the complete work, and a contested attribution appears in the same type as a shelfmark.</p>
 <p>It also brings assumptions about what a book is (page as unit, left to right, image inside a text block), which come with the software rather than being chosen. Module 7 tests them against what this material requires.</p>
 </dd>
+<dt id="viewingdirection">viewingDirection and behavior</dt>
+<dd>
+<p>The two fields in a <a class="term" href="#manifest">manifest</a> that tell a viewer which way a sequence runs and how to group it. <code>viewingDirection</code> takes <code>right-to-left</code> for this material; the behaviour field takes <em>paged</em> for a book shown as openings, <em>continuous</em> for a scroll, <em>individuals</em> for unrelated sheets, and single canvases can be marked <em>non-paged</em>.</p>
+<p>Where they are absent a viewer applies its own defaults, which are usually left to right and single pages. Nothing errors; the book is displayed backwards. An absent <code>viewingDirection</code> means an institution has published a book without saying which way it reads.</p>
+</dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-w" aria-label="W">
+<h2 class="letter">W</h2>
+<div class="gl gl-japan"></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="wikidata">Wikidata and Wikibase</dt>
 <dd>
 <p>An openly editable knowledge base and a hub to which many other datasets link, which makes a Wikidata identifier the cheapest way for a name to travel between projects.</p>
@@ -416,18 +570,20 @@
 <p><strong>Wikibase</strong> is the same software run as your own instance, with no notability rule, no community and no incoming links. Where your data will not be accepted, this is the project's own suggested alternative, and the trade it represents is the subject of module 3.</p>
 <p class="seealso">Because items can be merged, revised or deleted by others, record the date you reconciled alongside the identifier.</p>
 </dd>
-<dt id="viewingdirection">viewingDirection and behavior</dt>
-<dd>
-<p>The two fields in a <a class="term" href="#manifest">manifest</a> that tell a viewer which way a sequence runs and how to group it. <code>viewingDirection</code> takes <code>right-to-left</code> for this material; the behaviour field takes <em>paged</em> for a book shown as openings, <em>continuous</em> for a scroll, <em>individuals</em> for unrelated sheets, and single canvases can be marked <em>non-paged</em>.</p>
-<p>Where they are absent a viewer applies its own defaults, which are usually left to right and single pages. Nothing errors; the book is displayed backwards. An absent <code>viewingDirection</code> means an institution has published a book without saying which way it reads.</p>
-</dd>
+</dl></div>
+</section>
+<section class="gloss-letter" id="letter-z" aria-label="Z">
+<h2 class="letter">Z</h2>
+<div class="gl gl-japan"></div>
+<div class="gl gl-machine"><dl class="glossary">
 <dt id="zenodo">Zenodo</dt>
 <dd>
 <p>An archive run by CERN that takes a copy of a repository each time a version is released and issues a <a class="term" href="#doi">DOI</a> for it.</p>
 <p>It is the mechanism that turns a website into something citable, and something that survives the disappearance of the website.</p>
 </dd>
-</dl>
+</dl></div>
 </section>
+</div>
 </div>
 <div class="box">
 <span class="box-label">Missing a word</span>
