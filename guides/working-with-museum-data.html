@@ -39,7 +39,7 @@
 </ul>
 </header>
 <p>This guide is for two kinds of reader: people who work with data and have no training in Japanese art history, and art historians who are new to working with data. Both make the same mistakes, from opposite sides.</p>
-<p>The examples come from the Metropolitan Museum of Art: its Collection API (an interface through which a program can request records one by one), its catalogue file <code>MetObjects.csv</code> (one large table of all its objects, published on GitHub), and <em>ukiyoe_images</em>, a sample of 473 Japanese prints drawn from them. Golnaz Sarkar Farshi prepared this sample for the seminar <em>Networks of Information</em> (spring 2027). Her notebook, which builds the sample, is in her repository <a href="https://gitlab.uzh.ch/golnaz.sarkarfarshi/data_literacy_intro">data_literacy_intro</a> on the UZH GitLab. The figures in this guide were checked on December 16, 2026. The same points apply to other museums, with other field names.</p>
+<p>The examples come from the Metropolitan Museum of Art: its Collection API (an interface through which a program can request records one by one), its catalogue file <code>MetObjects.csv</code> (one large table of all its objects, published on GitHub), and <em>ukiyoe_images</em>, a sample of 473 Japanese prints drawn from them. Golnaz Sarkar Farshi prepared this sample for the seminar <em>Networks of Information</em> (spring 2027). The figures in this guide were checked on December 16, 2026. The same points apply to other museums, with other field names.</p>
 
 <h2 id="model">Where the information goes</h2>
 <p>A dataset on prints is several steps away from the print. At each step, some information is added, some is simplified, and some is left out. The model below shows the steps and what can happen at each.</p>
@@ -187,7 +187,7 @@ df[df["objectBeginDate"] &gt; 1868][["accessionNumber", "title", "period"]]</cod
 <p><strong>In the data.</strong> Each filter is a decision. Only records with <code>isPublicDomain</code> True have image links, so a dataset that needs images leaves the others out. In the sample, 95 of 473 prints come from the Havemeyer collection.</p>
 <div class="code"><pre><code>[c for c in df.columns if df[c].nunique(dropna=False) == 1]   # what was held constant
 df["creditLine"].str.split(",").str[0].value_counts().head(10)</code></pre></div>
-<p class="note">What to do: write down every filter and the reason for it. State which questions the dataset cannot answer. For example, if the sample takes the same number of prints from each artist, you cannot use it to count prints by artist. The selection steps of <em>ukiyoe_images</em> are documented in Golnaz Sarkar Farshi’s repository <a href="https://gitlab.uzh.ch/golnaz.sarkarfarshi/data_literacy_intro">data_literacy_intro</a> on the UZH GitLab.</p></li>
+<p class="note">What to do: write down every filter and the reason for it. State which questions the dataset cannot answer. For example, if the sample takes the same number of prints from each artist, you cannot use it to count prints by artist.</p></li>
 
 <li id="versions"><h3><span class="num">10</span>Versions</h3>
 <p><strong>The object.</strong> The print does not change. Its records do: museums revise dates, names and attributions.</p>
