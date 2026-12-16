@@ -60,9 +60,9 @@
 </div>
 
 <h2 id="plan">What we will do</h2>
-<p>Turn a set of images into embeddings, cluster them, and look at every group. Then test what the clustering responded to, against groups whose membership you already know. The places where the model fails to separate prints are often the most informative result.</p>
+<p>Turn a set of images into embeddings, cluster them, and look at every group. Then test what the clustering responded to, against groups whose membership you already know. The places where the model fails to separate prints often show what the measure leaves out.</p>
 
-<p class="step-label">Step 1 — Turn the images into embeddings</p>
+<p class="step-label">Step 1: Turn the images into embeddings</p>
 <p>Choose a model, run every image through it, and record the model's name, version and date.</p>
 <div class="choice">
 <span class="box-label">Choice point</span>
@@ -71,7 +71,7 @@
 <dt>A general pretrained model</dt>
 <dd>Free, fast and repeatable. Its idea of similarity comes from training images that include little of your material.</dd>
 <dt>A model fine-tuned on Japanese prints</dt>
-<dd>Separates prints better, and needs a labelled set to train on. Your labels then decide what the model can see.</dd>
+<dd>Separates prints better, and needs a labelled set to train on. The model can then output only the categories in your labels.</dd>
 <dt>Simple measures you compute yourself</dt>
 <dd>Colour distribution, density of edges, area of ink. Crude, and you can name and defend every one of them in a footnote, which an argument often needs more than performance.</dd>
 </dl>
@@ -81,8 +81,8 @@
 <p>Common general models are CLIP <a class="cite" href="#src-radford2021">(Radford et al. 2021)</a>, trained on images with captions, and DINOv2 <a class="cite" href="#src-oquab2023">(Oquab et al. 2023)</a>, trained on images alone. They measure likeness differently, so comparing the two on the same prints is itself a test.</p>
 </details>
 
-<p class="step-label">Step 2 — Cluster, and look at every group</p>
-<p>Group the embeddings, then open each group and look at the images in it. This step decides whether your later argument is about the prints or about how they were photographed.</p>
+<p class="step-label">Step 2: Cluster, and look at every group</p>
+<p>Group the embeddings, then open each group and look at the images in it. This step shows whether the groups follow the prints or the way they were photographed.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
 <p>Expect several groups to follow the photograph. The most common, roughly in order:</p>
@@ -95,7 +95,7 @@
 <p>These groups show the method working on the photographs. They are results about digitisation.</p>
 </div>
 
-<p class="step-label">Step 3 — Test what the clustering responded to</p>
+<p class="step-label">Step 3: Test what the clustering responded to</p>
 <p>Compare the groups with facts you already hold about each image: holding institution, series, designer, date. This makes the model's behaviour measurable.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
@@ -109,15 +109,15 @@
 <details>
 <summary>Show the answer</summary>
 <p>It is a finding. Actor prints share a tight visual vocabulary of pose, framing, cartouche placement and robe, so by a general model's measure they are alike.</p>
-<p>A viewer tells them apart by small signs: a crest, a facial convention, a mon on a sleeve. These cover few pixels and carry little weight in a measure built for photographs. The result therefore shows both the strength of the convention and what the measure misses.</p>
+<p>A viewer distinguishes them by small signs: a crest, a facial convention, a mon on a sleeve. These cover few pixels and count for little in a measure built for photographs. The result therefore shows both the strength of the convention and what the measure misses.</p>
 </details>
 </div>
 
-<p class="step-label">Step 4 — Read what the model cannot separate</p>
+<p class="step-label">Step 4: Read what the model cannot separate</p>
 <p>List the prints the model consistently places together although you know they differ, and the prints it places apart although you know they belong together. Then ask what each boundary means.</p>
 <p>A telling example: two impressions of one design, photographed by two institutions, often sit further apart than two different designs photographed by one. That observation is reproducible, and it is direct evidence about digital mediation.</p>
 
-<p class="step-label">Step 5 — From similarity to a claim about copying</p>
+<p class="step-label">Step 5: From similarity to a claim about copying</p>
 <p>Two images that sit close together are similar. Whether one copies the other is a separate, art-historical claim. Before making it, place the pair on a scale of relations, from closest to loosest:</p>
 <ol>
 <li>the same block, printed later;</li>

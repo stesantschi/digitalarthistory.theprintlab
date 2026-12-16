@@ -59,7 +59,7 @@
 <h2 id="plan">What we will do</h2>
 <p>Open a messy list and see what it contains. Count the spellings of each name. Merge the ones that differ only in how they are written. Then build a concordance by hand for the names that are different but refer to the same person. That last part needs a person's judgement.</p>
 
-<p class="step-label">Step 1 — Open the file and look</p>
+<p class="step-label">Step 1: Open the file and look</p>
 <p>Before changing anything, check what the file contains: which columns there are, how many rows, and how many cells are empty in each column.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
@@ -74,7 +74,7 @@
 <p>A count of empty cells therefore describes four cataloguing practices first, and your data second.</p>
 </div>
 
-<p class="step-label">Step 2 — Count the spellings</p>
+<p class="step-label">Step 2: Count the spellings</p>
 <p>List every form in which each artist's name appears, with how often it occurs. Then sort the forms into four kinds: differences of typing (capitals, spaces), of script (Latin or Japanese), of romanisation (Hokusai, Hokousaï), and different names for one person (Shunrō, Hokusai).</p>
 <details class="side side-japan">
 <summary><span class="side-label">The Japanese material</span></summary>
@@ -82,13 +82,13 @@
 <p>A record giving only <em>Hokusai</em> still identifies him, because the <em>gō</em> is the identifying part. A record giving only <em>Katsushika</em> would not.</p>
 </details>
 
-<p class="step-label">Step 3 — Standardise the spelling, and note what it costs</p>
+<p class="step-label">Step 3: Standardise the spelling, and note what it costs</p>
 <p>Standardising (normalising) makes names comparable by removing differences you have decided do not matter. Each such decision should be written down.</p>
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
 <p>Normalisation applies one judgement to every row at once, and afterwards the differences it removed are no longer visible.</p>
-<p>Unicode stores some characters in more than one form: full-width Ａ and half-width A look alike but are different characters. <code>NFKC</code> is a standard way of merging such forms <a class="cite" href="#src-uax15">(Unicode, UAX #15)</a>. It goes further than most people expect: it also turns ① into 1.</p>
-<p>Using it means stating that these differences carry no evidence in your material. That is often true. Say so explicitly.</p>
+<p>Unicode stores some characters in more than one form: full-width Ａ and half-width A look alike but are different characters. <code>NFKC</code> is a standard way of merging such forms <a class="cite" href="#src-uax15">(Unicode, UAX #15)</a>. It also merges forms that look different: it turns ① into 1.</p>
+<p>Using it means stating that these differences are not evidence in your material. That is often true. Say so explicitly.</p>
 </details>
 <div class="choice">
 <span class="box-label">Choice point</span>
@@ -106,7 +106,7 @@
 <p class="meta">Always standardise into a new column and keep the original. The original is your evidence.</p>
 </div>
 
-<p class="step-label">Step 4 — Build the concordance by hand</p>
+<p class="step-label">Step 4: Build the concordance by hand</p>
 <p>What remains are names that are genuinely different and refer to the same maker. Write a concordance with three columns: the name as recorded, the name you will use, and the evidence for the match (a signature, a seal, a reference work). The third column lets a reader check, and disagree with, each line on its own.</p>
 <div class="box">
 <span class="box-label">How to read this</span>
