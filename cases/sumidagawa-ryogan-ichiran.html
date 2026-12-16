@@ -39,11 +39,11 @@
 </ul>
 </header>
 
-<p>This page describes the method and the data of an ongoing research project by Stephanie Santschi. The interpretation of the data is unpublished and is not part of this page. If you reuse the data, cite this page with its date.</p>
+<p>This page describes the method and the data of an ongoing research project by Stephanie Santschi. The interpretation of the data is unpublished and is not part of this page.</p>
 
 <h2 id="book">The book</h2>
 <p><em>Ehon Sumidagawa ryōgan ichiran</em> <span class="ja" lang="ja">絵本隅田川両岸一覧</span> is an illustrated book in three volumes with designs by Katsushika Hokusai. Its openings follow the Sumida River in Edo from one place to the next, with <em>kyōka</em> poems on the same pages. Because the book names the places it shows, you can match its openings to a map, as in steps 1 and 2 of <a href="../modules/04-spatial-research-design.html">module 4</a>.</p>
-<p>The Metropolitan Museum of Art holds a complete copy (2013.716a–c). Its record dates the copy to [1801] (Kyōwa 1), marks it as public domain, and gives 34 images. You can view all of them on the <a href="https://www.metmuseum.org/art/collection/search/78637">Met's object page</a>.</p>
+<p>The Metropolitan Museum of Art holds a complete copy (2013.716a–c). Its record dates the copy to [1801] (Kyōwa 1), marks it as public domain, and gives 34 images. You can view all of them on the <a href="https://www.metmuseum.org/art/collection/search/78637">Met's object page</a>. The colophon of the Met copy names the Osaka publisher Maekawa Zenbei, so the copy is a later issue. Keio University holds a copy published by Tsuruya Kiemon, which may be earlier.</p>
 
 <figure class="figure-wide">
 <img src="https://images.metmuseum.org/CRDImages/as/web-large/2013_716_a_c_a_06_crd.jpg" alt="Opening V1-03 of Hokusai's Ehon Sumidagawa ryōgan ichiran, Met image a_06." loading="lazy" style="width:100%;height:auto">
@@ -55,6 +55,17 @@
 <p>Other institutions date their copies differently. The Art Institute of Chicago dates its pages 1801–1806, the Brooklyn Museum dates its copy ca. 1803, the Museum of Fine Arts, Boston dates a wrapper for the book about 1804, and Harvard Art Museums dates its set 1840, with the note "originally published c. 1800". The records disagree in the way you met in <a href="../modules/02-images-and-metadata.html">module 2</a>. The Harvard record describes a later printing of the book.</p>
 </div>
 
+<h2 id="map">The map</h2>
+<p>The map below places the 32 mapped places on the north-east quarter of the 1833 <em>Bunken Edo ōezu</em>, with the 1880s surveys as further layers. You can follow the book in its order, open each opening with its places, and switch the place names between Japanese and English. A boat travels upstream along the river as drawn in 1833. Below the map, a viewer lays Keisai's and Kunimori's bird's-eye views over the terrain.</p>
+<div class="map-frame">
+<iframe src="sumida-map/" title="Ryōgan ichiran places: interactive map" loading="lazy" style="width:100%;height:85vh;min-height:640px;border:1px solid var(--rule)"></iframe>
+</div>
+<p class="meta"><a href="sumida-map/">Open the map on its own page</a>. The map was built with Claude in a sequence of prompts, which you can follow step by step in <a href="sumidagawa-prompts.html">Mapping the Ryōgan ichiran: a prompt workflow</a>.</p>
+<div class="box">
+<span class="box-label">Image sources</span>
+<p>Prints: Katsushika Hokusai, <em>Ehon Sumidagawa ryōgan ichiran</em>, The Metropolitan Museum of Art, New York, 2013.716a–c, public domain (The Met Open Access). 1833 map: <em>Bunken Edo ōezu</em>, National Diet Library 2542727, public domain. Surveys of 1880–86 and 1883–84: Army survey bureau, digitised and georeferenced by NIAES (Historical Agro-Environment Browsing System), CC BY 2.1, via source.coop. Present-day ward boundaries: N03 administrative data via niiyz/JapanCityGeoJson. Bird's-eye views: Kuwagata Keisai, <em>Edo meisho no e</em> (1803), Tokyo Museum Collection (ToMuCo) 86200902; Kunimori, bird's-eye view of Edo (1840s).</p>
+</div>
+
 <h2 id="data">The data</h2>
 <p>All positions are recorded in one table of control points. Each row describes one feature in one source. The table has 53 rows:</p>
 <ul>
@@ -63,13 +74,6 @@
 <li>9 points on Ichihōsai Kunimori's bird's-eye view of Edo (1840s, Edo-Tokyo Museum).</li>
 </ul>
 <p>For each feature, the table records its position on the print, whether it has been identified, its position on the ground, and the ground basis: the map or source from which the ground position was taken.</p>
-<p>The table is published here as <a href="data/control_points.csv"><code>control_points.csv</code></a>. Its columns are: point_id, source, image, feature, feature_ja, print_x, print_y, print_units, print_ref, identification, lat, lon, elev_m, ground_basis, used_in, check_1884 and note.</p>
-<ul>
-<li>For <em>Ryōgan ichiran</em>, print_x and print_y give the centre of the label in the title cartouche, as a percentage of the opening. They do not give the depicted spot. The image column names the opening and the Met image file.</li>
-<li>For Keisai, the print coordinates are pixels on Tokyo Metropolitan Library image 86200902, at 1000 × 791 pixels.</li>
-<li>For Kunimori, the print coordinates are pixels on the larger impression used, at 1595 × 1144 pixels.</li>
-<li>The column check_1884 records the result of the survey check for each place.</li>
-</ul>
 <p>Of the 37 place terms in the book, 32 are placed on the map. The other five (<span class="ja" lang="ja">不峯</span>, <span class="ja" lang="ja">房総</span>, <span class="ja" lang="ja">元柳橋</span>, <span class="ja" lang="ja">椎木</span>, <span class="ja" lang="ja">隅田</span>) are not placed.</p>
 
 <details class="ref" id="openings">

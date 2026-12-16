@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapping the Ryōgan ichiran: a prompt workflow — e_tehon</title>
+<meta name="description" content="The 45 prompts with which Stephanie Santschi built a map of Hokusai's Ehon Sumidagawa ryōgan ichiran with Claude, sorted into eight codes that you can follow for your own project.">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22130%2088%20818%20818%22%3E%3Cg%20fill%3D%22%23211E18%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M674.3%20332.6C674.3%20200.4%20599.1%20128.0%20461.5%20128.0H170.0V788.0H305.8V552.6H475.1C596.4%20552.6%20674.3%20466.6%20674.3%20332.6ZM538.5%20340.8C538.5%20407.8%20505.0%20439.4%20432.6%20439.4H305.8V241.2H432.6C505.0%20241.2%20538.5%20272.9%20538.5%20340.8Z%22/%3E%3Cpath%20d%3D%22M170%20812H357V866H170Z%22/%3E%3Cpath%20d%3D%22M429%20812H854V600H908V866H429Z%22/%3E%3Cpath%20d%3D%22M318%20249h30v30h-30zM318%20287h30v30h-30zM318%20325h30v30h-30zM318%20363h30v30h-30zM318%20401h30v30h-30zM356%20249h30v30h-30zM356%20325h30v30h-30zM356%20363h30v30h-30zM356%20401h30v30h-30zM394%20249h30v30h-30zM394%20325h30v30h-30zM394%20401h30v30h-30zM432%20287h30v30h-30zM432%20363h30v30h-30zM470%20325h30v30h-30z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://digitalarthistory.theprintlab.org/cases/sumidagawa-prompts.html">
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="130 88 818 818" aria-hidden="true" focusable="false" fill="currentColor"><path fill-rule="evenodd" d="M674.3 332.6C674.3 200.4 599.1 128.0 461.5 128.0H170.0V788.0H305.8V552.6H475.1C596.4 552.6 674.3 466.6 674.3 332.6ZM538.5 340.8C538.5 407.8 505.0 439.4 432.6 439.4H305.8V241.2H432.6C505.0 241.2 538.5 272.9 538.5 340.8Z"/><path d="M170 812H357V866H170Z"/><path d="M429 812H854V600H908V866H429Z"/><path d="M318 249h30v30h-30zM318 287h30v30h-30zM318 325h30v30h-30zM318 363h30v30h-30zM318 401h30v30h-30zM356 249h30v30h-30zM356 325h30v30h-30zM356 363h30v30h-30zM356 401h30v30h-30zM394 249h30v30h-30zM394 325h30v30h-30zM394 401h30v30h-30zM432 287h30v30h-30zM432 363h30v30h-30zM470 325h30v30h-30z"/></svg><span class="logo-brand">ThePrintLab</span><span class="logo-rule" aria-hidden="true"></span><span class="logo-site">e_tehon <span class="ja" lang="ja">e_手本</span></span></a>
+    <ul>
+      <li><a href="/start.html" aria-current="true">Start</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#modules">Modules</a></li>
+      <li><a href="/glossary.html">Glossary</a></li>
+      <li><a href="/map.html">Map</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<main class="wide">
+<header class="masthead">
+<p class="crumb"><a href="sumidagawa-ryogan-ichiran.html">Case study</a></p>
+<p class="chip">case study, prompt workflow</p>
+<h1>Mapping the Ryōgan ichiran: a prompt workflow</h1>
+<p class="subtitle">You follow the 45 prompts with which the map of Hokusai's <em>Ehon Sumidagawa ryōgan ichiran</em> was built with Claude, and you see which decisions stayed with the researcher.</p>
+<ul class="facts">
+<li>~30 min</li>
+<li>requires the case study</li>
+<li>Claude, Python, Wikidata</li>
+<li>CC BY 4.0</li>
+</ul>
+</header>
+
+<p>Stephanie Santschi, 29 October 2026, updated after prompt 45.</p>
+<p>Over 45 short prompts across two days, I took Hokusai's <em>Ehon Sumidagawa ryōgan ichiran</em> from a one-paragraph brief to an interactive map. The map shows 32 of the 37 places named in the book's 22 titled openings. It sits on the 1833 <em>Bunken Edo ōezu</em>, which is warped to ten landmarks, and also shows the river as drawn in 1833. A boat trip carries the reader upstream through the book, and each print shows red boxes where its place names are written.</p>
+<p>The outputs are a gazetteer of every named place, three download scripts I ran on my own computer, and a published <a href="sumida-map/">map page</a>. Prompts are quoted below with typos corrected and nothing else changed.</p>
+
+<div class="box">
+<span class="box-label">How to use this codebook</span>
+<p>Each prompt is coded by the phase of the work it belongs to. Read the codes first: they show the order in which a project like this moves, and which phases come back. Then read the prompts of one code together, for example all Base map prompts, to see how one problem was solved over several turns.</p>
+<p>For your own project, write your first prompt by the model of prompt 1. State the task, the sources, and the rule for evidence: "Don't invent anything, ask me for clarification if you have uncertainties."</p>
+<p>This workflow covers the first version of the map, built in October 2026. The later steps, in which the places were checked against the 1880s surveys and the bird's-eye views were laid over the terrain, are not yet documented here.</p>
+</div>
+
+<h2 id="codes">The codes</h2>
+<table>
+<thead><tr><th>Code</th><th>What you do</th><th>Prompts</th></tr></thead>
+<tbody>
+<tr><td><strong>Brief</strong></td><td>You state the task, the sources and the rule for evidence.</td><td>1–3</td></tr>
+<tr><td><strong>Images</strong></td><td>You get the images of the book onto your computer and into the conversation.</td><td>4–6, 9–16</td></tr>
+<tr><td><strong>Readings</strong></td><td>You decide how to read the cartouches and which identifications to accept.</td><td>17–18</td></tr>
+<tr><td><strong>Coordinates</strong></td><td>You find positions for the places, and narrow the search when the results are noisy.</td><td>7, 20–21, 25</td></tr>
+<tr><td><strong>Base map</strong></td><td>You choose a historical map and fit it to the ground.</td><td>8, 22–24, 26–30, 35</td></tr>
+<tr><td><strong>Display</strong></td><td>You shape the map for its readers, after the data is settled.</td><td>19, 31–34, 36, 38–40, 42–44</td></tr>
+<tr><td><strong>Critique</strong></td><td>You ask for an outside view and choose from it.</td><td>41</td></tr>
+<tr><td><strong>Teaching</strong></td><td>You record the workflow for others.</td><td>37, 45</td></tr>
+</tbody>
+</table>
+
+<h2 id="prompts">The prompts, in order</h2>
+<p>Most turns are one line. The work moved through these phases, and some of them overlapped.</p>
+<table>
+<thead><tr><th>#</th><th>Code</th><th>My prompt</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Brief</td><td>"I'd like to map all locations of <em>Ehon Sumidagawa ryōgan ichiran</em> (as named on the openings) on an Edo-period map from the time (1800–1810). Help me: find the map and use it as base layer; find the volumes and import the images (start with vol. 1); in each image, OCR the place name (if you have, look up the historical geocoordinates on Wikidata). Don't invent anything, ask me for clarification if you have uncertainties."</td><td>Claude found digitised copies (Met, Harvard, Penn, MFA, Edo-Tokyo Museum) and candidate maps, then asked four questions.</td></tr>
+<tr><td>2</td><td>Brief</td><td>"Earliest version, most complete" (other questions left open)</td><td>The MFA records showed an 1800 colophon on later printings; dating proved unresolved.</td></tr>
+<tr><td>3</td><td>Brief</td><td>"I don't know. Yes."</td><td>Go-ahead to use the Met set and download via browser.</td></tr>
+<tr><td>4</td><td>Images</td><td>"Continue without a browser"</td><td>Claude pulled opening titles from Park Mi-hee's 2016 study as a provisional list.</td></tr>
+<tr><td>5</td><td>Images</td><td>"…this is the Met data. Can you download from their GitHub account?"</td><td>The Met's GitHub holds metadata only, no images.</td></tr>
+<tr><td>6</td><td>Images</td><td>"Can you create a script I can run to download them?"</td><td>First download script (Met images plus a manifest).</td></tr>
+<tr><td>7</td><td>Coordinates</td><td>"And yes for SPARQL query"</td><td>Wikidata query added to the script.</td></tr>
+<tr><td>8</td><td>Base map</td><td>"1817 survey as base layer ok"</td><td>Inō survey chosen as first base map.</td></tr>
+<tr><td>9</td><td>Images</td><td>"You can run the query. Yes, check. Can you run the script here, or should I run it locally? (How?)"</td><td>Both blocked from Claude's side; instructions for running locally.</td></tr>
+<tr><td>10</td><td>Images</td><td>"Guide me through the Python script step by step"</td><td>Step-by-step Windows guide.</td></tr>
+<tr><td>11</td><td>Images</td><td>(screenshot of a terminal error)</td><td>Diagnosis: wrong folder, <code>ls</code> vs <code>dir</code>.</td></tr>
+<tr><td>12</td><td>Images</td><td>"OK I got images. Should I upload?"</td><td>List of files to send.</td></tr>
+<tr><td>13</td><td>Images</td><td>(uploaded the manifest and 11 images)</td><td>They were vol. 3; colophon showed a later Osaka issue (Maekawa Zenbei).</td></tr>
+<tr><td>14–15</td><td>Images</td><td>"That's all" … "No, more"</td><td>Claude continued with the Wikidata search.</td></tr>
+<tr><td>16</td><td>Images</td><td>(uploaded vol. 1 and vol. 2 images)</td><td>All 22 titled openings now in hand.</td></tr>
+<tr><td>17</td><td>Readings</td><td>"Keep the Met. Two-place titles: map both, but assign them to the same print. For uncertain ones, could you research to verify?"</td><td>Readings checked against Keio University's catalogue and enlarged cartouches; gazetteer of 37 places.</td></tr>
+<tr><td>18</td><td>Readings</td><td>"1. Shin-Ōhashi ok. 2. OK, leave doubtful and mark accordingly. 3. What does the image give away?"</td><td>Decisions recorded; image read for 隧田 (taken as the river, not a village).</td></tr>
+<tr><td>19</td><td>Display</td><td>"OK. Now, can you visualize?"</td><td>First published page: openings, places, status colours.</td></tr>
+<tr><td>20</td><td>Coordinates</td><td>"Where is the Wikidata lookup script?"</td><td>Script re-sent.</td></tr>
+<tr><td>21</td><td>Coordinates</td><td>(uploaded results) "…it might need to be reconfigured for Edo-area place names only."</td><td>543 candidates filtered; script restricted to an Edo bounding box.</td></tr>
+<tr><td>22</td><td>Base map</td><td>"OK. What do I need to upload?"</td><td>NDL download script.</td></tr>
+<tr><td>23</td><td>Base map</td><td>(uploaded Inō sheet)</td><td>It covered only the north end of the route.</td></tr>
+<tr><td>24</td><td>Base map</td><td>"Switch to the different map"</td><td>Search for a complete Edo map.</td></tr>
+<tr><td>25</td><td>Coordinates</td><td>(uploaded Edo-only results)</td><td>Two more places matched.</td></tr>
+<tr><td>26</td><td>Base map</td><td>"OK 1833"</td><td>1833 <em>Bunken Edo ōezu</em> (NDL 2542727) chosen.</td></tr>
+<tr><td>27–28</td><td>Base map</td><td>"Give me the Python script" … "Can I manually download?"</td><td>Dedicated script; server errors; direct links for manual download.</td></tr>
+<tr><td>29</td><td>Base map</td><td>(uploaded the 1833 quarters) "If not, just use a present-day map"</td><td>Present-day ward boundaries added as base.</td></tr>
+<tr><td>30</td><td>Base map</td><td>"Yes, add it as overlay"</td><td>1833 quarter fitted to six landmarks; five places read off the old map.</td></tr>
+<tr><td>31</td><td>Display</td><td>"Colour Ryōgoku red"</td><td>Ryōgoku point recoloured.</td></tr>
+<tr><td>32</td><td>Display</td><td>"Can you render the map more largely? Maybe with some details?"</td><td>Full-width map with zoom, pan and a detail panel.</td></tr>
+<tr><td>33</td><td>Display</td><td>"Can you also indicate the river in blue?" / "And maybe even visualize thumbnails of the mapped images?"</td><td>Present-day river and print thumbnails.</td></tr>
+<tr><td>34</td><td>Display</td><td>"How do I close the images again? (I am using Claude on mobile)"</td><td>Bigger close button; tap the map to close.</td></tr>
+<tr><td>35</td><td>Base map</td><td>"Can you draw the historical course?" / "The map and ground below might also need to be further aligned, as the bend on top appears very different."</td><td>Sheet warped to ten landmarks; 1833 river traced.</td></tr>
+<tr><td>36</td><td>Display</td><td>"And can you make a toggle to change between ja and en place names?"</td><td>Japanese/English switch with romanised names.</td></tr>
+<tr><td>37</td><td>Teaching</td><td>"Now summarize all prompts I gave you to inform students of my workflow"</td><td>This document.</td></tr>
+<tr><td>38</td><td>Display</td><td>"And make the clicked-on point show up in red instead of Ryōgoku"</td><td>Selection colour replaced the fixed red point.</td></tr>
+<tr><td>39</td><td>Display</td><td>"Please also embed the city area in the larger map of Japan"</td><td>Locator inset: Japan, then Kantō, then the mapped area.</td></tr>
+<tr><td>40</td><td>Display</td><td>"Now I think we've lost the red dot" / "The map panel should fold upon clicking on it" / "And the image appear when clicking (these are steps we went through before)"</td><td>Taps now pick the nearest point; red ring on the selection; the locator folds.</td></tr>
+<tr><td>41</td><td>Critique</td><td>"And how would a web designer improve it?"</td><td>Six suggestions, most important first.</td></tr>
+<tr><td>42</td><td>Display</td><td>"3 and 4 and 5. Also, can you add red boxes around the areas in the print where the place names show up (in the popups)?"</td><td>Book-order tour, one marker colour per volume, list view and keyboard use; boxes located on all 22 cartouches.</td></tr>
+<tr><td>43</td><td>Display</td><td>(phone screenshot) "It does not fully work for the full image yet"</td><td>The frame on the full print was offset; fixed.</td></tr>
+<tr><td>44</td><td>Display</td><td>"And it's not walk, but take a boat along the map"</td><td>Renamed to a boat trip; a boat sails the 1833 river between stops.</td></tr>
+<tr><td>45</td><td>Teaching</td><td>"Update the prompt workflow"</td><td>This update.</td></tr>
+</tbody>
+</table>
+
+<h2 id="reuse">What students can reuse</h2>
+<p>The work held up because the first prompt set the rules, and every later decision about evidence stayed with me.</p>
+<ul>
+<li><strong>Set the evidence rule in the brief.</strong> "Don't invent anything, ask me if you are uncertain" (prompt 1) made Claude flag readings with (?), keep sources per place, and stop for questions instead of guessing.</li>
+<li><strong>Answer questions briefly, and say when you don't know.</strong> "I don't know. Yes" (prompt 3) is a valid answer; it led to a stated working assumption rather than a fake certainty.</li>
+<li><strong>Be the hands when the tool is blocked.</strong> Claude could not reach the Met, NDL or Wikidata. It wrote scripts; I ran them on my computer and uploaded the results (prompts 6–16, 22–29).</li>
+<li><strong>Keep scholarly decisions with you.</strong> How to treat two-place titles, which identification to accept, what counts as doubtful (prompts 17–18) were mine to make, not the tool's.</li>
+<li><strong>Ask for the evidence, not the conclusion.</strong> "What does the image give away?" (prompt 18) produced a description of the print to judge from, not a verdict.</li>
+<li><strong>Narrow the search when results are noisy.</strong> A first lookup returned 543 Wikidata candidates from all over Japan; one line (prompt 21) restricted it to Edo.</li>
+<li><strong>Look at the result and push back.</strong> Noticing the misaligned bend (prompt 35) led to a better fit, with a measured error of about 350 m between landmarks.</li>
+<li><strong>Leave the display for last.</strong> Colours, size, thumbnails, mobile use and the language switch (prompts 31–36) came after the data was settled.</li>
+<li><strong>Ask for an expert's critique, then choose.</strong> "How would a web designer improve it?" (prompt 41) returned options; picking three of them (prompt 42) kept the scope mine.</li>
+<li><strong>Test on the device your readers use, and send screenshots.</strong> Checking on a phone found problems a desktop check missed (prompts 34, 40, 43).</li>
+<li><strong>Name regressions plainly.</strong> "These are steps we went through before" (prompt 40) flagged that a later change had broken earlier work.</li>
+<li><strong>Let the metaphor fit the subject.</strong> "Not walk, but take a boat" (prompt 44) matched the interface to how the book itself travels the river.</li>
+</ul>
+
+<h2 id="limits">Limits and open points</h2>
+<p>The map is a working result, not a finished edition.</p>
+<ul>
+<li>The Met set is a later Osaka issue (Maekawa Zenbei); Keio holds a Tsuruya Kiemon copy that may be earlier.</li>
+<li>The book's date is unresolved (1801, 1806, 1813 and 1816 have all been proposed), so the 1833 map is a compromise.</li>
+<li>Only one quarter of the 1833 sheet is fitted; Takanawa, Tsukiji and Tsukuda sit on the modern base only.</li>
+<li>Wikidata gives present-day positions; Mokuboji, for one, moved in the 1970s, and the warp carries that error into the map.</li>
+<li>元柳橋 is not yet placed; 椎木 stays unplaced as doubtful; 新寺 is approximate.</li>
+<li>The English romanisations were written by Claude and still need checking.</li>
+<li>The red boxes on the prints were placed by detecting text columns and checked by eye; names written in running cursive (一の橋弁天, 御馬屋川岸) are boxed only approximately.</li>
+<li>The boat sails only the traced 1833 river, from Eitai bridge to Hashiba; openings below Eitai or inland leave it waiting.</li>
+</ul>
+
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+<li><span class="ja" lang="ja">朴美姫</span> (Park Mi-hee). Edo-Tokyo Museum bulletin 12, 2016. <a href="https://edo-tokyo-museum.repo.nii.ac.jp/record/246/files/kiyo12_1-21.pdf">edo-tokyo-museum.repo.nii.ac.jp</a></li>
+<li>The Metropolitan Museum of Art, <a href="https://www.metmuseum.org/art/collection/search/78637">2013.716a–c</a>.</li>
+<li>National Diet Library, <a href="https://dl.ndl.go.jp/pid/2542727"><em>Bunken Edo ōezu</em> (1833), 2542727</a>.</li>
+<li>Keio University, <a href="https://dcollections.lib.keio.ac.jp/ja/ukiyoe/0857">Takahashi Ukiyo-e Collection</a>.</li>
+</ul>
+
+<nav class="pager">
+<a href="sumidagawa-ryogan-ichiran.html"><span class="nav-label">Back to</span>Mapping a picture book of the Sumida River</a>
+<a href="../glossary.html"><span class="nav-label">Reference</span>Glossary</a>
+<a href="sumida-map/"><span class="nav-label">Open</span>The map</a>
+</nav>
+</main>
+
+<footer>
+  <div class="container">
+    <p>e_tehon, a ThePrintLab project. Case study, draft.</p>
+    <p>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code <a href="https://opensource.org/licenses/MIT">MIT</a>. <a href="/#cite">Cite this</a>. <a href="https://github.com/stesantschi/digitalarthistory.theprintlab">Repository</a>. <a href="mailto:stephanie@theprintlab.org">stephanie@theprintlab.org</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
