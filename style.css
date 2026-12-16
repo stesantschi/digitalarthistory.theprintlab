@@ -984,3 +984,4 @@ main .box, main .choice, main .starting, main table, main .code, main .output,
 main .step-label, main h2, main h3, main figure, main .rows > li, main .numbered > li { display: flow-root; }
 main h2 { display: flex; }
 @supports (display: flow-root) { main h2 { overflow: hidden; } }
+td .asked { display: block; margin-top: 0.5rem; font-size: var(--s--1); line-height: 1.55; color: var(--sumi-soft); }
