@@ -45,19 +45,57 @@
 <p><em>Ehon Sumidagawa ryōgan ichiran</em> <span class="ja" lang="ja">絵本隅田川両岸一覧</span> is an illustrated book in three volumes with designs by Katsushika Hokusai. Its openings follow the Sumida River in Edo from one place to the next, with <em>kyōka</em> poems on the same pages. Because the book names the places it shows, you can match its openings to a map, as in steps 1 and 2 of <a href="../modules/04-spatial-research-design.html">module 4</a>.</p>
 <p>The Metropolitan Museum of Art holds a complete copy (2013.716a–c). Its record dates the copy to [1801] (Kyōwa 1), marks it as public domain, and gives 34 images. You can view all of them on the <a href="https://www.metmuseum.org/art/collection/search/78637">Met's object page</a>.</p>
 
+<figure class="figure-wide">
+<img src="https://images.metmuseum.org/CRDImages/as/web-large/2013_716_a_c_a_06_crd.jpg" alt="Opening V1-03 of Hokusai's Ehon Sumidagawa ryōgan ichiran, Met image a_06." loading="lazy" style="width:100%;height:auto">
+<figcaption><span class="fig-title">Katsushika Hokusai, <em>Ehon Sumidagawa ryōgan ichiran</em>, volume 1, opening V1-03, <span class="ja" lang="ja">築地の凧 / 佃住吉恵方</span>.</span> The Metropolitan Museum of Art, New York, 2013.716a–c, public domain (The Met Open Access).</figcaption>
+</figure>
+
 <div class="box">
 <span class="box-label">How to read this</span>
 <p>Other institutions date their copies differently. The Art Institute of Chicago dates its pages 1801–1806, the Brooklyn Museum dates its copy ca. 1803, the Museum of Fine Arts, Boston dates a wrapper for the book about 1804, and Harvard Art Museums dates its set 1840, with the note "originally published c. 1800". The records disagree in the way you met in <a href="../modules/02-images-and-metadata.html">module 2</a>. The Harvard record describes a later printing of the book.</p>
 </div>
 
 <h2 id="data">The data</h2>
-<p>All positions are recorded in one table, <code>control_points.csv</code>, which will be linked from this page when it is published. Each row describes one feature in one source. The table has 53 rows:</p>
+<p>All positions are recorded in one table of control points. Each row describes one feature in one source. The table has 53 rows:</p>
 <ul>
 <li>37 place terms from the openings of <em>Ryōgan ichiran</em>;</li>
 <li>7 points on Keisai's bird's-eye view of Edo (1803);</li>
 <li>9 points on Ichihōsai Kunimori's bird's-eye view of Edo (1840s, Edo-Tokyo Museum).</li>
 </ul>
 <p>For each feature, the table records its position on the print, whether it has been identified, its position on the ground, and the ground basis: the map or source from which the ground position was taken.</p>
+<p>The rows for <em>Ryōgan ichiran</em> are published here as <a href="data/ryogan_ichiran_places.csv"><code>ryogan_ichiran_places.csv</code></a> (37 rows). For each place term, the file gives the opening and its title, the position on the ground, the ground basis, the result of the survey check, the Wikidata item used, and the Met image of the opening. Of the 37 place terms, 32 are placed on the map. The other five (<span class="ja" lang="ja">不峯</span>, <span class="ja" lang="ja">房総</span>, <span class="ja" lang="ja">元柳橋</span>, <span class="ja" lang="ja">椎木</span>, <span class="ja" lang="ja">隅田</span>) are not placed. The rows for the two bird's-eye views are not published here.</p>
+
+<details class="ref" id="openings">
+<summary>The openings and their places</summary>
+<p class="meta">Openings are numbered by volume (V1 to V3) and by their order in the volume. The Met image column links to the full-size image of the opening at the Met. Openings without a mapped place are not linked.</p>
+<table>
+<thead><tr><th>Opening</th><th>Title in the cartouche</th><th>Places</th><th>Met image</th></tr></thead>
+<tbody>
+<tr><td>V1-01</td><td><span class="ja" lang="ja">高輪の暁鳥 / 不峯の積雪</span></td><td><span class="ja" lang="ja">高輪</span> (Takanawa); <span class="ja" lang="ja">不峯</span> (Mt Fuji (far view)), not placed</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_04.jpg">a_04</a></td></tr>
+<tr><td>V1-02</td><td><span class="ja" lang="ja">旭 元船乗(祭?)初 / 房総 春暁(眺?)</span></td><td><span class="ja" lang="ja">房総</span> (Bōsō (far view)), not placed</td><td>not linked</td></tr>
+<tr><td>V1-03</td><td><span class="ja" lang="ja">築地の凧 / 佃住吉恵方</span></td><td><span class="ja" lang="ja">築地</span> (Tsukiji); <span class="ja" lang="ja">佃住吉</span> (Tsukuda Sumiyoshi)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_06.jpg">a_06</a></td></tr>
+<tr><td>V1-04</td><td><span class="ja" lang="ja">三俣の白魚 / 永代春風</span></td><td><span class="ja" lang="ja">三俣</span> (Mitsumata); <span class="ja" lang="ja">永代</span> (Eitai)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_07.jpg">a_07</a></td></tr>
+<tr><td>V1-05</td><td><span class="ja" lang="ja">市中の花 / 新寺の新樹</span></td><td><span class="ja" lang="ja">新寺</span> (Shindera (?))</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_08.jpg">a_08</a></td></tr>
+<tr><td>V1-06</td><td><span class="ja" lang="ja">元柳橋の子規 / 大橋の網引</span></td><td><span class="ja" lang="ja">元柳橋</span> (Moto-Yanagibashi), not placed; <span class="ja" lang="ja">大橋</span> (Ōhashi)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_09.jpg">a_09</a></td></tr>
+<tr><td>V1-07</td><td><span class="ja" lang="ja">御船蔵の𧊓 / 広小路の群集 (+其二)</span></td><td><span class="ja" lang="ja">広小路</span> (Hirokōji); <span class="ja" lang="ja">御船蔵</span> (Ofunagura)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_10.jpg">a_10</a>, <a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_a_11.jpg">a_11</a></td></tr>
+<tr><td>V2-01</td><td><span class="ja" lang="ja">両国納涼 / 一の橋弁天</span></td><td><span class="ja" lang="ja">両国</span> (Ryōgoku); <span class="ja" lang="ja">一の橋弁天</span> (Ichinohashi Benten)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_b_02.jpg">b_02</a></td></tr>
+<tr><td>V2-02</td><td><span class="ja" lang="ja">無縁の日中</span></td><td><span class="ja" lang="ja">無縁</span> (Muen (Ekōin))</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_b_03.jpg">b_03</a></td></tr>
+<tr><td>V2-03</td><td><span class="ja" lang="ja">新柳橋の白雨 / 御竹蔵の虹</span></td><td><span class="ja" lang="ja">新柳橋</span> (Shin-Yanagibashi); <span class="ja" lang="ja">御竹蔵</span> (Otakegura)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_b_04.jpg">b_04</a></td></tr>
+<tr><td>V2-04</td><td><span class="ja" lang="ja">首尾松の鉤舟 / 椎木の夕蝉</span></td><td><span class="ja" lang="ja">首尾松</span> (Shubi no matsu); <span class="ja" lang="ja">椎木</span> (Shii no ki), not placed</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_b_05.jpg">b_05</a></td></tr>
+<tr><td>V2-05</td><td><span class="ja" lang="ja">榧寺の高灯篭 / 御馬屋川岸乗合</span></td><td><span class="ja" lang="ja">榧寺</span> (Kayadera); <span class="ja" lang="ja">御馬屋川岸</span> (Omaya-gashi)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_b_06.jpg">b_06</a></td></tr>
+<tr><td>V2-06</td><td><span class="ja" lang="ja">駒形の夕日栄 / 多田薬師の行雁</span></td><td><span class="ja" lang="ja">駒形</span> (Komagata); <span class="ja" lang="ja">多田薬師</span> (Tada Yakushi)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_b_07.jpg">b_07</a></td></tr>
+<tr><td>V2-07</td><td><span class="ja" lang="ja">大川橋の月 / 小梅の泊舩 (+其二)</span></td><td><span class="ja" lang="ja">大川橋</span> (Ōkawabashi); <span class="ja" lang="ja">小梅</span> (Koume)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_b_08.jpg">b_08</a>, <a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_b_09.jpg">b_09</a></td></tr>
+<tr><td>V3-01</td><td><span class="ja" lang="ja">淺草寺の入相</span></td><td><span class="ja" lang="ja">淺草寺</span> (Sensōji)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_c_02.jpg">c_02</a></td></tr>
+<tr><td>V3-02</td><td><span class="ja" lang="ja">向嶌の時雨 / 花川戸の冬(多?)篭</span></td><td><span class="ja" lang="ja">向嶌</span> (Mukōjima); <span class="ja" lang="ja">花川戸</span> (Hanakawado)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_c_03.jpg">c_03</a></td></tr>
+<tr><td>V3-03</td><td><span class="ja" lang="ja">待乳山の紅葉</span></td><td><span class="ja" lang="ja">待乳山</span> (Matsuchiyama)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_c_04.jpg">c_04</a></td></tr>
+<tr><td>V3-04</td><td><span class="ja" lang="ja">白髭の翟松 / 今戸の夕烟</span></td><td><span class="ja" lang="ja">白髭</span> (Shirahige); <span class="ja" lang="ja">今戸</span> (Imado)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_c_05.jpg">c_05</a></td></tr>
+<tr><td>V3-05</td><td><span class="ja" lang="ja">橋場の田家 / 隅田の都鳥</span></td><td><span class="ja" lang="ja">橋場</span> (Hashiba); <span class="ja" lang="ja">隅田</span> (Sumida (the river)), not placed</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_c_06.jpg">c_06</a></td></tr>
+<tr><td>V3-06</td><td><span class="ja" lang="ja">真嵜の神燈 / 木母寺の鉦鼓</span></td><td><span class="ja" lang="ja">真嵜</span> (Massaki); <span class="ja" lang="ja">木母寺</span> (Mokuboji)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_c_07.jpg">c_07</a></td></tr>
+<tr><td>V3-07</td><td><span class="ja" lang="ja">三谷の田家</span></td><td><span class="ja" lang="ja">三谷</span> (Sanya)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_c_08.jpg">c_08</a></td></tr>
+<tr><td>V3-08</td><td><span class="ja" lang="ja">吉原の終年</span></td><td><span class="ja" lang="ja">吉原</span> (Yoshiwara)</td><td><a href="https://images.metmuseum.org/CRDImages/as/original/2013_716_a_c_c_09.jpg">c_09</a></td></tr>
+</tbody>
+</table>
+</details>
 
 <details class="side side-machine">
 <summary><span class="side-label">The computational operation</span></summary>
@@ -134,6 +172,7 @@
 <li>Brooklyn Museum. Katsushika Hokusai, <em>Ehon Sumidagawa ryōgan ichiran</em>, 84.202.10. <a href="https://www.brooklynmuseum.org/objects/111987">brooklynmuseum.org/objects/111987</a>. Accessed 16 December 2026.</li>
 <li>Museum of Fine Arts, Boston. Wrapper for the book <em>Ehon Sumidagawa ryōgan ichiran</em>. <a href="https://collections.mfa.org/download/212797">collections.mfa.org</a>. Accessed 16 December 2026.</li>
 <li>Harvard Art Museums. <em>Ehon Sumidagawa ryōgan ichiran</em>, 1978.477.33. <a href="https://ai.harvardartmuseums.org/object/141958">harvardartmuseums.org</a>. Accessed 16 December 2026.</li>
+<li><span class="ja" lang="ja">朴美姫</span> (Park Mi-hee). <span class="ja" lang="ja">【資料紹介】葛飾北斎の『絵本隅田川両岸一覧』について ―描かれた隅田川の名所を読み解く―</span>. <span class="ja" lang="ja">『東京都江戸東京博物館紀要』</span> no. 12. <a href="https://edo-tokyo-museum.repo.nii.ac.jp/record/246/files/kiyo12_1-21.pdf">edo-tokyo-museum.repo.nii.ac.jp</a>. Cited as “Park” in the notes column of the data file.</li>
 <li>NIAES. Historical Agro-Environment Browsing System: Tokyo 1:5,000 survey (1883–84) and Kantō 1:20,000 rapid survey (1880–86). CC BY 2.1.</li>
 </ul>
 
